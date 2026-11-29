@@ -794,10 +794,15 @@
             Archie siap membantu kamu jajan dengan responsible! in dis ekonoomi huhu~
           </p>
 
-          <div class="pt-0.5">
-            <button id="startPurchasingBtn" type="button" class="w-full py-2.5 sm:py-3 rounded-full sweet-btn font-black text-xs sm:text-sm tracking-wider">
+          <div class="pt-0.5 relative">
+            <button id="startPurchasingBtn" type="button" class="relative z-10 w-full py-2.5 sm:py-3 rounded-full sweet-btn font-black text-xs sm:text-sm tracking-wider">
               SELAMAT JAJAN !
             </button>
+            <div class="home-tos-extend-wrap">
+              <button id="custHomeTosBtn" type="button" class="home-tos-extend-btn w-full py-1.5 rounded-full bg-[#FFF0F6] hover:bg-[#FFE0EC] border border-[#F4A9C7] text-[#8E2452] text-[10px] font-extrabold cursor-pointer">
+                📜 Baca Terms of Service (T.O.S) &amp; Aturan Garansi
+              </button>
+            </div>
           </div>
         </div>
 
@@ -6286,6 +6291,59 @@
   })();
 </script>
 
+<style id="homeTosExtendCss">
+  @keyframes homeTosWrapExtend {
+    0%   { max-height: 0px; margin-top: 0px; opacity: 0; }
+    22%  { opacity: 1; }
+    64%  { max-height: 44px; margin-top: 8px; opacity: 1; }
+    82%  { max-height: 36px; margin-top: 5px; opacity: 1; }
+    100% { max-height: 40px; margin-top: 6px; opacity: 1; }
+  }
+  @keyframes homeTosElasticPop {
+    0%   { transform: translateY(-24px) scaleX(0.68) scaleY(0.35); opacity: 0; }
+    48%  { transform: translateY(3px) scaleX(1.04) scaleY(1.14); opacity: 1; }
+    72%  { transform: translateY(-2px) scaleX(0.98) scaleY(0.95); opacity: 1; }
+    88%  { transform: translateY(1px) scaleX(1.01) scaleY(1.03); opacity: 1; }
+    100% { transform: translateY(0) scaleX(1) scaleY(1); opacity: 1; }
+  }
+  @keyframes homeTosOnceShine {
+    0%   { transform: translateX(-140%) skewX(-22deg); opacity: 0; }
+    20%  { opacity: 0.9; }
+    100% { transform: translateX(260%) skewX(-22deg); opacity: 0; }
+  }
+  .home-tos-extend-wrap {
+    overflow: hidden;
+    max-height: 0px;
+    margin-top: 0px;
+    opacity: 0;
+    animation: homeTosWrapExtend 0.72s cubic-bezier(0.22, 1.35, 0.36, 1) 0.24s forwards;
+    will-change: max-height, margin-top, opacity;
+  }
+  .home-tos-extend-btn {
+    position: relative;
+    overflow: hidden;
+    transform-origin: top center;
+    opacity: 0;
+    animation: homeTosElasticPop 0.74s cubic-bezier(0.22, 1.4, 0.36, 1) 0.26s forwards;
+    transition: transform 0.22s cubic-bezier(0.22, 1.4, 0.36, 1), background-color 0.2s ease;
+    will-change: transform, opacity;
+  }
+  .home-tos-extend-btn::after {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 45%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+    pointer-events: none;
+    opacity: 0;
+    animation: homeTosOnceShine 0.85s ease-out 0.92s forwards;
+  }
+  .home-tos-extend-btn:hover {
+    transform: translateY(-1.5px) scale(1.015);
+  }
+  .home-tos-extend-btn:active {
+    transform: scale(0.97);
+  }
+</style>
 <style id="archieLoyaltyAhaCss">
   @keyframes loyEdgeGlowCycle {
     0%   { box-shadow: inset 0 0 48px 12px rgba(255,133,179,0.58), inset 0 0 110px 24px rgba(255,214,184,0.34); }
@@ -6965,13 +7023,7 @@
           '</div>' +
         '</div>' +
 
-        '<div class="pt-2 border-t border-dashed border-[#F5C2D7] space-y-1.5">' +
-          '<div class="text-[9px] font-black uppercase tracking-wider text-[#8E5670]">🧪 Trial Animasi Loyalty Prize (Preview Test)</div>' +
-          '<div class="grid grid-cols-2 gap-1.5">' +
-            '<button id="trialAhaMiniBtn" type="button" class="py-1.5 px-2 rounded-xl bg-[#FFF0F6] hover:bg-[#FFE0EC] border border-[#F5B8CE] text-[#B82555] text-[9.5px] font-black cursor-pointer transition">🎁 Trial Mini (+3%)</button>' +
-            '<button id="trialAhaGrandBtn" type="button" class="py-1.5 px-2 rounded-xl bg-[#FFF7E6] hover:bg-[#FFEDC2] border border-[#F59E0B]/50 text-[#B45309] text-[9.5px] font-black cursor-pointer transition">👑 Trial Grand (10%)</button>' +
-          '</div>' +
-        '</div>' +
+
       '</div>';
 
     document.body.appendChild(ov);
@@ -7004,29 +7056,7 @@
       }
     });
 
-    document.getElementById('trialAhaMiniBtn').addEventListener('click', function() {
-      closeM();
-      window.ArchieLoyaltyShowAhaOverlay({
-        isTrial: true,
-        prizeTier: t1,
-        prizeMode: String(cfg.tier1Mode || 'STACK').toUpperCase(),
-        prizePct: Number(cfg.tier1Pct || 3),
-        wheelPct: 4,
-        basePrice: (typeof currentOrder !== 'undefined' && currentOrder && Number(currentOrder.basePrice) > 0) ? Number(currentOrder.basePrice) : 30000
-      });
-    });
 
-    document.getElementById('trialAhaGrandBtn').addEventListener('click', function() {
-      closeM();
-      window.ArchieLoyaltyShowAhaOverlay({
-        isTrial: true,
-        prizeTier: t2,
-        prizeMode: String(cfg.tier2Mode || 'REPLACE').toUpperCase(),
-        prizePct: Number(cfg.tier2Pct || 10),
-        wheelPct: 3,
-        basePrice: (typeof currentOrder !== 'undefined' && currentOrder && Number(currentOrder.basePrice) > 0) ? Number(currentOrder.basePrice) : 30000
-      });
-    });
   }
 
   function updateCustomerReceiptLoyaltyUI() {
