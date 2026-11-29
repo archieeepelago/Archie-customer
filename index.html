@@ -800,7 +800,7 @@
             </button>
             <div id="homeTosExtendWrap" class="home-tos-extend-wrap">
               <div class="home-tos-extend-inner">
-                <button id="custHomeTosBtn" type="button" class="home-tos-extend-btn mt-1.5 w-full py-1.5 rounded-full bg-[#FFF0F6] hover:bg-[#FFE0EC] border border-[#F4A9C7] text-[#8E2452] text-[10px] font-extrabold cursor-pointer">
+                <button id="custHomeTosBtn" type="button" class="home-tos-extend-btn w-full py-1.5 rounded-full bg-[#FFF0F6] hover:bg-[#FFE0EC] border border-[#F4A9C7] text-[#8E2452] text-[10px] font-extrabold cursor-pointer">
                   📜 Baca Terms of Service (T.O.S) &amp; Aturan Garansi
                 </button>
               </div>
@@ -6294,54 +6294,32 @@
 </script>
 
 <style id="homeTosExtendCss">
-  /* Squishy-bouncy extension emerging smoothly from beneath SELAMAT JAJAN ! */
-  @keyframes startBtnNudge {
-    0%   { transform: scale(1); }
-    30%  { transform: scaleX(1.025) scaleY(0.95); }
-    65%  { transform: scaleX(0.99) scaleY(1.025); }
-    100% { transform: scale(1); }
-  }
-  @keyframes homeTosJellyDrop {
-    0%   { opacity: 0; transform: translateY(-28px) scaleX(0.92) scaleY(0.65); }
-    48%  { opacity: 1; transform: translateY(4px) scaleX(1.025) scaleY(1.07); }
-    70%  { opacity: 1; transform: translateY(-2px) scaleX(0.992) scaleY(0.97); }
-    86%  { opacity: 1; transform: translateY(1px) scaleX(1.005) scaleY(1.015); }
-    100% { opacity: 1; transform: translateY(0) scale(1); }
-  }
-  .start-btn-nudge {
-    animation: startBtnNudge 0.46s cubic-bezier(0.22, 1.2, 0.36, 1);
-  }
+  /* 1:1 Synchronized Slide-Out: Card background & T.O.S button glide down TOGETHER from beneath SELAMAT JAJAN ! */
   .home-tos-extend-wrap {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 0.46s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .home-tos-extend-wrap.is-revealed {
-    grid-template-rows: 1fr;
+    overflow: hidden;
+    height: 0px;
+    transition: height 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: height;
   }
   .home-tos-extend-inner {
-    overflow: hidden;
-    min-height: 0;
-    padding-bottom: 4px;
-  }
-  .home-tos-extend-wrap.is-revealed .home-tos-extend-inner {
-    overflow: visible;
-  }
-  .home-tos-extend-btn {
+    padding-top: 6px;
+    transform: translateY(-100%);
     opacity: 0;
-    transform-origin: top center;
-    transform: translateY(-28px) scaleX(0.92) scaleY(0.65);
-    transition: background-color 0.2s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease 0.08s;
     will-change: transform, opacity;
   }
-  .home-tos-extend-wrap.is-revealed .home-tos-extend-btn {
-    animation: homeTosJellyDrop 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.04s forwards;
+  .home-tos-extend-wrap.is-revealed .home-tos-extend-inner {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+  .home-tos-extend-btn {
+    transition: background-color 0.2s ease, transform 0.18s ease;
   }
   .home-tos-extend-btn:hover {
-    transform: translateY(-1.5px) scale(1.015);
+    transform: translateY(-1px);
   }
   .home-tos-extend-btn:active {
-    transform: scale(0.96);
+    transform: scale(0.98);
   }
 
   /* Matching Spring Popup Animation for Loyalty Card Modal (identical feel to WA & T.O.S modals) */
@@ -7611,11 +7589,15 @@
   }
 
   setTimeout(function() {
-    var sBtn = document.getElementById('startPurchasingBtn');
     var tosWrap = document.getElementById('homeTosExtendWrap');
-    if (sBtn) sBtn.classList.add('start-btn-nudge');
-    if (tosWrap) tosWrap.classList.add('is-revealed');
-  }, 520);
+    if (tosWrap) {
+      var inner = tosWrap.querySelector('.home-tos-extend-inner');
+      var targetH = inner ? inner.offsetHeight : 38;
+      tosWrap.style.height = targetH + 'px';
+      tosWrap.classList.add('is-revealed');
+      setTimeout(function() { tosWrap.style.height = 'auto'; }, 620);
+    }
+  }, 560);
 
   loadLocalLoyaltyState();
   syncLoyaltyFromSupabase();
