@@ -663,32 +663,21 @@
     }
     .testi-unlocked-pop { animation: unlockBounce 0.42s cubic-bezier(0.34, 1.56, 0.64, 1); }
 
-    /* Synchronized Smooth Slow Teardrop Slide-Down in <head> (Zero FOUC): .cloud-card background & T.O.S glide down gently */
+    /* Ultra-Slow Smooth Raindrop Slide-Down for Home T.O.S (100% Safari/Chrome consistent, Zero FOUC) */
     #homeTosExtendWrap {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 1.35s cubic-bezier(0.25, 0.85, 0.35, 1);
-    }
-    #homeTosExtendWrap.is-revealed {
-      grid-template-rows: 1fr;
+      overflow: hidden;
+      height: 0px;
     }
     .home-tos-inner {
-      overflow: hidden;
-      min-height: 0;
+      padding-top: 8px;
     }
     #custHomeTosBtn {
-      margin-top: 8px;
-      transform: translate3d(0, -100%, 0);
-      opacity: 0;
-      transition: transform 1.35s cubic-bezier(0.25, 0.85, 0.35, 1), opacity 1.05s ease 0.15s, background-color 0.2s ease;
+      display: block;
+      transition: background-color 0.2s ease;
       will-change: transform, opacity;
     }
-    #homeTosExtendWrap.is-revealed #custHomeTosBtn {
-      transform: translate3d(0, 0, 0);
-      opacity: 1;
-    }
     #custHomeTosBtn:active {
-      transform: scale(0.98);
+      transform: scale(0.98) !important;
     }
 
     /* Matching Spring Popup Animation for Loyalty Card Modal (identical feel to WA & T.O.S modals) */
@@ -870,9 +859,9 @@
             <button id="startPurchasingBtn" type="button" class="relative z-10 w-full py-2.5 sm:py-3 rounded-full sweet-btn font-black text-xs sm:text-sm tracking-wider">
               SELAMAT JAJAN !
             </button>
-            <div id="homeTosExtendWrap">
+            <div id="homeTosExtendWrap" style="height:0px;overflow:hidden;">
               <div class="home-tos-inner">
-                <button id="custHomeTosBtn" type="button" class="w-full py-1.5 rounded-full bg-[#FFF0F6] hover:bg-[#FFE0EC] border border-[#F4A9C7] text-[#8E2452] text-[10px] font-extrabold cursor-pointer">
+                <button id="custHomeTosBtn" type="button" style="opacity:0;transform:translate3d(0,-100%,0);" class="w-full py-1.5 rounded-full bg-[#FFF0F6] hover:bg-[#FFE0EC] border border-[#F4A9C7] text-[#8E2452] text-[10px] font-extrabold cursor-pointer">
                   📜 Baca Terms of Service (T.O.S) &amp; Aturan Garansi
                 </button>
               </div>
@@ -7588,12 +7577,47 @@
     };
   }
 
-  setTimeout(function() {
-    requestAnimationFrame(function() {
-      var tosWrap = document.getElementById('homeTosExtendWrap');
-      if (tosWrap) tosWrap.classList.add('is-revealed');
-    });
-  }, 520);
+  function startSlowRaindropTosReveal() {
+    var tosWrap = document.getElementById('homeTosExtendWrap');
+    var tosInner = tosWrap ? tosWrap.querySelector('.home-tos-inner') : null;
+    var tosBtn = document.getElementById('custHomeTosBtn');
+    if (!tosWrap || !tosInner || !tosBtn || tosWrap.dataset.revealed === '1') return;
+    tosWrap.dataset.revealed = '1';
+
+    var targetH = tosInner.getBoundingClientRect().height || tosInner.scrollHeight || 40;
+    var duration = 2200; // 2.2 seconds slow raindrop-on-glass glide
+    var startTime = null;
+
+    function easeRaindrop(t) {
+      // Gentle start, slow fluid glide, ultra-soft landing
+      return 1 - Math.pow(1 - t, 3);
+    }
+
+    function step(ts) {
+      if (!startTime) startTime = ts;
+      var raw = Math.min(1, (ts - startTime) / duration);
+      var p = easeRaindrop(raw);
+      tosWrap.style.height = (targetH * p).toFixed(2) + 'px';
+      tosBtn.style.transform = 'translate3d(0,' + (-100 * (1 - p)).toFixed(2) + '%,0)';
+      tosBtn.style.opacity = Math.min(1, raw * 1.35).toFixed(3);
+      if (raw < 1) {
+        requestAnimationFrame(step);
+      } else {
+        tosWrap.style.height = 'auto';
+        tosBtn.style.transform = 'translate3d(0,0,0)';
+        tosBtn.style.opacity = '1';
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  if (document.readyState === 'complete') {
+    setTimeout(startSlowRaindropTosReveal, 650);
+  } else {
+    window.addEventListener('load', function() {
+      setTimeout(startSlowRaindropTosReveal, 650);
+    }, { once: true });
+  }
 
   loadLocalLoyaltyState();
   syncLoyaltyFromSupabase();
