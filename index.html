@@ -798,10 +798,12 @@
             <button id="startPurchasingBtn" type="button" class="relative z-10 w-full py-2.5 sm:py-3 rounded-full sweet-btn font-black text-xs sm:text-sm tracking-wider">
               SELAMAT JAJAN !
             </button>
-            <div class="home-tos-extend-wrap">
-              <button id="custHomeTosBtn" type="button" class="home-tos-extend-btn w-full py-1.5 rounded-full bg-[#FFF0F6] hover:bg-[#FFE0EC] border border-[#F4A9C7] text-[#8E2452] text-[10px] font-extrabold cursor-pointer">
-                📜 Baca Terms of Service (T.O.S) &amp; Aturan Garansi
-              </button>
+            <div id="homeTosExtendWrap" class="home-tos-extend-wrap">
+              <div class="home-tos-extend-inner">
+                <button id="custHomeTosBtn" type="button" class="home-tos-extend-btn mt-1.5 w-full py-1.5 rounded-full bg-[#FFF0F6] hover:bg-[#FFE0EC] border border-[#F4A9C7] text-[#8E2452] text-[10px] font-extrabold cursor-pointer">
+                  📜 Baca Terms of Service (T.O.S) &amp; Aturan Garansi
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -6292,56 +6294,75 @@
 </script>
 
 <style id="homeTosExtendCss">
-  @keyframes homeTosWrapExtend {
-    0%   { max-height: 0px; margin-top: 0px; opacity: 0; }
-    22%  { opacity: 1; }
-    64%  { max-height: 44px; margin-top: 8px; opacity: 1; }
-    82%  { max-height: 36px; margin-top: 5px; opacity: 1; }
-    100% { max-height: 40px; margin-top: 6px; opacity: 1; }
-  }
-  @keyframes homeTosElasticPop {
-    0%   { transform: translateY(-24px) scaleX(0.68) scaleY(0.35); opacity: 0; }
-    48%  { transform: translateY(3px) scaleX(1.04) scaleY(1.14); opacity: 1; }
-    72%  { transform: translateY(-2px) scaleX(0.98) scaleY(0.95); opacity: 1; }
-    88%  { transform: translateY(1px) scaleX(1.01) scaleY(1.03); opacity: 1; }
-    100% { transform: translateY(0) scaleX(1) scaleY(1); opacity: 1; }
-  }
-  @keyframes homeTosOnceShine {
-    0%   { transform: translateX(-140%) skewX(-22deg); opacity: 0; }
-    20%  { opacity: 0.9; }
-    100% { transform: translateX(260%) skewX(-22deg); opacity: 0; }
-  }
+  /* Smooth zero-lag grid expansion right below SELAMAT JAJAN ! after it settles */
   .home-tos-extend-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.56s cubic-bezier(0.34, 1.32, 0.64, 1);
+  }
+  .home-tos-extend-wrap.is-revealed {
+    grid-template-rows: 1fr;
+  }
+  .home-tos-extend-inner {
     overflow: hidden;
-    max-height: 0px;
-    margin-top: 0px;
-    opacity: 0;
-    animation: homeTosWrapExtend 0.72s cubic-bezier(0.22, 1.35, 0.36, 1) 0.24s forwards;
-    will-change: max-height, margin-top, opacity;
+    min-height: 0;
   }
   .home-tos-extend-btn {
-    position: relative;
-    overflow: hidden;
-    transform-origin: top center;
     opacity: 0;
-    animation: homeTosElasticPop 0.74s cubic-bezier(0.22, 1.4, 0.36, 1) 0.26s forwards;
-    transition: transform 0.22s cubic-bezier(0.22, 1.4, 0.36, 1), background-color 0.2s ease;
+    transform: translateY(-8px);
+    transition: opacity 0.34s ease 0.08s, transform 0.52s cubic-bezier(0.34, 1.48, 0.64, 1) 0.04s, background-color 0.2s ease;
     will-change: transform, opacity;
   }
-  .home-tos-extend-btn::after {
-    content: '';
-    position: absolute; top: 0; left: 0;
-    width: 45%; height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
-    pointer-events: none;
-    opacity: 0;
-    animation: homeTosOnceShine 0.85s ease-out 0.92s forwards;
-  }
-  .home-tos-extend-btn:hover {
-    transform: translateY(-1.5px) scale(1.015);
+  .home-tos-extend-wrap.is-revealed .home-tos-extend-btn {
+    opacity: 1;
+    transform: translateY(0);
   }
   .home-tos-extend-btn:active {
     transform: scale(0.97);
+  }
+
+  /* Matching Spring Popup Animation for Loyalty Card Modal (identical feel to WA & T.O.S modals) */
+  #custLoyaltyModalOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99980;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(56, 18, 40, 0.56);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+    opacity: 0;
+    transition: opacity 0.24s ease;
+  }
+  #custLoyaltyModalOverlay.open {
+    opacity: 1;
+  }
+  #custLoyaltyModalOverlay .loy-spring-card {
+    width: 100%;
+    max-width: 375px;
+    background: linear-gradient(150deg, rgba(255, 253, 248, 0.96) 0%, rgba(255, 236, 244, 0.95) 58%, rgba(255, 246, 228, 0.97) 100%);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 2px solid rgba(255, 255, 255, 0.92);
+    border-radius: 28px;
+    box-shadow: 0 24px 54px rgba(74, 24, 49, 0.34), inset 0 2px 0 rgba(255, 255, 255, 0.95);
+    padding: 18px;
+    opacity: 0;
+    transform: scale(0.78) translateY(24px);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+  }
+  #custLoyaltyModalOverlay.open .loy-spring-card {
+    animation: waPopupSpringIn 0.46s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+  #custLoyaltyModalOverlay.closing {
+    opacity: 0;
+  }
+  #custLoyaltyModalOverlay.closing .loy-spring-card {
+    animation: none;
+    opacity: 0;
+    transform: scale(0.88) translateY(14px);
   }
 </style>
 <style id="archieLoyaltyAhaCss">
@@ -6992,9 +7013,8 @@
 
     var ov = document.createElement('div');
     ov.id = 'custLoyaltyModalOverlay';
-    ov.className = 'fixed inset-0 z-[99980] bg-[#3B1528]/55 backdrop-blur-xs flex items-center justify-center p-4';
     ov.innerHTML =
-      '<div class="w-full max-w-sm rounded-[26px] bg-white border-2 border-[#F5B8CE] shadow-2xl p-4 space-y-3 text-left">' +
+      '<div class="loy-spring-card space-y-3 text-left">' +
         '<div class="flex items-start justify-between gap-2 border-b border-dashed border-[#F5C2D7] pb-2.5">' +
           '<div>' +
             '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FFE4EE] text-[#D83162] text-[8.5px] font-black uppercase">🎟️ ARCHIE\'PELAGO LOYALTY</span>' +
@@ -7016,9 +7036,9 @@
         '</div>' +
 
         '<div class="space-y-1.5">' +
-          '<label class="block text-[9.5px] font-black text-[#7A4961]">🔗 Punya stempel dari HP / browser lain?</label>' +
+          '<label class="block text-[9.5px] font-black text-[#7A4961]">🔗 Sambungkan Kartu Loyalty kamu</label>' +
           '<div class="flex gap-1.5">' +
-            '<input id="custLoyLinkInput" type="text" placeholder="Ketik ARCX-XXXX / No WA / ARC-XXXX" class="flex-1 px-2.5 py-1.5 rounded-xl bg-[#FFF8FA] border border-[#F2C6D8] text-[11px] font-bold text-[#4A2036] focus:outline-none focus:border-[#D83162]" />' +
+            '<input id="custLoyLinkInput" type="text" placeholder="Ketik No WA Aktif / ARCX-XXXX" class="flex-1 px-2.5 py-1.5 rounded-xl bg-white/90 border border-[#F2C6D8] text-[11px] font-bold text-[#4A2036] focus:outline-none focus:border-[#D83162]" />' +
             '<button id="custLoyLinkSubmitBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#D83162] hover:bg-[#B82555] text-white text-[10px] font-black cursor-pointer shrink-0">Sambungkan</button>' +
           '</div>' +
         '</div>' +
@@ -7027,7 +7047,12 @@
       '</div>';
 
     document.body.appendChild(ov);
-    var closeM = function() { if (ov.parentNode) ov.parentNode.removeChild(ov); };
+    requestAnimationFrame(function() { ov.classList.add('open'); });
+    var closeM = function() {
+      ov.classList.remove('open');
+      ov.classList.add('closing');
+      setTimeout(function() { if (ov.parentNode) ov.parentNode.removeChild(ov); }, 230);
+    };
     document.getElementById('closeCustLoyModalBtn').addEventListener('click', closeM);
     ov.addEventListener('click', function(e) { if (e.target === ov) closeM(); });
 
@@ -7561,6 +7586,11 @@
       return r;
     };
   }
+
+  setTimeout(function() {
+    var tosWrap = document.getElementById('homeTosExtendWrap');
+    if (tosWrap) tosWrap.classList.add('is-revealed');
+  }, 580);
 
   loadLocalLoyaltyState();
   syncLoyaltyFromSupabase();
