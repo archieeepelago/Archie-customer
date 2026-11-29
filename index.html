@@ -6294,11 +6294,27 @@
 </script>
 
 <style id="homeTosExtendCss">
-  /* Smooth zero-lag grid expansion right below SELAMAT JAJAN ! after it settles */
+  /* Squishy-bouncy extension emerging smoothly from beneath SELAMAT JAJAN ! */
+  @keyframes startBtnNudge {
+    0%   { transform: scale(1); }
+    30%  { transform: scaleX(1.025) scaleY(0.95); }
+    65%  { transform: scaleX(0.99) scaleY(1.025); }
+    100% { transform: scale(1); }
+  }
+  @keyframes homeTosJellyDrop {
+    0%   { opacity: 0; transform: translateY(-28px) scaleX(0.92) scaleY(0.65); }
+    48%  { opacity: 1; transform: translateY(4px) scaleX(1.025) scaleY(1.07); }
+    70%  { opacity: 1; transform: translateY(-2px) scaleX(0.992) scaleY(0.97); }
+    86%  { opacity: 1; transform: translateY(1px) scaleX(1.005) scaleY(1.015); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .start-btn-nudge {
+    animation: startBtnNudge 0.46s cubic-bezier(0.22, 1.2, 0.36, 1);
+  }
   .home-tos-extend-wrap {
     display: grid;
     grid-template-rows: 0fr;
-    transition: grid-template-rows 0.56s cubic-bezier(0.34, 1.32, 0.64, 1);
+    transition: grid-template-rows 0.46s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .home-tos-extend-wrap.is-revealed {
     grid-template-rows: 1fr;
@@ -6306,19 +6322,26 @@
   .home-tos-extend-inner {
     overflow: hidden;
     min-height: 0;
+    padding-bottom: 4px;
+  }
+  .home-tos-extend-wrap.is-revealed .home-tos-extend-inner {
+    overflow: visible;
   }
   .home-tos-extend-btn {
     opacity: 0;
-    transform: translateY(-8px);
-    transition: opacity 0.34s ease 0.08s, transform 0.52s cubic-bezier(0.34, 1.48, 0.64, 1) 0.04s, background-color 0.2s ease;
+    transform-origin: top center;
+    transform: translateY(-28px) scaleX(0.92) scaleY(0.65);
+    transition: background-color 0.2s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     will-change: transform, opacity;
   }
   .home-tos-extend-wrap.is-revealed .home-tos-extend-btn {
-    opacity: 1;
-    transform: translateY(0);
+    animation: homeTosJellyDrop 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.04s forwards;
+  }
+  .home-tos-extend-btn:hover {
+    transform: translateY(-1.5px) scale(1.015);
   }
   .home-tos-extend-btn:active {
-    transform: scale(0.97);
+    transform: scale(0.96);
   }
 
   /* Matching Spring Popup Animation for Loyalty Card Modal (identical feel to WA & T.O.S modals) */
@@ -7588,9 +7611,11 @@
   }
 
   setTimeout(function() {
+    var sBtn = document.getElementById('startPurchasingBtn');
     var tosWrap = document.getElementById('homeTosExtendWrap');
+    if (sBtn) sBtn.classList.add('start-btn-nudge');
     if (tosWrap) tosWrap.classList.add('is-revealed');
-  }, 580);
+  }, 520);
 
   loadLocalLoyaltyState();
   syncLoyaltyFromSupabase();
