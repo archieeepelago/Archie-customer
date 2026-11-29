@@ -663,6 +663,73 @@
     }
     .testi-unlocked-pop { animation: unlockBounce 0.42s cubic-bezier(0.34, 1.56, 0.64, 1); }
 
+    /* Pure GPU 60fps Slide-Down T.O.S directly from beneath SELAMAT JAJAN ! (Zero FOUC, Zero Reflow) */
+    #homeTosExtendWrap {
+      position: relative;
+      z-index: 5;
+      overflow: hidden;
+      margin-top: -10px;
+      padding-top: 16px;
+      padding-bottom: 2px;
+    }
+    #custHomeTosBtn {
+      transform: translate3d(0, -140%, 0);
+      opacity: 0;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, background-color 0.2s ease;
+      will-change: transform, opacity;
+    }
+    #homeTosExtendWrap.is-revealed #custHomeTosBtn {
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+    }
+    #custHomeTosBtn:active {
+      transform: scale(0.98);
+    }
+
+    /* Matching Spring Popup Animation for Loyalty Card Modal (identical feel to WA & T.O.S modals) */
+  #custLoyaltyModalOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99980;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(56, 18, 40, 0.56);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+    opacity: 0;
+    transition: opacity 0.24s ease;
+  }
+  #custLoyaltyModalOverlay.open {
+    opacity: 1;
+  }
+  #custLoyaltyModalOverlay .loy-spring-card {
+    width: 100%;
+    max-width: 375px;
+    background: linear-gradient(150deg, rgba(255, 253, 248, 0.96) 0%, rgba(255, 236, 244, 0.95) 58%, rgba(255, 246, 228, 0.97) 100%);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 2px solid rgba(255, 255, 255, 0.92);
+    border-radius: 28px;
+    box-shadow: 0 24px 54px rgba(74, 24, 49, 0.34), inset 0 2px 0 rgba(255, 255, 255, 0.95);
+    padding: 18px;
+    opacity: 0;
+    transform: scale(0.78) translateY(24px);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+  }
+  #custLoyaltyModalOverlay.open .loy-spring-card {
+    animation: waPopupSpringIn 0.46s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+  #custLoyaltyModalOverlay.closing {
+    opacity: 0;
+  }
+  #custLoyaltyModalOverlay.closing .loy-spring-card {
+    animation: none;
+    opacity: 0;
+    transform: scale(0.88) translateY(14px);
+  }
+
   </style>
 </head>
 <body class="flex items-center justify-center sm:p-3 overflow-hidden">
@@ -798,12 +865,10 @@
             <button id="startPurchasingBtn" type="button" class="relative z-10 w-full py-2.5 sm:py-3 rounded-full sweet-btn font-black text-xs sm:text-sm tracking-wider">
               SELAMAT JAJAN !
             </button>
-            <div id="homeTosExtendWrap" class="home-tos-extend-wrap">
-              <div class="home-tos-extend-inner">
-                <button id="custHomeTosBtn" type="button" class="home-tos-extend-btn w-full py-1.5 rounded-full bg-[#FFF0F6] hover:bg-[#FFE0EC] border border-[#F4A9C7] text-[#8E2452] text-[10px] font-extrabold cursor-pointer">
-                  📜 Baca Terms of Service (T.O.S) &amp; Aturan Garansi
-                </button>
-              </div>
+            <div id="homeTosExtendWrap">
+              <button id="custHomeTosBtn" type="button" class="w-full py-1.5 rounded-full bg-[#FFF0F6] hover:bg-[#FFE0EC] border border-[#F4A9C7] text-[#8E2452] text-[10px] font-extrabold cursor-pointer">
+                📜 Baca Terms of Service (T.O.S) &amp; Aturan Garansi
+              </button>
             </div>
           </div>
         </div>
@@ -6293,79 +6358,7 @@
   })();
 </script>
 
-<style id="homeTosExtendCss">
-  /* 1:1 Synchronized Slide-Out: Card background & T.O.S button glide down TOGETHER from beneath SELAMAT JAJAN ! */
-  .home-tos-extend-wrap {
-    overflow: hidden;
-    height: 0px;
-    transition: height 0.58s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: height;
-  }
-  .home-tos-extend-inner {
-    padding-top: 6px;
-    transform: translateY(-100%);
-    opacity: 0;
-    transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease 0.08s;
-    will-change: transform, opacity;
-  }
-  .home-tos-extend-wrap.is-revealed .home-tos-extend-inner {
-    transform: translateY(0%);
-    opacity: 1;
-  }
-  .home-tos-extend-btn {
-    transition: background-color 0.2s ease, transform 0.18s ease;
-  }
-  .home-tos-extend-btn:hover {
-    transform: translateY(-1px);
-  }
-  .home-tos-extend-btn:active {
-    transform: scale(0.98);
-  }
 
-  /* Matching Spring Popup Animation for Loyalty Card Modal (identical feel to WA & T.O.S modals) */
-  #custLoyaltyModalOverlay {
-    position: fixed;
-    inset: 0;
-    z-index: 99980;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 18px;
-    background: rgba(56, 18, 40, 0.56);
-    backdrop-filter: blur(7px);
-    -webkit-backdrop-filter: blur(7px);
-    opacity: 0;
-    transition: opacity 0.24s ease;
-  }
-  #custLoyaltyModalOverlay.open {
-    opacity: 1;
-  }
-  #custLoyaltyModalOverlay .loy-spring-card {
-    width: 100%;
-    max-width: 375px;
-    background: linear-gradient(150deg, rgba(255, 253, 248, 0.96) 0%, rgba(255, 236, 244, 0.95) 58%, rgba(255, 246, 228, 0.97) 100%);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 2px solid rgba(255, 255, 255, 0.92);
-    border-radius: 28px;
-    box-shadow: 0 24px 54px rgba(74, 24, 49, 0.34), inset 0 2px 0 rgba(255, 255, 255, 0.95);
-    padding: 18px;
-    opacity: 0;
-    transform: scale(0.78) translateY(24px);
-    transition: opacity 0.22s ease, transform 0.22s ease;
-  }
-  #custLoyaltyModalOverlay.open .loy-spring-card {
-    animation: waPopupSpringIn 0.46s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-  }
-  #custLoyaltyModalOverlay.closing {
-    opacity: 0;
-  }
-  #custLoyaltyModalOverlay.closing .loy-spring-card {
-    animation: none;
-    opacity: 0;
-    transform: scale(0.88) translateY(14px);
-  }
-</style>
 <style id="archieLoyaltyAhaCss">
   @keyframes loyEdgeGlowCycle {
     0%   { box-shadow: inset 0 0 48px 12px rgba(255,133,179,0.58), inset 0 0 110px 24px rgba(255,214,184,0.34); }
@@ -7590,14 +7583,8 @@
 
   setTimeout(function() {
     var tosWrap = document.getElementById('homeTosExtendWrap');
-    if (tosWrap) {
-      var inner = tosWrap.querySelector('.home-tos-extend-inner');
-      var targetH = inner ? inner.offsetHeight : 38;
-      tosWrap.style.height = targetH + 'px';
-      tosWrap.classList.add('is-revealed');
-      setTimeout(function() { tosWrap.style.height = 'auto'; }, 620);
-    }
-  }, 560);
+    if (tosWrap) tosWrap.classList.add('is-revealed');
+  }, 380);
 
   loadLocalLoyaltyState();
   syncLoyaltyFromSupabase();
