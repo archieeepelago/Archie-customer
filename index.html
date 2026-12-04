@@ -6295,12 +6295,16 @@
           setTimeout(function() {
             var o2 = (typeof currentOrder !== 'undefined' && currentOrder) ? currentOrder : {};
             var rp2 = (typeof formatRp === 'function') ? formatRp(o2.finalPrice || 0) : ('Rp ' + (o2.finalPrice || 0));
+            var base2 = (typeof formatRp === 'function') ? formatRp(o2.basePrice || 0) : ('Rp ' + (o2.basePrice || 0));
+            var loyCode2 = (window.__ARCHIE_CUST_LOYALTY__ && window.__ARCHIE_CUST_LOYALTY__.code) ? window.__ARCHIE_CUST_LOYALTY__.code : '';
+            var waKey2 = (window.__ARCHIE_CUST_LOYALTY__ && window.__ARCHIE_CUST_LOYALTY__.waKey) ? window.__ARCHIE_CUST_LOYALTY__.waKey : '';
             sendTelegramNotification(
-              '🛍️ <b>Produk Fix (Sampai Donasi)</b>\n' +
-              '👤 ' + (o2.customerName || who) + '\n' +
-              '📦 ' + (o2.productName || '-') + ' (' + (o2.durationLabel || '-') + ')\n' +
-              '💰 Total: <b>' + rp2 + '</b> (Diskon ' + (o2.discountPct || 0) + '%)' +
-              (o2.donationAmount > 0 ? (' • 👑 Donasi +Rp ' + Number(o2.donationAmount).toLocaleString('id-ID')) : '') +
+              '🛍️ <b>PRODUK FIX (SAMPAI DONASI)</b>\n' +
+              '👤 <b>Customer:</b> ' + (o2.customerName || who) + (waKey2 ? (' • WA: <code>' + waKey2 + '</code>') : '') + '\n' +
+              '📦 <b>Produk:</b> ' + (o2.productName || '-') + ' (' + (o2.durationLabel || '-') + ')\n' +
+              '💰 <b>Total:</b> <b>' + rp2 + '</b> <i>(Katalog ' + base2 + ' • Diskon ' + (o2.discountPct || 0) + '%' +
+              (o2.donationAmount > 0 ? (' • 👑 Donasi +Rp ' + Number(o2.donationAmount).toLocaleString('id-ID')) : '') + ')</i>' +
+              (loyCode2 ? ('\n🎟️ <b>Loyalty:</b> <code>' + loyCode2 + '</code>') : '') +
               '\n🕒 ' + formatFullWibNow()
             );
           }, 120);
@@ -6309,16 +6313,29 @@
           var nowMs = Date.now();
           if (nowMs - lastQrisInstantAt > 3000) {
             lastQrisInstantAt = nowMs;
+            var baseQ = (typeof formatRp === 'function') ? formatRp(ord.basePrice || 0) : ('Rp ' + (ord.basePrice || 0));
+            var loyQ = (window.__ARCHIE_CUST_LOYALTY__ && window.__ARCHIE_CUST_LOYALTY__.code) ? window.__ARCHIE_CUST_LOYALTY__.code : '';
+            var waQ = (window.__ARCHIE_CUST_LOYALTY__ && window.__ARCHIE_CUST_LOYALTY__.waKey) ? window.__ARCHIE_CUST_LOYALTY__.waKey : '';
+            var custDataQ = (ord.customerInputSummary || '').trim();
             sendTelegramNotification(
               '🚨 <b>PRIORITAS — CUSTOMER MINTA QRIS!</b>\n' +
-              '👤 ' + who + '\n' +
-              '📦 ' + (ord.productName || '-') + ' (' + (ord.durationLabel || '-') + ')\n' +
-              '💰 Tagihan: <b>' + rpStr + '</b>\n' +
-              '🕒 ' + formatFullWibNow()
+              (ord.orderCode ? ('📦 <b>Kode:</b> <code>' + ord.orderCode + '</code>\n') : '') +
+              '👤 <b>Customer:</b> ' + who + (waQ ? (' (<a href="https://wa.me/' + waQ.replace(/[^0-9]/g, '') + '">WA ' + waQ + '</a>)') : '') + '\n' +
+              '🛠️ <b>Produk:</b> ' + (ord.productName || '-') + ' (' + (ord.durationLabel || '-') + ')\n' +
+              '💳 <b>Tagihan:</b> <b>' + rpStr + '</b> <i>(Katalog ' + baseQ + ' • Diskon ' + (ord.discountPct || 0) + '%' +
+              (ord.donationAmount > 0 ? (' • 👑 Donasi +Rp ' + Number(ord.donationAmount).toLocaleString('id-ID')) : '') + ')</i>' +
+              (loyQ ? ('\n🎟️ <b>Loyalty:</b> <code>' + loyQ + '</code>') : '') +
+              (custDataQ ? ('\n🔐 <b>Data Customer:</b> ' + custDataQ) : '') +
+              '\n⚡ <i>Segera kirim QRIS di Web Admin!</i>\n🕒 ' + formatFullWibNow()
             );
           }
         } else if (id === 'custWaPopupConfirmBtn') {
-          sendTelegramNotification('💬 <b>Konfirmasi WA Diklik</b> — ' + (ord.orderCode || '-') + ' (' + who + ')\n🕒 ' + formatFullWibNow());
+          sendTelegramNotification(
+            '💬 <b>KONFIRMASI WA DIKLIK</b>\n' +
+            '📦 <b>Kode:</b> <code>' + (ord.orderCode || '-') + '</code> • 👤 ' + who + '\n' +
+            '🛠️ <b>Produk:</b> ' + (ord.productName || '-') + ' (' + (ord.durationLabel || '-') + ')\n' +
+            '💳 <b>Total:</b> <b>' + rpStr + '</b>\n🕒 ' + formatFullWibNow()
+          );
         }
       }, true);
 
@@ -6332,8 +6349,10 @@
             var o3 = (typeof currentOrder !== 'undefined' && currentOrder) ? currentOrder : {};
             var rp3 = (typeof formatRp === 'function') ? formatRp(o3.finalPrice || 0) : ('Rp ' + (o3.finalPrice || 0));
             sendTelegramNotification(
-              '🧾 <b>Struk Dicetak</b>\n' +
-              '👤 ' + (o3.customerName || 'Customer') + ' • ' + (o3.productName || '-') + ' (<b>' + rp3 + '</b>)\n' +
+              '🧾 <b>STRUK RESMI DICETAK</b>\n' +
+              '📦 <b>Kode:</b> <code>' + (o3.orderCode || '-') + '</code> • 👤 ' + (o3.customerName || 'Customer') + '\n' +
+              '🛠️ <b>Produk:</b> ' + (o3.productName || '-') + ' (' + (o3.durationLabel || '-') + ')\n' +
+              '💳 <b>Total:</b> <b>' + rp3 + '</b> (Diskon ' + (o3.discountPct || 0) + '%)\n' +
               '🕒 ' + formatFullWibNow()
             );
           }
