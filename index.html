@@ -7031,10 +7031,13 @@
         // Interactive Relaxed 3D Flip Custom Card (1.png Cover <-> 2.png Stamps)
         '<div style="perspective:1100px;">' +
           '<div id="custModalFlipCard" title="Ketuk kartu untuk membalik!" style="position:relative;width:100%;aspect-ratio:1050/600;border-radius:18px;cursor:pointer;transform-style:preserve-3d;transition:transform 0.65s cubic-bezier(0.22,1,0.36,1);">' +
-            '<div id="custModalCardFront" style="position:absolute;inset:0;border-radius:18px;overflow:hidden;border:2px solid #F5B8CE;box-shadow:0 10px 24px rgba(74,32,54,0.14);background-image:url(' + JSON.stringify(frontSrc) + ');background-size:cover;background-position:center;transform:rotateY(0deg) translateZ(2px);">' +
+            '<div id="custModalCardFront" style="position:absolute;inset:0;border-radius:18px;overflow:hidden;border:2px solid #F5B8CE;box-shadow:0 10px 24px rgba(74,32,54,0.14);transform:rotateY(0deg) translateZ(2px);">' +
+              '<img src="' + frontSrc + '" alt="Loyalty Card Front" style="width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;" />' +
               bunnyHtml +
             '</div>' +
-            '<div id="custModalCardBack" style="display:none;position:absolute;inset:0;border-radius:18px;overflow:hidden;border:2px solid #F5B8CE;box-shadow:0 10px 24px rgba(74,32,54,0.14);background-image:url(' + JSON.stringify(backSrc) + ');background-size:cover;background-position:center;transform:rotateY(180deg) translateZ(2px);"></div>' +
+            '<div id="custModalCardBack" style="display:none;position:absolute;inset:0;border-radius:18px;overflow:hidden;border:2px solid #F5B8CE;box-shadow:0 10px 24px rgba(74,32,54,0.14);transform:rotateY(180deg) translateZ(2px);">' +
+              '<img src="' + backSrc + '" alt="Loyalty Card Cover" style="width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;" />' +
+            '</div>' +
           '</div>' +
           '<div class="text-center text-[9px] font-bold text-[#8E5670] mt-1">✨ Ketuk kartu untuk membalik (Depan / Belakang) • ' + filled + '/' + total + ' Stempel</div>' +
         '</div>' +
