@@ -5865,6 +5865,7 @@
     function applyCmsConfigToCustomer(cfg) {
       if (!cfg) return;
       liveCms = cfg;
+      if (window.ArchieLiveCms) window.ArchieLiveCms.current = cfg;
       if (Array.isArray(cfg.catalog) && cfg.catalog.length > 0) {
         PREMIUM_PRODUCTS.length = 0;
         cfg.catalog.forEach(function(item) { PREMIUM_PRODUCTS.push(item); });
@@ -5889,6 +5890,17 @@
       setText('confirmDonationBtn', ui.donationConfirmLabel);
       setText('skipDonationBtn', ui.donationSkipLabel);
       setText('requestQrisBtn', ui.requestQrisBtnLabel);
+      setText('txtWaGateBannerTitle', ui.waGateBannerText);
+      setText('txtTestiLockedTitle', ui.testimonyLockedTitle);
+      setText('txtTestiLockedDesc', ui.testimonyLockedDesc);
+      if (ui.waCheckoutBtnLabel) {
+        var waPopBtn = document.getElementById('custWaPopupConfirmBtn');
+        if (waPopBtn) waPopBtn.textContent = ui.waCheckoutBtnLabel;
+      }
+      var vmSrch = document.getElementById('vmSearchInput');
+      if (vmSrch && ui.catalogSearchPlaceholder) vmSrch.placeholder = ui.catalogSearchPlaceholder;
+      var fbInp = document.getElementById('feedbackInput');
+      if (fbInp && ui.feedbackPlaceholder) fbInp.placeholder = ui.feedbackPlaceholder;
 
       var whText = document.getElementById('custWorkHoursText');
       var whBadge = document.getElementById('custWorkHoursBadge');
