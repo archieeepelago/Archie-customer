@@ -910,7 +910,7 @@
         <div class="sweet-card rounded-[20px] p-2 px-3 space-y-1">
           <div class="flex items-center justify-between px-0.5">
             <label id="txtInputNameLabel" for="custNameInput" class="block text-[10px] sm:text-[11px] font-extrabold text-[#4A2036]">
-              Emoji &amp; Inisial (contoh: 👀S)
+              Nama Kamu <span class="text-[#D83162]">*</span> <span class="font-semibold text-[#8E5670]">(wajib diisi)</span>
             </label>
             <div class="flex items-center gap-1">
               <button type="button" data-emoji="👀" class="quick-emoji-btn w-5 h-5 rounded-full bg-[#FFE8F0] hover:bg-[#FFD2E2] text-[10px] flex items-center justify-center transition cursor-pointer">👀</button>
@@ -920,8 +920,9 @@
               <button type="button" data-emoji="✨" class="quick-emoji-btn w-5 h-5 rounded-full bg-[#FFE8F0] hover:bg-[#FFD2E2] text-[10px] flex items-center justify-center transition cursor-pointer">✨</button>
             </div>
           </div>
-          <input id="custNameInput" type="text" value="👀S" placeholder="Emoji & Inisial (contoh: 👀S)"
-                 class="w-full px-3 py-1 rounded-full bg-[#FFF8FA] border border-[#F5BDD2] text-[#4A2036] placeholder-[#B07B91] text-xs font-extrabold shadow-inner focus:outline-none focus:border-[#D83162] transition" />
+          <input id="custNameInput" type="text" required value="" placeholder="Tulis nama / panggilan kamu bebas..."
+                 class="w-full px-3 py-1.5 rounded-full bg-[#FFF8FA] border border-[#F5BDD2] text-[#4A2036] placeholder-[#B07B91] text-xs font-extrabold shadow-inner focus:outline-none focus:border-[#D83162] transition" />
+          <div id="custNameErrHint" class="hidden text-[10px] font-extrabold text-[#D83162] px-1">⚠️ Isi nama kamu dulu yaa sebelum lanjut ke Spin Diskon biar pesananmu nggak ketuker~</div>
         </div>
 
         <div class="space-y-1.5" id="catalogButtonsList"></div>
@@ -2039,7 +2040,7 @@
       lastAppliedStatus: null,
       lastSurpriseMessageSeen: '',
       qrisImageUrl: '',
-      customerName: '👀S',
+      customerName: '',
       productId: 'youtube',
       productName: 'YOUTUBE PREMIUM',
       durationLabel: 'Sharing 1P1U • 1 Bulan',
@@ -2706,13 +2707,36 @@
     // DONATION POPUP ("Website Archie Butuh Kamu!") HANDLERS
     // + REALTIME NOTIFICATION EVERY TIME SOMEONE DONATES!
     // =====================================================
+    function requireCustomerNameFilled() {
+      const inp = document.getElementById('custNameInput');
+      const hint = document.getElementById('custNameErrHint');
+      const val = inp ? inp.value.trim() : String(currentOrder.customerName || '').trim();
+      if (!val) {
+        if (hint) hint.classList.remove('hidden');
+        if (inp) {
+          inp.classList.add('border-[#D83162]', 'ring-2', 'ring-[#F5B8CE]');
+          inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          inp.focus();
+        }
+        if (typeof showCustomerToast === 'function') {
+          showCustomerToast('Isi nama kamu dulu yaa sebelum Spin Diskon~', 'camShock');
+        }
+        return false;
+      }
+      if (hint) hint.classList.add('hidden');
+      if (inp) inp.classList.remove('border-[#D83162]', 'ring-2', 'ring-[#F5B8CE]');
+      currentOrder.customerName = val;
+      return true;
+    }
+
     function openDonationPopupBeforeSpin() {
+      if (!requireCustomerNameFilled()) return;
       if (currentOrder.productId === 'secret_menu' && secretMenuState.status !== 'received') {
         openProductDurationModal('secret_menu');
         return;
       }
       const nameVal = document.getElementById('custNameInput').value.trim();
-      currentOrder.customerName = nameVal || '👀S';
+      currentOrder.customerName = nameVal;
 
       document.getElementById('donationStepInput').classList.remove('hidden');
       document.getElementById('donationStepAppreciation').classList.add('hidden');
@@ -3612,6 +3636,10 @@
     }
 
     function spinWheel() {
+      if (!requireCustomerNameFilled()) {
+        if (typeof goToPage === 'function') goToPage(1);
+        return;
+      }
       if (isSpinning || currentOrder.hasSpun) return;
       isSpinning = true;
       document.getElementById('spinWheelBtn').disabled = true;
@@ -4273,7 +4301,8 @@
         enBtn.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold text-[#7A4961] transition cursor-pointer';
         document.getElementById('txtHomeDesc').textContent = 'Archie siap membantu kamu jajan dengan responsible! in dis ekonoomi huhu~';
         document.getElementById('startPurchasingBtn').textContent = 'SELAMAT JAJAN !';
-        document.getElementById('txtInputNameLabel').textContent = 'Emoji & Inisial (contoh: 👀S)';
+        document.getElementById('txtInputNameLabel').innerHTML = 'Nama Kamu <span class="text-[#D83162]">*</span> <span class="font-semibold text-[#8E5670]">(wajib diisi)</span>';
+        if (document.getElementById('custNameInput')) document.getElementById('custNameInput').placeholder = 'Tulis nama / panggilan kamu bebas...';
         document.getElementById('txtSparxieCatalogChatter').textContent = '"Dipili dipili dipiliii~ Siapa tau dapet diskon gede, hoho!!"';
         document.getElementById('goToQrisBtn').textContent = 'CUSS BAYAAAR IHIW~';
         document.getElementById('submitFeedbackBtn').textContent = 'Kirim';
@@ -4282,7 +4311,8 @@
         idBtn.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold text-[#7A4961] transition cursor-pointer';
         document.getElementById('txtHomeDesc').textContent = 'Ready to test how lucky your gacha is at Archie’s? Hehe~';
         document.getElementById('startPurchasingBtn').textContent = 'START SHOPPING !';
-        document.getElementById('txtInputNameLabel').textContent = 'Emoji & Initials (e.g. 👀S)';
+        document.getElementById('txtInputNameLabel').innerHTML = 'Your Name <span class="text-[#D83162]">*</span> <span class="font-semibold text-[#8E5670]">(required)</span>';
+        if (document.getElementById('custNameInput')) document.getElementById('custNameInput').placeholder = 'Type your name or nickname...';
         document.getElementById('txtSparxieCatalogChatter').textContent = '"Pick your fave~ Who knows, you might score a big discount, hoho!!"';
         document.getElementById('goToQrisBtn').textContent = 'PROCEED TO PAY~';
         document.getElementById('submitFeedbackBtn').textContent = 'Submit';
@@ -4471,6 +4501,18 @@
       });
 
       document.getElementById('spinWheelBtn').addEventListener('click', spinWheel);
+      const nameInpLive = document.getElementById('custNameInput');
+      if (nameInpLive) {
+        nameInpLive.addEventListener('input', () => {
+          const v = nameInpLive.value.trim();
+          currentOrder.customerName = v;
+          if (v) {
+            const hint = document.getElementById('custNameErrHint');
+            if (hint) hint.classList.add('hidden');
+            nameInpLive.classList.remove('border-[#D83162]', 'ring-2', 'ring-[#F5B8CE]');
+          }
+        });
+      }
       document.getElementById('goToQrisBtn').addEventListener('click', () => {
         setQrisSubcardState(false, false);
         updateQrisDisplayImage('');
