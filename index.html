@@ -3947,7 +3947,8 @@
       const exactSavedAmt = Number(currentOrder.savedAmount) || 0;
       const exactFinalAmt = Number(currentOrder.finalPrice) || 0;
       const loyTag = (typeof window.ArchieLoyaltyBuildOrderTag === 'function') ? window.ArchieLoyaltyBuildOrderTag() : '';
-      const custPriceSyncTag = `|CUST_DISC:${exactDiscPct}|CUST_SAVED:${exactSavedAmt}|CUST_FINAL:${exactFinalAmt}${loyTag}`;
+      const gwTag = (typeof window.ArchieGiveawayBuildOrderTag === 'function') ? window.ArchieGiveawayBuildOrderTag() : '';
+      const custPriceSyncTag = `|CUST_DISC:${exactDiscPct}|CUST_SAVED:${exactSavedAmt}|CUST_FINAL:${exactFinalAmt}${loyTag}${gwTag}`;
       const savedPlanLabel = `${baseCleanPlan} [GARANSI:UNCLAIMED|EXP:${defaultExpMs}${custDataTag}${custPriceSyncTag}]`;
 
       const orderPayload = {
@@ -3979,6 +3980,9 @@
           } catch (_) {}
           if (typeof window.ArchieLoyaltyRecordOrderMeta === 'function') {
             window.ArchieLoyaltyRecordOrderMeta(savedRow.id, currentOrder.checkoutToken || '');
+          }
+          if (typeof window.ArchieGiveawayMarkRedeemed === 'function') {
+            window.ArchieGiveawayMarkRedeemed(serverCode);
           }
           startRealtimeAndPollingForOrder(savedRow.id);
         }
@@ -7721,6 +7725,345 @@
       syncSecretWaButtonVisibility();
     } catch (_) {}
   }, 550);
+})();
+</script>
+
+
+<!-- ========================================================================= -->
+<!-- ARCHIE'PELAGO — GIVEAWAY CODE REDEEMER (ARCHIEE- -> ORDERS & GARANSI)     -->
+<!-- ========================================================================= -->
+<button id="openCustGiveawayBtn" type="button" class="fixed bottom-4 left-4 z-[70] px-3.5 py-2 rounded-full bg-gradient-to-r from-[#4A2036] to-[#D83162] text-[#FFE066] border-2 border-[#F5B8CE] shadow-lg text-[11px] font-black flex items-center gap-1.5 hover:scale-105 transition cursor-pointer">
+  <span>🎁</span>
+  <span>Kode Giveaway</span>
+</button>
+
+<div id="custGiveawayModal" class="fixed inset-0 z-[95] hidden bg-[#4A2036]/60 backdrop-blur-sm overflow-y-auto p-3 sm:p-6 flex items-center justify-center">
+  <div class="w-full max-w-md bg-white rounded-[30px] border-2 border-[#F5B8CE] shadow-2xl overflow-hidden">
+    <div class="bg-gradient-to-r from-[#FFF0F6] via-[#FFF9EE] to-[#FFF0F6] border-b border-[#F5B8CE] px-5 py-4 flex items-center justify-between gap-2">
+      <div>
+        <h3 class="text-sm sm:text-base font-black text-[#4A2036]">🎁 Tukar Kode Giveaway</h3>
+        <p class="text-[11px] font-semibold text-[#7A4961]">Masukkan kode unik <b class="text-[#D83162]">ARCHIEE-</b> kamu dari pengumuman giveaway.</p>
+      </div>
+      <button id="closeCustGiveawayBtn" type="button" class="px-2.5 py-1 rounded-xl bg-[#4A2036] text-[#FFE066] text-xs font-black cursor-pointer">✕</button>
+    </div>
+
+    <div class="p-5 space-y-4">
+      <div class="flex gap-2">
+        <input id="custGwCodeInput" type="text" placeholder="ARCHIEE-XXXX" class="flex-1 px-3.5 py-2.5 rounded-2xl border-2 border-[#F5B8CE] bg-[#FFF9FB] text-sm font-mono font-black uppercase text-[#4A2036] focus:outline-none focus:border-[#D83162]" />
+        <button id="custGwVerifyBtn" type="button" class="px-4 py-2.5 rounded-2xl bg-[#D83162] hover:bg-[#B82450] text-white text-xs font-black cursor-pointer">Cek Kode</button>
+      </div>
+
+      <div id="custGwStatusMsg" class="hidden rounded-2xl px-3.5 py-2.5 text-xs font-bold"></div>
+
+      <!-- Verified Prize Panel -->
+      <div id="custGwVerifiedBox" class="hidden rounded-2xl bg-[#FFF5F8] border-2 border-[#F5B8CE] p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span id="custGwWinnerUser" class="text-xs font-black text-[#4A2036]">@-</span>
+          <span id="custGwPrizeTypeBadge" class="px-2.5 py-0.5 rounded-full bg-[#4A2036] text-[#FFE066] text-[10px] font-black">GIVEAWAY</span>
+        </div>
+        <div class="rounded-xl bg-white border border-[#F5B8CE] p-3 space-y-1">
+          <div class="text-[10px] font-bold text-[#9A637B]">Hadiah yang Terbuka:</div>
+          <div id="custGwPrizeDesc" class="text-xs font-black text-[#4A2036]">-</div>
+          <div id="custGwCalcSummary" class="text-[11px] font-extrabold text-emerald-700 pt-1"></div>
+        </div>
+
+        <!-- Optional extra info for instant Rp 0 claim -->
+        <div id="custGwInstantClaimWrap" class="hidden space-y-2.5">
+          <div>
+            <label class="block text-[10.5px] font-black text-[#4A2036] mb-1">Produk / Paket Hadiah yang Diambil</label>
+            <input id="custGwClaimProductInp" type="text" placeholder="Otomatis terisi dari produk pilihanmu atau tulis produk hadiah" class="w-full px-3 py-2 rounded-xl border border-[#F5B8CE] bg-white text-xs font-bold text-[#4A2036]" />
+          </div>
+          <div>
+            <label class="block text-[10.5px] font-black text-[#4A2036] mb-1">Catatan / Data Login (Opsional: Device / Email Invite)</label>
+            <input id="custGwClaimNoteInp" type="text" placeholder="Misal: iPhone / email@gmail.com (jika butuh invite)" class="w-full px-3 py-2 rounded-xl border border-[#F5B8CE] bg-white text-xs font-bold text-[#4A2036]" />
+          </div>
+          <button id="custGwInstantClaimBtn" type="button" class="w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-500 text-white text-xs font-black shadow-md cursor-pointer">
+            🎁 Klaim Hadiah Gratis (Rp 0 — Tanpa QRIS)
+          </button>
+        </div>
+
+        <!-- Apply discount to regular checkout -->
+        <button id="custGwApplyCheckoutBtn" type="button" class="w-full py-2.5 rounded-2xl bg-[#4A2036] hover:bg-[#D83162] text-[#FFE066] text-xs font-black transition cursor-pointer">
+          ✨ Terapkan Potongan ke Pesanan Aktif
+        </button>
+      </div>
+
+      <!-- Instant Claim Receipt -->
+      <div id="custGwSuccessBox" class="hidden rounded-2xl bg-emerald-50 border-2 border-emerald-300 p-4 space-y-3 text-xs"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const $ = (id) => document.getElementById(id);
+  window.__ARCHIE_ACTIVE_GW__ = null;
+
+  function getSb() {
+    if (typeof getSupabaseClient === 'function') return getSupabaseClient();
+    if (typeof supabaseClient !== 'undefined' && supabaseClient) return supabaseClient;
+    return null;
+  }
+
+  function esc(s) {
+    return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  }
+
+  function fmtRp(n) {
+    return 'Rp ' + Math.max(0, Math.round(Number(n) || 0)).toLocaleString('id-ID');
+  }
+
+  function setStatus(msg, isErr) {
+    const el = $('custGwStatusMsg');
+    if (!el) return;
+    el.textContent = msg;
+    el.className = 'rounded-2xl px-3.5 py-2.5 text-xs font-bold ' + (isErr ? 'bg-rose-50 border border-rose-200 text-rose-700' : 'bg-emerald-50 border border-emerald-200 text-emerald-700');
+    el.classList.remove('hidden');
+  }
+
+  function computeGwDiscount(camp, basePrice) {
+    const bp = Math.max(0, Number(basePrice) || 0);
+    const pType = String(camp.prize_type || 'FREE_ANY').toUpperCase();
+    const pVal = Math.max(0, Number(camp.prize_value) || 0);
+    const maxCap = Math.max(0, Number(camp.prize_max_cap) || 0);
+    let saved = 0;
+    let isFreeFull = false;
+
+    if (pType === 'FREE_ANY' || pType === 'FREE_PRODUCT') {
+      if (bp === 0) {
+        isFreeFull = true;
+        saved = 0;
+      } else {
+        saved = maxCap > 0 ? Math.min(bp, maxCap) : bp;
+        isFreeFull = (bp - saved) <= 0;
+      }
+    } else if (pType === 'DISCOUNT_RP') {
+      saved = Math.min(bp, pVal);
+      if (maxCap > 0) saved = Math.min(saved, maxCap);
+      isFreeFull = bp > 0 && (bp - saved) <= 0;
+    } else if (pType === 'DISCOUNT_PCT') {
+      saved = Math.round(bp * (Math.min(100, pVal) / 100));
+      if (maxCap > 0) saved = Math.min(saved, maxCap);
+      saved = Math.min(bp, saved);
+      isFreeFull = bp > 0 && (bp - saved) <= 0;
+    }
+    return { saved, finalPrice: Math.max(0, bp - saved), isFreeFull };
+  }
+
+  async function verifyGwCode(rawCode) {
+    const code = String(rawCode || '').trim().toUpperCase();
+    $('custGwVerifiedBox').classList.add('hidden');
+    $('custGwSuccessBox').classList.add('hidden');
+
+    if (!code || !code.startsWith('ARCHIEE-')) {
+      setStatus('Format kode giveaway harus diawali ARCHIEE- (contoh: ARCHIEE-7K2M).', true);
+      return;
+    }
+
+    const sb = getSb();
+    if (!sb) { setStatus('Koneksi Supabase belum siap.', true); return; }
+
+    setStatus('⏳ Memverifikasi kode ' + code + '...', false);
+
+    const { data: entry, error } = await sb
+      .from('giveaway_entries')
+      .select('*')
+      .eq('reward_code', code)
+      .maybeSingle();
+
+    if (error || !entry) {
+      setStatus('Kode ' + code + ' tidak ditemukan. Cek lagi huruf & angkanya yaa~', true);
+      return;
+    }
+    if (entry.status !== 'WINNER') {
+      setStatus('Kode ini belum aktif sebagai pemenang.', true);
+      return;
+    }
+    if (entry.redeemed_at) {
+      setStatus(`Kode ${code} udah pernah ditukar sebelumnya (No. Pesanan: ${entry.redeemed_order_id || '-'}).`, true);
+      return;
+    }
+
+    const { data: camp } = await sb
+      .from('giveaway_campaigns')
+      .select('*')
+      .eq('id', entry.campaign_id)
+      .maybeSingle();
+
+    if (!camp) {
+      setStatus('Data event giveaway untuk kode ini tidak ditemukan.', true);
+      return;
+    }
+
+    window.__ARCHIE_ACTIVE_GW__ = { entry, camp, code };
+
+    const curProd = (typeof currentOrder !== 'undefined' && currentOrder && currentOrder.productName) ? currentOrder.productName : '';
+    const curPlan = (typeof currentOrder !== 'undefined' && currentOrder && currentOrder.durationLabel) ? currentOrder.durationLabel : '';
+    const curBase = (typeof currentOrder !== 'undefined' && currentOrder && currentOrder.basePrice) ? Number(currentOrder.basePrice) : 0;
+
+    $('custGwWinnerUser').textContent = `🏆 ${entry.twitter_username} (${code})`;
+    $('custGwPrizeTypeBadge').textContent = camp.prize_type || 'GIVEAWAY';
+    $('custGwPrizeDesc').textContent = camp.prize_label || camp.title || 'Hadiah Giveaway';
+
+    const calc = computeGwDiscount(camp, curBase);
+    const pType = String(camp.prize_type || 'FREE_ANY').toUpperCase();
+
+    if (pType === 'FREE_PRODUCT' && camp.prize_product_keyword && curProd && !curProd.toLowerCase().includes(camp.prize_product_keyword.toLowerCase())) {
+      $('custGwCalcSummary').textContent = `⚠️ Khusus produk: "${camp.prize_product_keyword}". Pilih produk tersebut atau klaim langsung di bawah.`;
+    } else if (curBase > 0) {
+      $('custGwCalcSummary').textContent = `💰 Harga ${fmtRp(curBase)} → Jadi ${fmtRp(calc.finalPrice)} (Hemat ${fmtRp(calc.saved)})`;
+    } else {
+      $('custGwCalcSummary').textContent = pType.startsWith('FREE')
+        ? '✨ Hadiah Gratis Rp 0 — bisa langsung klaim sekarang atau pilih produk dulu di katalog!'
+        : '✨ Pilih produk di katalog dulu, lalu klik Terapkan Potongan!';
+    }
+
+    // Show instant Rp 0 claim if FREE_* or finalPrice === 0
+    const showInstant = pType === 'FREE_ANY' || pType === 'FREE_PRODUCT' || (curBase > 0 && calc.finalPrice === 0);
+    $('custGwInstantClaimWrap').classList.toggle('hidden', !showInstant);
+    if (showInstant) {
+      $('custGwClaimProductInp').value = curProd
+        ? `${curProd}${curPlan ? ' — ' + curPlan : ''}`
+        : (camp.prize_product_keyword || camp.prize_label || 'Hadiah Giveaway');
+    }
+
+    $('custGwApplyCheckoutBtn').classList.toggle('hidden', curBase <= 0);
+    $('custGwVerifiedBox').classList.remove('hidden');
+    setStatus('✅ Kode valid & siap digunakan!', false);
+  }
+
+  function applyGwToCurrentOrder() {
+    const gw = window.__ARCHIE_ACTIVE_GW__;
+    if (!gw || typeof currentOrder === 'undefined' || !currentOrder) return;
+    const { camp, code } = gw;
+    const pType = String(camp.prize_type || 'FREE_ANY').toUpperCase();
+    if (pType === 'FREE_PRODUCT' && camp.prize_product_keyword && currentOrder.productName &&
+        !String(currentOrder.productName).toLowerCase().includes(String(camp.prize_product_keyword).toLowerCase())) {
+      setStatus(`Kode ini khusus untuk produk "${camp.prize_product_keyword}" yaa~`, true);
+      return;
+    }
+    const calc = computeGwDiscount(camp, currentOrder.basePrice);
+    currentOrder.savedAmount = calc.saved;
+    currentOrder.discountPct = currentOrder.basePrice > 0 ? Math.round((calc.saved / currentOrder.basePrice) * 100) : 100;
+    if (typeof recalculateCurrentOrderTotals === 'function') recalculateCurrentOrderTotals();
+    if (typeof updateWheelCalculationUI === 'function') updateWheelCalculationUI(true);
+    setStatus(`🎉 Kode ${code} diterapkan! Total bayar sekarang ${fmtRp(currentOrder.finalPrice)}.`, false);
+    if (currentOrder.finalPrice > 0) {
+      setTimeout(() => $('custGiveawayModal').classList.add('hidden'), 1100);
+    }
+  }
+
+  async function instantClaimFreeOrder() {
+    const gw = window.__ARCHIE_ACTIVE_GW__;
+    if (!gw) return;
+    const sb = getSb();
+    if (!sb) return;
+
+    const btn = $('custGwInstantClaimBtn');
+    btn.disabled = true;
+    btn.textContent = '⏳ Memproses klaim & membuat tiket garansi...';
+
+    try {
+      const prodText = ($('custGwClaimProductInp').value || '').trim() || gw.camp.prize_label || 'Hadiah Giveaway';
+      const noteText = ($('custGwClaimNoteInp').value || '').replace(/[\|\[\]]/g, ' ').trim();
+      const accessPin = String(Math.floor(1000 + Math.random() * 9000));
+      const expMs = Date.now() + 30 * 24 * 3600 * 1000;
+      const custDataTag = noteText ? `|CUST_DATA:${noteText}` : '';
+      const planLabel = `🎁 Giveaway (${gw.code}) [GARANSI:UNCLAIMED|EXP:${expMs}${custDataTag}|GW:${gw.code}|CUST_DISC:100|CUST_SAVED:0|CUST_FINAL:0]`;
+
+      const { data: savedRow, error: insErr } = await sb.from('orders').insert({
+        initials: `${gw.entry.twitter_username} 🎁 Giveaway`,
+        product_name: prodText,
+        plan_label: planLabel,
+        base_price: 0,
+        discount_pct: 100,
+        saved_amount: 0,
+        final_price: 0,
+        status: 'PAID',
+        access_pin: accessPin
+      }).select().single();
+
+      if (insErr || !savedRow) throw (insErr || new Error('Gagal membuat order giveaway'));
+
+      const orderCode = savedRow.order_code || ('ARC-' + String(savedRow.id).padStart(5, '0'));
+      if (!savedRow.order_code) {
+        await sb.from('orders').update({ order_code: orderCode }).eq('id', savedRow.id);
+      }
+
+      await sb.from('giveaway_entries').update({
+        redeemed_at: new Date().toISOString(),
+        redeemed_order_id: orderCode
+      }).eq('id', gw.entry.id);
+
+      if (typeof sendTelegramNotification === 'function') {
+        sendTelegramNotification(
+          `🎁 <b>KLAIM GIVEAWAY MASUK (Rp 0 / PAID)</b>\n` +
+          `📦 <b>No. Pesanan:</b> <code>${orderCode}</code>\n` +
+          `👤 <b>Pemenang:</b> ${gw.entry.twitter_username}\n` +
+          `🎟️ <b>Kode:</b> <code>${gw.code}</code>\n` +
+          `🛠️ <b>Hadiah:</b> ${prodText}\n` +
+          `🔐 <b>PIN Garansi:</b> <code>${accessPin}</code>`
+        );
+      }
+
+      window.__ARCHIE_ACTIVE_GW__ = null;
+      $('custGwVerifiedBox').classList.add('hidden');
+      const sbBox = $('custGwSuccessBox');
+      sbBox.innerHTML = `
+        <div class="font-black text-emerald-700 text-sm">🎉 Klaim Berhasil &amp; Masuk Antrean Mimin!</div>
+        <p class="font-semibold text-[#5C3147]">Pesanan giveaway kamu otomatis terhubung ke Web Admin &amp; Portal Garansi.</p>
+        <div class="rounded-xl bg-[#4A2036] text-[#FFE066] p-3 space-y-1 font-mono">
+          <div>No. Pesanan: <b>${esc(orderCode)}</b></div>
+          <div>PIN Garansi: <b>${esc(accessPin)}</b></div>
+        </div>
+        <p class="text-[11px] font-bold text-[#7A4961]">📸 Screenshot tiket ini &amp; konfirmasi ke WA Mimin Archie biar hadiahnya langsung diproses yaa!</p>
+        <a href="/garansi" class="block w-full text-center py-2.5 rounded-xl bg-[#D83162] text-white font-black">🎫 Buka Portal Garansi</a>
+      `;
+      sbBox.classList.remove('hidden');
+      setStatus('🎉 Hadiah giveaway resmi diklaim!', false);
+    } catch (e) {
+      setStatus('Gagal klaim: ' + (e.message || e), true);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '🎁 Klaim Hadiah Gratis (Rp 0 — Tanpa QRIS)';
+    }
+  }
+
+  window.ArchieGiveawayBuildOrderTag = function() {
+    const gw = window.__ARCHIE_ACTIVE_GW__;
+    return (gw && gw.code) ? `|GW:${gw.code}` : '';
+  };
+
+  window.ArchieGiveawayMarkRedeemed = async function(orderCode) {
+    const gw = window.__ARCHIE_ACTIVE_GW__;
+    if (!gw || !gw.entry) return;
+    const sb = getSb();
+    if (!sb) return;
+    try {
+      await sb.from('giveaway_entries').update({
+        redeemed_at: new Date().toISOString(),
+        redeemed_order_id: String(orderCode || '')
+      }).eq('id', gw.entry.id);
+      window.__ARCHIE_ACTIVE_GW__ = null;
+    } catch (_) {}
+  };
+
+  $('openCustGiveawayBtn').addEventListener('click', () => $('custGiveawayModal').classList.remove('hidden'));
+  $('closeCustGiveawayBtn').addEventListener('click', () => $('custGiveawayModal').classList.add('hidden'));
+  $('custGwVerifyBtn').addEventListener('click', () => verifyGwCode($('custGwCodeInput').value));
+  $('custGwApplyCheckoutBtn').addEventListener('click', applyGwToCurrentOrder);
+  $('custGwInstantClaimBtn').addEventListener('click', instantClaimFreeOrder);
+
+  // Auto-open & verify if URL has ?gw=ARCHIEE-XXXX
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const gwParam = params.get('gw');
+    if (gwParam && gwParam.toUpperCase().startsWith('ARCHIEE-')) {
+      $('custGwCodeInput').value = gwParam.toUpperCase();
+      $('custGiveawayModal').classList.remove('hidden');
+      setTimeout(() => verifyGwCode(gwParam), 450);
+    }
+  } catch (_) {}
 })();
 </script>
 
