@@ -17,26 +17,22 @@
 </head>
 <body>
   <div class="grid-backdrop" aria-hidden="true"></div>
-  <div class="aura-layer" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-    <div class="orb orb-4"></div>
-    <div class="orb orb-5"></div>
+  <div class="flower-field" aria-hidden="true">
+    <svg width="0" height="0" style="position:absolute;"><defs>
+      <filter id="airBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5.5" /></filter>
+      <filter id="airBlurSoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.8" /></filter>
+    </defs></svg>
+    <svg class="air-flower fl-1" viewBox="0 0 160 160"><g filter="url(#airBlur)"><circle cx="80" cy="44" r="24" fill="#B5CEFF"/><circle cx="114" cy="68" r="24" fill="#B5CEFF"/><circle cx="101" cy="108" r="24" fill="#B5CEFF"/><circle cx="59" cy="108" r="24" fill="#B5CEFF"/><circle cx="46" cy="68" r="24" fill="#B5CEFF"/><circle cx="80" cy="50" r="18" fill="#B7F0C8"/><circle cx="108" cy="70" r="18" fill="#B7F0C8"/><circle cx="97" cy="103" r="18" fill="#B7F0C8"/><circle cx="63" cy="103" r="18" fill="#B7F0C8"/><circle cx="52" cy="70" r="18" fill="#B7F0C8"/></g><circle cx="80" cy="80" r="12" fill="#FFFFFF" filter="url(#airBlurSoft)"/></svg>
+    <svg class="air-flower fl-2" viewBox="0 0 160 160"><g filter="url(#airBlur)"><circle cx="80" cy="44" r="24" fill="#A6D4FF"/><circle cx="114" cy="68" r="24" fill="#A6D4FF"/><circle cx="101" cy="108" r="24" fill="#A6D4FF"/><circle cx="59" cy="108" r="24" fill="#A6D4FF"/><circle cx="46" cy="68" r="24" fill="#A6D4FF"/><circle cx="80" cy="51" r="18" fill="#F8A5D8"/><circle cx="107" cy="70" r="18" fill="#F8A5D8"/><circle cx="96" cy="102" r="18" fill="#F8A5D8"/><circle cx="64" cy="102" r="18" fill="#F8A5D8"/><circle cx="53" cy="70" r="18" fill="#F8A5D8"/></g><circle cx="80" cy="80" r="12" fill="#FFFFFF" filter="url(#airBlurSoft)"/></svg>
+    <svg class="air-flower fl-3" viewBox="0 0 160 160"><g filter="url(#airBlur)"><circle cx="80" cy="46" r="22" fill="#A8D39A"/><circle cx="112" cy="69" r="22" fill="#A8D39A"/><circle cx="100" cy="106" r="22" fill="#A8D39A"/><circle cx="60" cy="106" r="22" fill="#A8D39A"/><circle cx="48" cy="69" r="22" fill="#A8D39A"/></g><circle cx="80" cy="80" r="18" fill="#F79CC4" filter="url(#airBlur)"/></svg>
+    <svg class="air-flower fl-4" viewBox="0 0 160 160"><g filter="url(#airBlurSoft)" fill="none" stroke="#D5C2FA" stroke-width="9"><circle cx="80" cy="48" r="20"/><circle cx="110" cy="70" r="20"/><circle cx="98" cy="105" r="20"/><circle cx="62" cy="105" r="20"/><circle cx="50" cy="70" r="20"/></g><circle cx="80" cy="80" r="26" fill="#FFFFFF"/><circle cx="80" cy="80" r="14" fill="#8AE6C4" filter="url(#airBlurSoft)"/></svg>
+    <svg class="air-flower fl-5" viewBox="0 0 160 160"><g filter="url(#airBlur)"><ellipse cx="80" cy="42" rx="16" ry="26" fill="#A7E8B8"/><ellipse cx="80" cy="118" rx="16" ry="26" fill="#A7E8B8"/><ellipse cx="42" cy="80" rx="26" ry="16" fill="#A7E8B8"/><ellipse cx="118" cy="80" rx="26" ry="16" fill="#A7E8B8"/><ellipse cx="80" cy="56" rx="11" ry="18" fill="#7C8BFF"/><ellipse cx="80" cy="104" rx="11" ry="18" fill="#7C8BFF"/><ellipse cx="56" cy="80" rx="18" ry="11" fill="#7C8BFF"/><ellipse cx="104" cy="80" rx="18" ry="11" fill="#7C8BFF"/></g></svg>
+    <svg class="air-flower fl-6" viewBox="0 0 160 160"><g filter="url(#airBlur)"><ellipse cx="80" cy="44" rx="17" ry="25" fill="#D4B0FA"/><ellipse cx="80" cy="116" rx="17" ry="25" fill="#D4B0FA"/><ellipse cx="44" cy="80" rx="25" ry="17" fill="#D4B0FA"/><ellipse cx="116" cy="80" rx="25" ry="17" fill="#D4B0FA"/><circle cx="80" cy="80" r="16" fill="#E962A8"/></g></svg>
+    <svg class="air-flower fl-7" viewBox="0 0 160 160"><g filter="url(#airBlurSoft)" fill="none" stroke="#A6D5FF" stroke-width="9"><circle cx="80" cy="48" r="20"/><circle cx="110" cy="70" r="20"/><circle cx="98" cy="105" r="20"/><circle cx="62" cy="105" r="20"/><circle cx="50" cy="70" r="20"/></g><circle cx="80" cy="80" r="26" fill="#FFFFFF"/><circle cx="80" cy="80" r="14" fill="#F7A1D3" filter="url(#airBlurSoft)"/></svg>
+    <svg class="air-flower fl-8" viewBox="0 0 160 160"><g filter="url(#airBlur)"><circle cx="80" cy="48" r="22" fill="#F8D8B8"/><circle cx="112" cy="80" r="22" fill="#F8D8B8"/><circle cx="80" cy="112" r="22" fill="#F8D8B8"/><circle cx="48" cy="80" r="22" fill="#F8D8B8"/></g><circle cx="80" cy="80" r="15" fill="#CFA6F7" filter="url(#airBlurSoft)"/></svg>
+    <svg class="air-flower fl-9" viewBox="0 0 160 160"><g filter="url(#airBlur)"><circle cx="80" cy="46" r="22" fill="#F9C5D5"/><circle cx="112" cy="69" r="22" fill="#F9C5D5"/><circle cx="100" cy="106" r="22" fill="#F9C5D5"/><circle cx="60" cy="106" r="22" fill="#F9C5D5"/><circle cx="48" cy="69" r="22" fill="#F9C5D5"/></g><circle cx="80" cy="80" r="14" fill="#D83B48" filter="url(#airBlurSoft)"/></svg>
+    <svg class="air-flower fl-10" viewBox="0 0 160 160"><g filter="url(#airBlur)"><circle cx="80" cy="46" r="22" fill="#C4DBF8"/><circle cx="112" cy="69" r="22" fill="#C4DBF8"/><circle cx="100" cy="106" r="22" fill="#C4DBF8"/><circle cx="60" cy="106" r="22" fill="#C4DBF8"/><circle cx="48" cy="69" r="22" fill="#C4DBF8"/></g><circle cx="80" cy="80" r="14" fill="#4658C4" filter="url(#airBlurSoft)"/></svg>
   </div>
-  <svg class="botanical-accent botanical-top-right" viewBox="0 0 240 240" fill="none" aria-hidden="true">
-    <circle cx="120" cy="70" r="46" fill="#FF9EBB" />
-    <circle cx="165" cy="115" r="44" fill="#C8B6FF" />
-    <circle cx="120" cy="162" r="46" fill="#FFE99E" />
-    <circle cx="75" cy="115" r="44" fill="#A8ECD7" />
-    <circle cx="120" cy="116" r="24" fill="#FFFDFB" />
-  </svg>
-  <svg class="botanical-accent botanical-mid-left" viewBox="0 0 220 220" fill="none" aria-hidden="true">
-    <circle cx="110" cy="62" r="42" fill="#B3E5FC" />
-    <circle cx="152" cy="108" r="42" fill="#FFC9A6" />
-    <circle cx="110" cy="152" r="42" fill="#FF9EBB" />
-    <circle cx="68" cy="108" r="42" fill="#C8B6FF" />
-  </svg>
   <header class="topbar no-print">
     <a class="brand-mini" href="#top">
       <img id="navLogoImg" src="logo.png" alt="Logo Archie'pelago" />
@@ -84,9 +80,9 @@
     </section>
     <div class="toc-wrap no-print" aria-label="Daftar Isi">
       <div class="toc-grid">
-        <a class="toc-pill" href="#tentang"><span class="toc-num mono">01</span><span class="toc-label">Tentang Kami</span></a>
+        <a class="toc-pill" href="#tentang"><span class="toc-num mono">01</span><span class="toc-label">Tentang Toko</span></a>
         <a class="toc-pill" href="#ekosistem"><span class="toc-num mono">02</span><span class="toc-label">Ekosistem Web</span></a>
-        <a class="toc-pill" href="#keunggulan"><span class="toc-num mono">03</span><span class="toc-label">Standar Kerja Kami</span></a>
+        <a class="toc-pill" href="#keunggulan"><span class="toc-num mono">03</span><span class="toc-label">Standar Kerja</span></a>
         <a class="toc-pill" href="#standar-chat"><span class="toc-num mono">04</span><span class="toc-label">Standar Order &amp; Klaim</span></a>
         <a class="toc-pill" href="#produk"><span class="toc-num mono">05</span><span class="toc-label">Fokus Produk</span></a>
         <a class="toc-pill" href="#kontak"><span class="toc-num mono">06</span><span class="toc-label">Kontak &amp; Verifikasi</span></a>
@@ -95,15 +91,15 @@
     <section id="tentang">
       <div class="section-head">
         <div>
-          <div class="section-kicker mono">01 — TENTANG KAMI</div>
-          <h2 class="section-title serif">Profil singkat toko untuk bahan pertimbangan Kakak FH</h2>
+          <div class="section-kicker mono">01 — TENTANG TOKO</div>
+          <h2 class="section-title serif">Kenalan singkat sebelum bergabung bareng Kakak FH</h2>
         </div>
-        <p class="section-desc">Gambaran singkat sistem kerja dan kesiapan operasional Archie'pelago sebagai bahan verifikasi sebelum Kakak menerima kami sebagai reseller.</p>
+        <p class="section-desc">Gambaran singkat sistem kerja dan kesiapan operasional Archie'pelago buat bahan pertimbangan Kakak FH.</p>
       </div>
       <div class="about-grid">
         <div class="glass-card about-main">
           <p><strong>Archie'pelago</strong> (dikelola langsung oleh <strong>Mimin Archie</strong>) adalah storefront &amp; reseller layanan digital subscription yang berjalan dengan <strong>ekosistem 4 web mandiri</strong>—mulai dari katalog customer, portal tiket garansi &amp; loyalty card, sampai command center admin untuk pencatatan order dan arus kas.</p>
-          <p>Halaman ini kami susun sebagai profil pengajuan reseller agar Kakak FH bisa menilai langsung kesiapan sistem dan keseriusan kami. Setiap pesanan sudah dilengkapi kode tracking unik (<span class="mono">ARC-XXXX</span>), PIN verifikasi garansi, serta pengecekan kendala mandiri sebelum kami laporkan—agar tidak membebani waktu maupun antrean admin FH.</p>
+          <p>Halaman ini saya susun sebagai profil pengajuan reseller supaya Kakak FH bisa lihat langsung kesiapan sistem dan cara kerjanya. Setiap pesanan udah dilengkapi kode tracking unik (<span class="mono">ARC-XXXX</span>), PIN verifikasi garansi, T.O.S berulang, dan pengecekan kendala mandiri dulu sebelum dilaporkan—biar nggak ngebebanin waktu maupun antrean admin FH.</p>
           <p>Jalur penjualan aktif berjalan melalui X/Twitter utama (<a href="https://x.com/Archiepleago" target="_blank" rel="noopener" style="color:var(--pink-deep); font-weight:700; text-decoration:none;">@Archiepleago</a>), arsip testimoni publik (<a href="https://x.com/archietestie" target="_blank" rel="noopener" style="color:var(--lavender-deep); font-weight:700; text-decoration:none;">@archietestie</a>), katalog web live, dan WhatsApp Business.</p>
         </div>
         <div class="about-highlights">
@@ -120,7 +116,7 @@
           <div class="section-kicker mono">02 — EKOSISTEM WEB</div>
           <h2 class="section-title serif">Bukti infrastruktur web yang sudah aktif berjalan</h2>
         </div>
-        <p class="section-desc">Sebagai bahan verifikasi bahwa Archie'pelago dikelola serius jangka panjang—seluruh alur order, tiket garansi, dan pencatatan sudah berjalan di sistem web mandiri.</p>
+        <p class="section-desc">Biar kelihatan kalau Archie'pelago dikelola serius buat jangka panjang—alur order, tiket garansi, pembukuan, sampai update aturan udah jalan di 4 web mandiri.</p>
       </div>
       <div class="showcase-grid">
         <article class="glass-card showcase-card">
@@ -179,6 +175,23 @@
         </article>
         <article class="glass-card showcase-card">
           <div class="preview-frame">
+            <img class="preview-real-img js-optional-shot" src="ss-editor.png" alt="Preview Web Editor Full Live CMS" />
+            <div class="preview-browser-bar"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span class="preview-url-pill mono">web editor • full live cms</span></div>
+            <div class="mock-body">
+              <div class="mock-row"><span class="mock-pill" style="background:#FFF0F5; color:#D94E7A;">⚡ Live CMS Publish</span><span class="mock-pill" style="background:#F3EEFF; color:#6F52C8;">📜 Dual T.O.S Editor</span><span class="mock-pill" style="background:#E8FBF4; color:#1E8A6E;">🛡️ Floor Price Guard</span></div>
+              <div class="mock-grid-mini"><div class="mock-tile"><strong>Update T.O.S</strong><span>Sync ke Web Live</span></div><div class="mock-tile"><strong>Aturan FH</strong><span>Langsung Tayang</span></div><div class="mock-tile"><strong>Pricelist</strong><span>Anti-Under</span></div></div>
+              <div class="mock-row" style="justify-content:space-between;"><span class="mono" style="font-size:0.66rem; color:var(--ink-muted);">1-klik Terbitkan Live → Supabase</span><span class="mock-pill" style="background:#FFF7E0; color:#8A6914;">✓ Double Confirm</span></div>
+            </div>
+          </div>
+          <div class="showcase-meta">
+            <div class="showcase-top"><span class="showcase-tag bg-sky">Full Live CMS</span><span class="mono" style="font-size:0.72rem; color:var(--ink-muted);">REALTIME</span></div>
+            <h3>Web Editor (Update Kebijakan FH Seketika)</h3>
+            <p>Kalau ada kebijakan baru, update aturan garansi, atau perubahan harga dari Kakak FH, bisa langsung saya masukkan lewat Web Editor dan otomatis tayang real-time di Web Customer &amp; Web Garansi.</p>
+            <span class="showcase-link" style="color:var(--sky-deep); cursor:default;">✓ Sinkron Langsung ke Storefront &amp; Portal Garansi</span>
+          </div>
+        </article>
+        <article class="glass-card showcase-card showcase-wide">
+          <div class="preview-frame">
             <img class="preview-real-img js-optional-shot" src="ss-testi.png" alt="Preview Vault Testimoni @archietestie" />
             <div class="preview-browser-bar"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span class="preview-url-pill mono">x.com/archietestie</span></div>
             <div class="mock-body">
@@ -198,27 +211,30 @@
     <section id="keunggulan">
       <div class="section-head">
         <div>
-          <div class="section-kicker mono">03 — STANDAR KERJA KAMI</div>
-          <h2 class="section-title serif">6 hal yang kami siapkan agar tidak merepotkan admin FH</h2>
+          <div class="section-kicker mono">03 — STANDAR KERJA &amp; NILAI TAMBAH</div>
+          <h2 class="section-title serif">9 hal yang disiapkan biar nggak merepotkan admin FH</h2>
         </div>
-        <p class="section-desc">Kami berusaha menjaga alur order, laporan kendala, dan pembayaran kulakan serapi mungkin agar memudahkan tim FH saat menangani pesanan dari kami.</p>
+        <p class="section-desc">Alur order, edukasi T.O.S, troubleshooting mandiri, sampai pembayaran kulakan dijaga serapi mungkin supaya enak dan ringan waktu ditangani admin FH.</p>
       </div>
       <div class="values-grid">
-        <div class="glass-card value-card"><div style="display:flex; justify-content:space-between; align-items:center;"><span class="value-icon bg-pink">🏛️</span><span class="value-num mono">01</span></div><h3>Ekosistem 4 Web Mandiri (Serius Jangka Panjang)</h3><p>Kami bukan reseller musiman. Infrastruktur web katalog, tiket garansi, admin database, dan live CMS dibangun sendiri untuk operasional jangka panjang.</p></div>
-        <div class="glass-card value-card"><div style="display:flex; justify-content:space-between; align-items:center;"><span class="value-icon bg-lav">🛡️</span><span class="value-num mono">02</span></div><h3>Minim Klaim Palsu &amp; Minim Drama</h3><p>Customer wajib punya Kode ARC + PIN resmi dan melewati pengecekan masa aktif serta TOS garansi mandiri sebelum laporan diteruskan ke FH.</p></div>
-        <div class="glass-card value-card"><div style="display:flex; justify-content:space-between; align-items:center;"><span class="value-icon bg-mint">🧩</span><span class="value-num mono">03</span></div><h3>Tracking Order ARC-XXXX &amp; Anti-Double-Assign</h3><p>Setiap akun dan slot sharing tercatat per kode <span class="mono">ARC-XXXX</span> lengkap dengan tipe device customer, mencegah akun bentrok atau salah kirim profil.</p></div>
-        <div class="glass-card value-card"><div style="display:flex; justify-content:space-between; align-items:center;"><span class="value-icon bg-peach">💬</span><span class="value-num mono">04</span></div><h3>Format Chat ke FH Singkat &amp; Jelas</h3><p>Semua order baru maupun laporan garansi dikirim dengan format baku yang rapi—produk, tipe, durasi, device, dan kode tracking langsung kebaca sekali lihat.</p></div>
-        <div class="glass-card value-card"><div style="display:flex; justify-content:space-between; align-items:center;"><span class="value-icon bg-sky">🎡</span><span class="value-num mono">05</span></div><h3>Mesin Repeat Order Organik (Gacha + Loyalty ARCX-)</h3><p>Kombinasi Wheel Gacha diskon 1–5% dan kartu stempel Loyalty <span class="mono">ARCX-</span> (7-stamp cycle) menjaga customer balik order rutin tanpa perang harga.</p></div>
-        <div class="glass-card value-card"><div style="display:flex; justify-content:space-between; align-items:center;"><span class="value-icon bg-butter">💳</span><span class="value-num mono">06</span></div><h3>Disiplin Arus Kas &amp; Bayar Kulakan Tepat Waktu</h3><p>Pembukuan 5 kantong memisahkan <strong>Modal FH</strong>, Cadangan Garansi (15% GP), Dana Fungsional (10% GP), dan Profit Bersih—dana kulakan selalu siap bayar tepat waktu.</p></div>
+        <div class="glass-card value-card"><div style="display:flex; justify-content:space-between; align-items:center;"><span class="value-icon bg-pink">📜</span><span class="value-num mono">01</span></div><h3>T.O.S Diulang di 3 Titik (Anti Playing Victim)</h3><p>Aturan toko dan T.O.S khusus per aplikasi ditampilkan ulang di Web Storefront sebelum bayar, di Portal Garansi, dan di chat WA Handover—menutup celah customer pura-pura tidak tahu aturan atau playing victim.</p></div>
+        <div class="glass-card value-card"><div style="display:flex; justify-content:space-between; align-items:center;"><span class="value-icon bg-sky">⚡</span><span class="value-num mono">02</span></div><h3>Web Editor Live CMS (Kebijakan Baru FH Langsung Tayang)</h3><p>Punya Web Editor mandiri yang tersambung live ke Web Customer &amp; Garansi. Kalau ada kebijakan baru, update aturan garansi, atau perubahan harga dari Kakak FH, bisa langsung saya masukkan dan tayang seketika.</p></div>
+        <div class="glass-card value-card"><div style="display:flex; justify-content:space-between; align-items:center;"><span class="value-icon bg-lav">🧠</span><span class="value-num mono">03</span></div><h3>Troubleshooting Rasional Mandiri Sebelum Tanya FH</h3><p>Setiap ada komplikasi dari customer, saya selalu cari tahu dan cek teknis sendiri dulu secara rasional (cek device, jaringan/Household, screen limit, &amp; bukti SS penuh). Baru hubungi Kakak FH kalau memang belum terjawab atau murni kendala pusat.</p></div>
+        <div class="glass-card value-card"><div style="display:flex; justify-content:space-between; align-items:center;"><span class="value-icon bg-mint">🛡️</span><span class="value-num mono">04</span></div><h3>Filter Anti-Fake Claim &amp; Kunci Tiket 24 Jam</h3><p>Setiap order punya kode <span class="mono">ARC-XXXX</span> + kata sandi tiket, wajib SS login awal maks 1×12 jam agar garansi aktif, live countdown durasi, dan tiket otomatis terkunci 24 jam setelah habis—klaim palsu tersaring otomatis.</p></div>
+        <div class="glass-card value-card"><div style="display:flex; justify-content:space-between; align-items:center;"><span class="value-icon bg-peach">🧩</span><span class="value-num mono">05</span></div><h3>Tracking Slot Grid &amp; Histori Device (Anti-Bentrok)</h3><p>Data device, email, atau nomor HP customer langsung tertangkap sejak form checkout dan dicatat per <span class="mono">ARC-XXXX</span> di Master Slot Grid, mencegah double-assign profil sharing atau tertukar saat renewal.</p></div>
+        <div class="glass-card value-card"><div style="display:flex; justify-content:space-between; align-items:center;"><span class="value-icon bg-pink">💬</span><span class="value-num mono">06</span></div><h3>Format Chat Order &amp; Klaim Auto-Convert</h3><p>Order baru maupun laporan kendala ke FH langsung ter-generate otomatis dari Web Admin dalam format baku yang rapi—produk, tipe, durasi, device customer, dan kode tracking langsung kebaca sekali lihat.</p></div>
+        <div class="glass-card value-card"><div style="display:flex; justify-content:space-between; align-items:center;"><span class="value-icon bg-lav">🔒</span><span class="value-num mono">07</span></div><h3>Floor Price Guard (Anti Banting Harga)</h3><p>Di Web Editor sudah terpasang batas harga minimum sesuai kesepakatan, sehingga meski ada diskon Wheel Gacha 1–5%, harga jual akhir tetap aman dan tidak merusak stabilitas harga pasar FH.</p></div>
+        <div class="glass-card value-card"><div style="display:flex; justify-content:space-between; align-items:center;"><span class="value-icon bg-butter">💳</span><span class="value-num mono">08</span></div><h3>Disiplin Arus Kas 5 Kantong (Kulakan Siap Tepat Waktu)</h3><p>Pembukuan otomatis memisahkan <strong>Modal FH</strong>, Cadangan Garansi (15% GP), Dana Fungsional (10% GP), dan Profit Bersih—dana kulakan tidak pernah tercampur uang pribadi dan siap dibayar tepat waktu.</p></div>
+        <div class="glass-card value-card"><div style="display:flex; justify-content:space-between; align-items:center;"><span class="value-icon bg-mint">🎡</span><span class="value-num mono">09</span></div><h3>Repeat Order Organik (Gacha + Loyalty ARCX-)</h3><p>Kombinasi Wheel Gacha 1–5% dan kartu stempel digital <span class="mono">ARCX-</span> (7-stamp cycle) membuat customer balik perpanjang secara organik, sehingga aliran order rutin ke FH ikut terjaga tanpa perang harga.</p></div>
       </div>
     </section>
     <section id="standar-chat">
       <div class="section-head">
         <div>
           <div class="section-kicker mono">04 — STANDAR ORDER &amp; KLAIM</div>
-          <h2 class="section-title serif">Contoh format chat yang kami kirim saat order &amp; klaim</h2>
+          <h2 class="section-title serif">Contoh format chat saat order &amp; klaim garansi</h2>
         </div>
-        <p class="section-desc">Format baku yang ter-generate otomatis dari sistem admin kami agar mudah dibaca admin FH tanpa perlu tanya ulang detail produk, durasi, atau device customer.</p>
+        <p class="section-desc">Format baku yang otomatis keluar dari Web Admin supaya langsung kebaca jelas tanpa admin FH perlu tanya ulang detail produk, durasi, atau device customer.</p>
       </div>
       <div class="wa-grid">
         <div class="glass-card wa-card">
@@ -275,9 +291,9 @@ Terima kasih sebelumnyaa Kak Ndeya! ( ˶˘ ³˘)♡</textarea>
       <div class="section-head">
         <div>
           <div class="section-kicker mono">05 — FOKUS PRODUK &amp; KOMITMEN</div>
-          <h2 class="section-title serif">Kategori produk yang kami pasarkan &amp; komitmen kepatuhan</h2>
+          <h2 class="section-title serif">Kategori produk &amp; komitmen ikut aturan FH</h2>
         </div>
-        <p class="section-desc">Berikut kategori aplikasi yang biasa kami pasarkan ke customer, beserta komitmen penuh kami untuk mematuhi seluruh aturan main dari Kakak FH.</p>
+        <p class="section-desc">Ini kategori aplikasi yang biasa dipasarkan ke customer, plus komitmen penuh untuk ikut semua aturan dari Kakak FH.</p>
       </div>
       <div class="product-grid">
         <div class="glass-card product-card"><div class="product-cat-title"><span style="color:var(--pink-deep);">🎬</span> Streaming &amp; Cinema</div><div class="pill-list"><span class="app-pill">Netflix</span><span class="app-pill">Disney+</span><span class="app-pill">Prime Video</span><span class="app-pill">HBO / Max</span><span class="app-pill">YouTube Premium</span></div></div>
@@ -286,7 +302,7 @@ Terima kasih sebelumnyaa Kak Ndeya! ( ˶˘ ³˘)♡</textarea>
         <div class="glass-card product-card"><div class="product-cat-title"><span style="color:var(--mint-deep);">✨</span> AI &amp; Productivity</div><div class="pill-list"><span class="app-pill">Gemini Advanced</span><span class="app-pill">ChatGPT Plus</span><span class="app-pill">Google Drive</span><span class="app-pill">Grammarly</span><span class="app-pill">Notion</span></div></div>
       </div>
       <div class="glass-card commitment-card">
-        <div class="commitment-title">🤝 4 Komitmen Kepatuhan Archie'pelago kepada Pihak FH</div>
+        <div class="commitment-title">🤝 4 Komitmen Archie'pelago ke Kakak FH</div>
         <div class="commitment-grid">
           <div class="commitment-item"><span class="check-badge">✓</span><div><strong>Patuh Regulasi &amp; Aturan Garansi FH</strong>Mengikuti seluruh SOP penggunaan device, batas login, dan syarat garansi yang ditetapkan supplier.</div></div>
           <div class="commitment-item"><span class="check-badge">✓</span><div><strong>Menjaga Stabilitas Harga Pasar</strong>Tidak melakukan banting harga / predatory pricing yang merusak ekosistem reseller dan nilai produk FH.</div></div>
@@ -299,7 +315,7 @@ Terima kasih sebelumnyaa Kak Ndeya! ( ˶˘ ³˘)♡</textarea>
       <div class="glass-card cta-card">
         <div class="hero-pill" style="margin-bottom:14px;"><span>🌸</span><span>RESELLER ONBOARDING &amp; VERIFICATION</span></div>
         <h2 class="serif">Terima Kasih Sudah Meninjau Profil Archie'pelago</h2>
-        <p>Besar harapan kami bisa diterima dan dipercaya bergabung sebagai reseller resmi di bawah Kakak FH. Jika ada syarat tambahan, ketentuan pricelist, atau berkas lain yang perlu kami lengkapi, silakan hubungi Mimin Archie lewat kontak di bawah ini.</p>
+        <p>Semoga Archie'pelago bisa diterima dan dipercaya jadi bagian dari reseller Kakak FH. Kalau ada syarat tambahan, aturan pricelist, atau info lain yang perlu saya lengkapi, boleh langsung kabari lewat kontak di bawah ya, Kak.</p>
         <div class="hero-actions no-print">
           <a class="btn btn-primary" href="https://wa.me/6283876676797?text=Halo%20Mimin%20Archie%2C%20aku%20dari%20pihak%20FH%20sudah%20meninjau%20profil%20Archie'pelago%20dan%20ingin%20konfirmasi%20pendaftaran%20reseller." target="_blank" rel="noopener">💬 Hubungi Mimin via WhatsApp</a>
           <a class="btn btn-secondary" href="https://archiepelago.my.id" target="_blank" rel="noopener">🛍️ Cek Storefront</a>
@@ -318,6 +334,7 @@ Terima kasih sebelumnyaa Kak Ndeya! ( ˶˘ ³˘)♡</textarea>
       <p>© Archie'pelago — Business Account &amp; Partner Profile • Disusun oleh Mimin Archie</p>
     </footer>
   </main>
+  <div class="scallop-footer-bar" aria-hidden="true"></div>
   <script src="partner.js"></script>
 </body>
 </html>
