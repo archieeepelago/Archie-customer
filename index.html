@@ -7948,6 +7948,54 @@
     return out;
   }
 
+  function escapeGwRegex(s) {
+    return String(s || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function matchGwDurationPhrase(targetDur, planLabel) {
+    const t = String(targetDur || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    const pl = String(planLabel || '').toLowerCase();
+    if (!t) return true;
+    // Strict phrase match with numeric/word boundaries so "1 hari" NEVER matches "1 bulan", "7 hari", "30 hari", or "1 tahun"!
+    const mNumUnit = t.match(/^(\d+)\s*(hari|hr|day|d|minggu|mgg|week|w|bulan|bln|month|m|tahun|thn|year|y)s?$/i);
+    if (mNumUnit) {
+      const num = mNumUnit[1];
+      const u = mNumUnit[2].toLowerCase();
+      let unitPat = escapeGwRegex(u);
+      if (['hari','hr','day','d'].includes(u)) unitPat = '(?:hari|hr|days?|d)';
+      else if (['minggu','mgg','week','w'].includes(u)) unitPat = '(?:minggu|mgg|weeks?|w)';
+      else if (['bulan','bln','month','m'].includes(u)) unitPat = '(?:bulan|bln|months?|mo)';
+      else if (['tahun','thn','year','y'].includes(u)) unitPat = '(?:tahun|thn|years?|yr)';
+      const rx = new RegExp('(?:^|[^0-9a-z])' + num + '\\s*' + unitPat + '(?:$|[^a-z])', 'i');
+      if (rx.test(pl)) return true;
+      // Exact alias: 7 hari <-> 1 minggu, 12 bulan <-> 1 tahun
+      if (num === '7' && ['hari','hr','day','d'].includes(u) && /(?:^|[^0-9a-z])1\s*(?:minggu|mgg|week)(?:$|[^a-z])/i.test(pl)) return true;
+      if (num === '1' && ['minggu','mgg','week','w'].includes(u) && /(?:^|[^0-9a-z])7\s*(?:hari|hr|day|d)(?:$|[^a-z])/i.test(pl)) return true;
+      return false;
+    }
+    const rxPhrase = new RegExp('(?:^|[^0-9a-z])' + escapeGwRegex(t).replace(/\s+/g, '\\s+') + '(?:$|[^0-9a-z])', 'i');
+    return rxPhrase.test(pl);
+  }
+
+  function matchGwProductAndDuration(rule, productName, durationLabel) {
+    const prodStr = String(productName || '').toLowerCase();
+    const durStr = String(durationLabel || '').toLowerCase();
+    if (rule.products.length > 0) {
+      const okP = rule.products.some(p => {
+        const cleanP = String(p || '').trim().toLowerCase();
+        if (!cleanP) return false;
+        const toks = cleanP.split(/[\s•|+-]+/).filter(Boolean);
+        return toks.length && toks.every(t => prodStr.includes(t));
+      });
+      if (!okP) return false;
+    }
+    if (rule.durations.length > 0) {
+      const okD = rule.durations.some(d => matchGwDurationPhrase(d, durStr));
+      if (!okD) return false;
+    }
+    return true;
+  }
+
   window.ArchieGiveawayComputeExtra = function(basePrice, afterWheelPrice, productName) {
     const gw = window.__ARCHIE_ACTIVE_GW__;
     if (!gw || !gw.camp) return 0;
@@ -7957,36 +8005,14 @@
     const rem = Math.max(0, Number(afterWheelPrice) || 0);
     if (bp <= 0 || rem <= 0) return 0;
 
-    // 1. Check Expiry (validDays from entry created_at)
     if (rule.validDays > 0 && gw.entry && gw.entry.created_at) {
       const expAt = new Date(gw.entry.created_at).getTime() + rule.validDays * 86400000;
       if (Date.now() > expAt) return 0;
     }
-
-    // 2. Check Minimal Spend
     if (rule.minSpend > 0 && bp < rule.minSpend) return 0;
 
-    // 3. Check Target Products (OR match across allowed products)
-    const prodStr = String(productName || '').toLowerCase();
-    const durStr = (typeof currentOrder !== 'undefined' && currentOrder && currentOrder.durationLabel) ? String(currentOrder.durationLabel).toLowerCase() : '';
-    const fullStr = prodStr + ' ' + durStr;
-
-    if (rule.products.length > 0) {
-      const prodOk = rule.products.some(p => {
-        const toks = String(p).toLowerCase().split(/[\s•|+-]+/).filter(Boolean);
-        return toks.length && toks.every(t => fullStr.includes(t));
-      });
-      if (!prodOk) return 0;
-    }
-
-    // 4. Check Target Durations/Packages (OR match across allowed durations)
-    if (rule.durations.length > 0) {
-      const durOk = rule.durations.some(d => {
-        const toks = String(d).toLowerCase().split(/[\s•|+-]+/).filter(Boolean);
-        return toks.length && toks.every(t => fullStr.includes(t));
-      });
-      if (!durOk) return 0;
-    }
+    const durLbl = (typeof currentOrder !== 'undefined' && currentOrder && currentOrder.durationLabel) ? String(currentOrder.durationLabel) : '';
+    if (!matchGwProductAndDuration(rule, productName, durLbl)) return 0;
 
     const pType = String(camp.prize_type || 'FREE_ANY').toUpperCase();
     const pVal = Math.max(0, Number(camp.prize_value) || 0);
@@ -8022,22 +8048,7 @@
       if (Date.now() > new Date(gw.entry.created_at).getTime() + rule.validDays * 86400000) return false;
     }
     if (rule.minSpend > 0 && bp < rule.minSpend) return false;
-    const fullStr = (String(productName || '') + ' ' + String(durationLabel || '')).toLowerCase();
-    if (rule.products.length > 0) {
-      const okP = rule.products.some(p => {
-        const toks = String(p).toLowerCase().split(/[\s•|+-]+/).filter(Boolean);
-        return toks.length && toks.every(t => fullStr.includes(t));
-      });
-      if (!okP) return false;
-    }
-    if (rule.durations.length > 0) {
-      const okD = rule.durations.some(d => {
-        const toks = String(d).toLowerCase().split(/[\s•|+-]+/).filter(Boolean);
-        return toks.length && toks.every(t => fullStr.includes(t));
-      });
-      if (!okD) return false;
-    }
-    return true;
+    return matchGwProductAndDuration(rule, productName, durationLabel);
   };
 
   window.ArchieGiveawayProductMatches = function(prod) {
