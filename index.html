@@ -1038,6 +1038,10 @@
           <span id="wheelGwDescLabel" class="truncate pr-2">🎁 Giveaway:</span>
           <span id="calcGwDiscountBadge" class="font-black text-[#D83162] shrink-0">-Rp 0</span>
         </div>
+                <div id="wheelPelipurRow" class="hidden flex justify-between items-center text-[11px] text-[#9B2358] font-bold">
+                  <span id="wheelPelipurLabel">🎟️ Voucher Pelipur Lara</span>
+                  <span id="wheelPelipurVal">-Rp 0</span>
+                </div>
         <div id="wheelDonationSummaryRow" class="hidden flex justify-between text-[11px] text-[#9B2358] font-bold">
           <span>Donasi (<span class="px-1.5 py-0.2 rounded-full donatur-history-pill text-[8px] font-black">👑 Donatur</span>):</span>
           <span id="calcDonationBadge" class="font-black text-[#9B2358]">+Rp 0</span>
@@ -1143,6 +1147,10 @@
               <div id="qrisReceiptGiveawayRow" class="hidden flex items-center justify-between text-[#B82555] font-bold mt-0.5 text-[10px]">
                 <span id="qrisReceiptGiveawayLabel">🎁 Diskon Giveaway (Tambahan)</span>
                 <span id="qrisReceiptGiveawayVal" class="font-black">-Rp 0</span>
+              </div>
+              <div id="qrisReceiptPelipurRow" class="hidden flex items-center justify-between text-[#9B2358] font-bold mt-0.5 text-[10px]">
+                <span id="qrisReceiptPelipurLabel">🎟️ Voucher Pelipur Lara</span>
+                <span id="qrisReceiptPelipurVal">-Rp 0</span>
               </div>
               <div id="qrisReceiptLoyaltyStampBadge" class="hidden flex items-center justify-between text-[#8E5670] font-semibold mt-0.5 pt-0.5 border-t border-dotted border-[#F2C6D8] text-[9.5px]">
                 <span id="qrisReceiptLoyaltyStampText">🎟️ +1 Stempel Loyalty (aktif saat PAID)</span>
@@ -2081,7 +2089,15 @@
         ? window.ArchieGiveawayComputeExtra(currentOrder.basePrice, afterWheel, currentOrder.productName)
         : 0;
       currentOrder.gwSavedAmount = gwExtra;
-      const discountedPrice = Math.max(0, afterWheel - gwExtra);
+      const afterGw = Math.max(0, afterWheel - gwExtra);
+      const pelipurExtra = (typeof window.ArchiePelipurComputeExtra === 'function')
+        ? window.ArchiePelipurComputeExtra(currentOrder.basePrice, afterGw)
+        : 0;
+      currentOrder.pelipurSavedAmount = pelipurExtra;
+      const discountedPrice = Math.max(0, afterGw - pelipurExtra);
+      if (typeof window.ArchiePelipurRefreshDisplays === 'function') {
+        window.ArchiePelipurRefreshDisplays();
+      }
       if (typeof window.ArchieGiveawayRefreshDisplays === 'function') {
         window.ArchieGiveawayRefreshDisplays();
       }
@@ -2757,6 +2773,11 @@
       }
       const nameVal = document.getElementById('custNameInput').value.trim();
       currentOrder.customerName = nameVal;
+
+      // ACC Stok Dulu untuk semua produk (kecuali Secret Menu yang sudah punya alur tunggu harga sendiri)
+      if (typeof window.ArchieStockGateIntercept === 'function' && window.ArchieStockGateIntercept()) {
+        return;
+      }
 
       // Khusus FREE Giveaway (Rp 0): skip donasi & skip Spin Wheel -> tampilkan animasi Overlay -> langsung Struk!
       if (typeof window.ArchieGiveawayIsPlanFree === 'function' &&
@@ -4026,11 +4047,13 @@
         : '';
       const custDataTag = custDataClean ? `|CUST_DATA:${custDataClean}` : '';
       const exactDiscPct = Number(currentOrder.discountPct) || 0;
-      const exactSavedAmt = (Number(currentOrder.savedAmount) || 0) + (Number(currentOrder.gwSavedAmount) || 0);
+      const exactSavedAmt = (Number(currentOrder.savedAmount) || 0) + (Number(currentOrder.gwSavedAmount) || 0) + (Number(currentOrder.pelipurSavedAmount) || 0);
       const exactFinalAmt = Number(currentOrder.finalPrice) || 0;
       const loyTag = (typeof window.ArchieLoyaltyBuildOrderTag === 'function') ? window.ArchieLoyaltyBuildOrderTag() : '';
       const gwTag = (typeof window.ArchieGiveawayBuildOrderTag === 'function') ? window.ArchieGiveawayBuildOrderTag() : '';
-      const custPriceSyncTag = `|CUST_DISC:${exactDiscPct}|CUST_SAVED:${exactSavedAmt}|CUST_FINAL:${exactFinalAmt}${loyTag}${gwTag}`;
+      const pelipurTag = (typeof window.ArchiePelipurBuildOrderTag === 'function') ? window.ArchiePelipurBuildOrderTag() : '';
+      const custPriceSyncTag = `|CUST_DISC:${exactDiscPct}|CUST_SAVED:${exactSavedAmt}|CUST_FINAL:${exactFinalAmt}${loyTag}${gwTag}${pelipurTag}`;
+      if (typeof window.ArchiePelipurConsumeIfUsed === 'function') window.ArchiePelipurConsumeIfUsed();
       const savedPlanLabel = `${baseCleanPlan} [GARANSI:UNCLAIMED|EXP:${defaultExpMs}${custDataTag}${custPriceSyncTag}]`;
 
       const orderPayload = {
@@ -8360,6 +8383,606 @@
       }, 600);
     }
   } catch (_) {}
+})();
+</script>
+
+<!-- =====================================================
+     ARCHIE_STOCK_GATE_V1: ACC STOK DULU + PLAN B + BOLEH DITINGGAL + STOK HABIS + VOUCHER PELIPUR LARA
+     ===================================================== -->
+<div id="archieStockGateModal" class="fixed inset-0 z-[120] hidden items-center justify-center p-3 sm:p-4 bg-[#381427]/55 backdrop-blur-sm">
+  <div class="w-full max-w-md rounded-[26px] bg-[#FFF5F8] border-2 border-[#F5C2D7] shadow-2xl overflow-hidden text-[#4A2036]">
+    <div class="px-4 py-3 bg-[#FFE4EE] border-b border-[#F5C2D7] flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span id="sgHeaderIcon" class="text-base">🔍</span>
+        <span id="sgHeaderTitle" class="text-xs sm:text-sm font-black tracking-tight text-[#4A2036]">Cek Ketersediaan Stok</span>
+      </div>
+      <button type="button" id="sgCloseBtn" class="w-7 h-7 rounded-full bg-white/80 hover:bg-white border border-[#F5C2D7] text-[#7A4961] text-xs font-black flex items-center justify-center cursor-pointer">✕</button>
+    </div>
+
+    <div class="p-4 space-y-3 max-h-[82vh] overflow-y-auto">
+      <!-- Summary pill -->
+      <div class="rounded-2xl bg-white border border-[#F5C2D7] p-3 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div id="sgProdTitle" class="text-xs font-black text-[#4A2036] truncate">Produk</div>
+          <div id="sgPlanSub" class="text-[11px] font-bold text-[#7A4961] truncate">Durasi • Harga</div>
+        </div>
+        <span id="sgOrderCodePill" class="hidden shrink-0 px-2.5 py-1 rounded-full bg-[#FFE4EE] border border-[#F5C2D7] text-[10px] font-black text-[#9B2358]">ARC-0000</span>
+      </div>
+
+      <!-- Active Voucher Pelipur Lara pill (if any) -->
+      <div id="sgActiveVoucherPill" class="hidden rounded-xl bg-[#FFE4EE] border border-[#F5C2D7] px-3 py-2 text-[11px] font-extrabold text-[#9B2358] flex items-center justify-between gap-2">
+        <span id="sgActiveVoucherText">🎟️ Voucher Pelipur Lara aktif</span>
+        <span class="text-[9.5px] font-black px-2 py-0.5 rounded-full bg-white text-[#9B2358]">AUTO</span>
+      </div>
+
+      <!-- STATE A: PLAN B SELECTOR -->
+      <div id="sgStatePlanB" class="space-y-3">
+        <div class="text-[11.5px] font-bold text-[#7A4961] leading-relaxed">
+          Mimin cek stok ke gudang dulu sebelum kamu Spin Diskon &amp; bayar QRIS biar 100% aman nggak zonk~
+        </div>
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-black text-[#4A2036]">Plan B kalau stok ini kebetulan kosong:</div>
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-[#F5C2D7] cursor-pointer hover:bg-[#FFF0F6]">
+            <input type="radio" name="sgPlanB" value="WA_NOTIFY" checked class="accent-[#D83162]" />
+            <div class="text-[11px] font-extrabold text-[#4A2036]">💬 Kabari dulu via WA <span class="text-[#9A637B] font-semibold">(default)</span></div>
+          </label>
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-[#F5C2D7] cursor-pointer hover:bg-[#FFF0F6]">
+            <input type="radio" name="sgPlanB" value="NEAREST_VARIANT" class="accent-[#D83162]" />
+            <div class="text-[11px] font-extrabold text-[#4A2036]">✨ Tawarkan durasi / varian terdekat yang ready</div>
+          </label>
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-[#F5C2D7] cursor-pointer hover:bg-[#FFF0F6]">
+            <input type="radio" name="sgPlanB" value="AUTO_CANCEL" class="accent-[#D83162]" />
+            <div class="text-[11px] font-extrabold text-[#4A2036]">❌ Cancel aja kalau kosong</div>
+          </label>
+        </div>
+        <button type="button" id="sgSubmitCheckBtn" class="w-full py-2.5 px-4 rounded-2xl bg-[#D83162] hover:bg-[#B82555] text-white text-xs font-black shadow-md transition cursor-pointer">
+          🔍 Cek Stok ke Mimin →
+        </button>
+      </div>
+
+      <!-- STATE B: WAITING + BOLEH DITINGGAL DULU -->
+      <div id="sgStateWaiting" class="hidden space-y-3 text-center">
+        <div class="py-2 space-y-1.5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFE4EE] border border-[#F5C2D7] text-[11px] font-black text-[#9B2358] animate-pulse">
+            <span>⏳</span><span>Mimin lagi cek stok dulu ya (±1–3 menit)</span>
+          </div>
+          <div id="sgWaitPlanBLabel" class="text-[10.5px] font-bold text-[#7A4961]">Plan B: Kabari dulu via WA</div>
+        </div>
+        <div class="rounded-2xl bg-white border border-[#F5C2D7] p-3 text-left space-y-2">
+          <div class="text-[11px] font-black text-[#4A2036]">📱 Boleh Ditinggal Dulu Kok!</div>
+          <div class="text-[10.5px] font-semibold text-[#7A4961] leading-relaxed">
+            Tab ini nggak perlu dipantengin terus. Kamu boleh tutup atau lanjut scroll dulu—begitu stok dicek, Mimin ping ke WA dengan link lanjut ini:
+          </div>
+          <div class="flex items-center gap-1.5">
+            <input type="text" id="sgResumeLinkInput" readonly class="flex-1 px-2.5 py-1.5 rounded-xl bg-[#FFF5F8] border border-[#F5C2D7] text-[10px] font-bold text-[#7A4961]" />
+            <button type="button" id="sgCopyResumeBtn" class="px-3 py-1.5 rounded-xl bg-[#4A2036] hover:bg-[#632B49] text-white text-[10.5px] font-black cursor-pointer shrink-0">📋 Salin</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="sgWaitWaBtn" class="py-2 px-3 rounded-xl bg-white hover:bg-[#FFE4EE] border border-[#F5C2D7] text-[#4A2036] text-[11px] font-black cursor-pointer">
+            💬 Chat Mimin WA
+          </button>
+          <button type="button" id="sgWaitRefreshBtn" class="py-2 px-3 rounded-xl bg-[#FFE4EE] hover:bg-[#FFD6E6] border border-[#F5C2D7] text-[#9B2358] text-[11px] font-black cursor-pointer">
+            🔄 Cek Status
+          </button>
+        </div>
+      </div>
+
+      <!-- STATE C: STOCK READY -->
+      <div id="sgStateReady" class="hidden space-y-3 text-center">
+        <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 space-y-1">
+          <div class="text-2xl">🎉</div>
+          <div class="text-sm font-black text-emerald-800">Stok Ready &amp; Aman!</div>
+          <div class="text-[11px] font-bold text-emerald-700">Pesanan kamu udah di-ACC Mimin. Yuk lanjut ke Spin Diskon &amp; QRIS!</div>
+        </div>
+        <button type="button" id="sgProceedReadyBtn" class="w-full py-2.5 px-4 rounded-2xl bg-[#D83162] hover:bg-[#B82555] text-white text-xs font-black shadow-md transition cursor-pointer">
+          🎡 Lanjut Spin Diskon →
+        </button>
+      </div>
+
+      <!-- STATE D: OUT OF STOCK + VOUCHER PELIPUR LARA -->
+      <div id="sgStateOutOfStock" class="hidden space-y-3 text-center">
+        <div class="rounded-2xl bg-white border border-[#F5C2D7] p-3.5 space-y-1.5">
+          <div class="text-2xl">😭</div>
+          <div class="text-sm font-black text-[#4A2036]">Yah, stok paket ini barusan kosong</div>
+          <div class="text-[11px] font-semibold text-[#7A4961]">Tenang, belum ada pembayaran yang masuk dan semua data diri kamu tetap tersimpan aman.</div>
+          <div id="sgAltNoteBox" class="hidden mt-2 rounded-xl bg-[#FFF5F8] border border-[#F5C2D7] p-2.5 text-left">
+            <div class="text-[10px] font-black text-[#9B2358] uppercase">💡 Saran Alternatif Mimin:</div>
+            <div id="sgAltNoteText" class="text-[11.5px] font-bold text-[#4A2036] mt-0.5"></div>
+          </div>
+        </div>
+
+        <div id="sgVoucherGiftBox" class="hidden rounded-2xl bg-[#FFE4EE] border-2 border-dashed border-[#D83162] p-3 space-y-1">
+          <div class="text-[10px] font-black text-[#9B2358] uppercase tracking-wide">🎟️ Voucher Pelipur Lara (Aktif Otomatis)</div>
+          <div id="sgVoucherGiftTitle" class="text-sm font-black text-[#4A2036]">Ekstra Diskon +2%</div>
+          <div id="sgVoucherGiftSub" class="text-[10px] font-bold text-[#7A4961]">Berlaku 24 jam (1× pakai) • Langsung nempel kalau pilih paket lain!</div>
+        </div>
+
+        <div class="space-y-2">
+          <button type="button" id="sgPickOtherBtn" class="w-full py-2.5 px-4 rounded-2xl bg-[#D83162] hover:bg-[#B82555] text-white text-xs font-black shadow-md transition cursor-pointer">
+            🛍️ Pilih Paket Lain (Data &amp; Voucher Aman)
+          </button>
+          <button type="button" id="sgOutWaBtn" class="w-full py-2 px-4 rounded-2xl bg-white hover:bg-[#FFE4EE] border border-[#F5C2D7] text-[#4A2036] text-[11px] font-black transition cursor-pointer">
+            💬 Tanya Alternatif di WA
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var VOUCHER_KEY = 'archie_pelipur_voucher_v1';
+  var PENDING_STOCK_KEY = 'archie_pending_stock_order_v1';
+  var PLAN_B_LABELS = {
+    WA_NOTIFY: 'Kabari dulu via WA',
+    NEAREST_VARIANT: 'Tawarkan durasi/varian terdekat',
+    AUTO_CANCEL: 'Cancel aja kalau kosong'
+  };
+  var sgWatchChannel = null;
+  var sgWatchTimer = null;
+  var sgCurrentOrderRow = null;
+
+  function loadPelipurVoucher() {
+    try {
+      var raw = localStorage.getItem(VOUCHER_KEY);
+      if (!raw) return null;
+      var v = JSON.parse(raw);
+      if (!v || !v.type || v.type === 'NONE') return null;
+      if (v.expiresAt && Date.now() > Number(v.expiresAt)) {
+        localStorage.removeItem(VOUCHER_KEY);
+        return null;
+      }
+      return v;
+    } catch (e) { return null; }
+  }
+
+  function savePelipurVoucher(v) {
+    try {
+      if (!v || !v.type || v.type === 'NONE') return;
+      localStorage.setItem(VOUCHER_KEY, JSON.stringify(v));
+    } catch (e) {}
+  }
+
+  function clearPelipurVoucher() {
+    try { localStorage.removeItem(VOUCHER_KEY); } catch (e) {}
+  }
+
+  function formatPelipurLabel(v) {
+    if (!v || !v.type || v.type === 'NONE') return '';
+    if (v.type === 'PCT') return 'Ekstra Diskon +' + (Number(v.value) || 2) + '%';
+    if (v.type === 'RP') return 'Potongan ' + (typeof formatRp === 'function' ? formatRp(Number(v.value) || 0) : ('Rp ' + (Number(v.value) || 0)));
+    if (v.type === 'STAMP') return 'Bonus +' + (Number(v.value) || 1) + ' Stempel Loyalty';
+    return '';
+  }
+
+  window.ArchiePelipurComputeExtra = function(basePrice, afterPrevDiscounts) {
+    var v = loadPelipurVoucher();
+    if (!v) return 0;
+    var rem = Math.max(0, Number(afterPrevDiscounts) || 0);
+    if (rem <= 0) return 0;
+    if (v.type === 'PCT') {
+      var pct = Math.max(0, Math.min(50, Number(v.value) || 0));
+      return Math.min(rem, Math.round(rem * (pct / 100)));
+    }
+    if (v.type === 'RP') {
+      var rp = Math.max(0, Number(v.value) || 0);
+      return Math.min(rem, rp);
+    }
+    return 0;
+  };
+
+  window.ArchiePelipurRefreshDisplays = function() {
+    var v = loadPelipurVoucher();
+    var saved = (typeof currentOrder !== 'undefined' && Number(currentOrder.pelipurSavedAmount)) ? Number(currentOrder.pelipurSavedAmount) : 0;
+    var wRow = document.getElementById('wheelPelipurRow');
+    var wLbl = document.getElementById('wheelPelipurLabel');
+    var wVal = document.getElementById('wheelPelipurVal');
+    var rRow = document.getElementById('qrisReceiptPelipurRow');
+    var rLbl = document.getElementById('qrisReceiptPelipurLabel');
+    var rVal = document.getElementById('qrisReceiptPelipurVal');
+    var show = Boolean(v && (v.type === 'STAMP' || saved > 0 || v.type === 'PCT' || v.type === 'RP'));
+    var lblText = v ? ('🎟️ Voucher Pelipur Lara (' + formatPelipurLabel(v) + ')') : '🎟️ Voucher Pelipur Lara';
+    var valText = v && v.type === 'STAMP'
+      ? ('+' + (Number(v.value) || 1) + ' Stempel')
+      : ('-' + (typeof formatRp === 'function' ? formatRp(saved) : ('Rp ' + saved)));
+    if (wRow) {
+      wRow.classList.toggle('hidden', !show);
+      if (wLbl) wLbl.textContent = lblText;
+      if (wVal) wVal.textContent = valText;
+    }
+    if (rRow) {
+      rRow.classList.toggle('hidden', !show);
+      if (rLbl) rLbl.textContent = lblText;
+      if (rVal) rVal.textContent = valText;
+    }
+  };
+
+  window.ArchiePelipurBuildOrderTag = function() {
+    var v = loadPelipurVoucher();
+    if (!v) return '';
+    var saved = (typeof currentOrder !== 'undefined' && Number(currentOrder.pelipurSavedAmount)) ? Number(currentOrder.pelipurSavedAmount) : 0;
+    var code = String(v.code || 'SORRY').replace(/[\|\[\]]/g, '');
+    if (v.type === 'STAMP') {
+      return '|PELIPUR_CODE:' + code + '|PELIPUR_STAMP:' + (Number(v.value) || 1);
+    }
+    return '|PELIPUR_CODE:' + code + '|PELIPUR_SAVED:' + saved;
+  };
+
+  window.ArchiePelipurConsumeIfUsed = function() {
+    var v = loadPelipurVoucher();
+    if (!v) return;
+    clearPelipurVoucher();
+  };
+
+  function parseStockMeta(voidReasonStr) {
+    var s = String(voidReasonStr || '');
+    var idx = s.indexOf('STOCK_META:');
+    if (idx === -1) return {};
+    try {
+      return JSON.parse(s.slice(idx + 'STOCK_META:'.length));
+    } catch (e) { return {}; }
+  }
+
+  function buildResumeUrl(orderCode) {
+    var base = window.location.origin + window.location.pathname;
+    return base + '?resume=' + encodeURIComponent(orderCode || '');
+  }
+
+  function getStockApprovalKey() {
+    if (typeof currentOrder === 'undefined') return '';
+    return String(currentOrder.productId || '') + '::' + String(currentOrder.durationLabel || '') + '::' + String(currentOrder.basePrice || 0);
+  }
+
+  function stopSgWatchers() {
+    if (sgWatchTimer) { clearInterval(sgWatchTimer); sgWatchTimer = null; }
+    if (sgWatchChannel) {
+      try {
+        var c = (typeof getSupabaseClient === 'function') ? getSupabaseClient() : null;
+        if (c) c.removeChannel(sgWatchChannel);
+      } catch (e) {}
+      sgWatchChannel = null;
+    }
+  }
+
+  function showSgState(stateName) {
+    ['sgStatePlanB', 'sgStateWaiting', 'sgStateReady', 'sgStateOutOfStock'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden', id !== stateName);
+    });
+    var icon = document.getElementById('sgHeaderIcon');
+    var title = document.getElementById('sgHeaderTitle');
+    if (stateName === 'sgStatePlanB') {
+      if (icon) icon.textContent = '🔍';
+      if (title) title.textContent = 'Cek Ketersediaan Stok';
+    } else if (stateName === 'sgStateWaiting') {
+      if (icon) icon.textContent = '⏳';
+      if (title) title.textContent = 'Menunggu Cek Stok Mimin';
+    } else if (stateName === 'sgStateReady') {
+      if (icon) icon.textContent = '✅';
+      if (title) title.textContent = 'Stok Ready!';
+    } else if (stateName === 'sgStateOutOfStock') {
+      if (icon) icon.textContent = '🚫';
+      if (title) title.textContent = 'Stok Paket Kosong';
+    }
+  }
+
+  function openSgModal() {
+    var m = document.getElementById('archieStockGateModal');
+    if (!m) return;
+    m.classList.remove('hidden');
+    m.classList.add('flex');
+    var prodEl = document.getElementById('sgProdTitle');
+    var planEl = document.getElementById('sgPlanSub');
+    if (prodEl && typeof currentOrder !== 'undefined') prodEl.textContent = currentOrder.productName || 'Produk';
+    if (planEl && typeof currentOrder !== 'undefined') {
+      planEl.textContent = (currentOrder.durationLabel || '-') + ' • ' + (typeof formatRp === 'function' ? formatRp(currentOrder.basePrice || 0) : ('Rp ' + (currentOrder.basePrice || 0)));
+    }
+    var v = loadPelipurVoucher();
+    var vPill = document.getElementById('sgActiveVoucherPill');
+    var vTxt = document.getElementById('sgActiveVoucherText');
+    if (vPill) {
+      vPill.classList.toggle('hidden', !v);
+      if (v && vTxt) vTxt.textContent = '🎟️ Voucher Pelipur Lara aktif: ' + formatPelipurLabel(v);
+    }
+  }
+
+  function closeSgModal() {
+    stopSgWatchers();
+    var m = document.getElementById('archieStockGateModal');
+    if (!m) return;
+    m.classList.add('hidden');
+    m.classList.remove('flex');
+  }
+
+  function applyIncomingStockOrderRow(row) {
+    if (!row) return;
+    sgCurrentOrderRow = row;
+    var st = String(row.status || '').toUpperCase();
+    var code = (row.order_code && /^ARC-/i.test(String(row.order_code)))
+      ? String(row.order_code).trim()
+      : (typeof currentOrder !== 'undefined' && currentOrder.orderCode ? currentOrder.orderCode : ('ARC-' + String(row.id || '').slice(-4)));
+    if (typeof currentOrder !== 'undefined') {
+      currentOrder.dbOrderId = row.id;
+      currentOrder.orderCode = code;
+    }
+    var codePill = document.getElementById('sgOrderCodePill');
+    if (codePill) { codePill.textContent = code; codePill.classList.remove('hidden'); }
+    var resInp = document.getElementById('sgResumeLinkInput');
+    if (resInp) resInp.value = buildResumeUrl(code);
+
+    var meta = parseStockMeta(row.void_reason);
+    var pbEl = document.getElementById('sgWaitPlanBLabel');
+    if (pbEl && meta.planB) {
+      pbEl.textContent = 'Plan B: ' + (PLAN_B_LABELS[meta.planB] || meta.planBLabel || meta.planB);
+    }
+
+    if (st === 'STOCK_READY') {
+      stopSgWatchers();
+      try { localStorage.removeItem(PENDING_STOCK_KEY); } catch (e) {}
+      if (typeof currentOrder !== 'undefined') {
+        currentOrder.stockApprovedKey = getStockApprovalKey();
+      }
+      var btn = document.getElementById('sgProceedReadyBtn');
+      if (btn) {
+        var isFree = (typeof window.ArchieGiveawayIsPlanFree === 'function' && typeof currentOrder !== 'undefined' &&
+          window.ArchieGiveawayIsPlanFree(currentOrder.productName, currentOrder.durationLabel, currentOrder.basePrice));
+        btn.textContent = isFree ? '🎁 Klaim Free Giveaway (Rp 0) →' : '🎡 Lanjut Spin Diskon →';
+      }
+      showSgState('sgStateReady');
+      if (typeof playWinFanfareSound === 'function') { try { playWinFanfareSound(); } catch (e) {} }
+    } else if (st === 'OUT_OF_STOCK') {
+      stopSgWatchers();
+      try { localStorage.removeItem(PENDING_STOCK_KEY); } catch (e) {}
+      var noteBox = document.getElementById('sgAltNoteBox');
+      var noteTxt = document.getElementById('sgAltNoteText');
+      if (meta.stockNote && String(meta.stockNote).trim()) {
+        if (noteBox) noteBox.classList.remove('hidden');
+        if (noteTxt) noteTxt.textContent = String(meta.stockNote).trim();
+      } else if (noteBox) {
+        noteBox.classList.add('hidden');
+      }
+      var vBox = document.getElementById('sgVoucherGiftBox');
+      var vTitle = document.getElementById('sgVoucherGiftTitle');
+      var vSub = document.getElementById('sgVoucherGiftSub');
+      if (meta.voucher && meta.voucher.type && meta.voucher.type !== 'NONE') {
+        savePelipurVoucher(meta.voucher);
+        if (vBox) vBox.classList.remove('hidden');
+        if (vTitle) vTitle.textContent = formatPelipurLabel(meta.voucher) + (meta.voucher.code ? (' (' + meta.voucher.code + ')') : '');
+        if (vSub) {
+          vSub.textContent = meta.voucher.type === 'STAMP'
+            ? 'Berlaku 24 jam (1× pakai) • Bonus stempel otomatis cair saat order pengganti lunas!'
+            : 'Berlaku 24 jam (1× pakai) • Otomatis nempel & stack dengan Spin saat pilih paket lain!';
+        }
+        if (typeof window.ArchiePelipurRefreshDisplays === 'function') window.ArchiePelipurRefreshDisplays();
+      } else if (vBox) {
+        vBox.classList.add('hidden');
+      }
+      showSgState('sgStateOutOfStock');
+    } else if (st === 'CHECKING_STOCK') {
+      showSgState('sgStateWaiting');
+    }
+  }
+
+  function startSgWatchers(orderId) {
+    stopSgWatchers();
+    var client = (typeof getSupabaseClient === 'function') ? getSupabaseClient() : null;
+    if (client && typeof client.channel === 'function') {
+      try {
+        sgWatchChannel = client
+          .channel('sg-order-' + orderId)
+          .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'orders', filter: 'id=eq.' + orderId }, function(payload) {
+            if (payload && payload.new) applyIncomingStockOrderRow(payload.new);
+          })
+          .subscribe();
+      } catch (e) {}
+    }
+    sgWatchTimer = setInterval(function() { pollSgOrderOnce(orderId); }, 2500);
+  }
+
+  async function pollSgOrderOnce(orderId) {
+    if (!orderId) return;
+    try {
+      var client = (typeof getSupabaseClient === 'function') ? getSupabaseClient() : null;
+      var row = null;
+      if (client) {
+        var r = await client.from('orders').select('*').eq('id', orderId).maybeSingle();
+        if (!r.error && r.data) row = r.data;
+      }
+      if (!row && typeof supabaseRestRequest === 'function') {
+        var rows = await supabaseRestRequest('orders?id=eq.' + encodeURIComponent(orderId) + '&select=*');
+        if (Array.isArray(rows) && rows[0]) row = rows[0];
+      }
+      if (row) applyIncomingStockOrderRow(row);
+    } catch (e) {}
+  }
+
+  async function submitStockCheckOrder() {
+    var btn = document.getElementById('sgSubmitCheckBtn');
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ Mengirim cek stok...'; }
+    try {
+      var checked = document.querySelector('input[name="sgPlanB"]:checked');
+      var planB = checked ? checked.value : 'WA_NOTIFY';
+      var meta = { planB: planB, planBLabel: PLAN_B_LABELS[planB] || planB, stockNote: '', voucher: { type: 'NONE' } };
+      var custName = (typeof currentOrder !== 'undefined' && currentOrder.customerName) ? currentOrder.customerName : ((document.getElementById('custNameInput') || {}).value || 'Customer').trim();
+      var custDataClean = (typeof currentOrder !== 'undefined' && currentOrder.customerInputData)
+        ? String(currentOrder.customerInputData).replace(/[\|\[\]]/g, ' ').trim()
+        : '';
+      var custDataTag = custDataClean ? ('|CUST_DATA:' + custDataClean) : '';
+      var loyTag = (typeof window.ArchieLoyaltyBuildOrderTag === 'function') ? window.ArchieLoyaltyBuildOrderTag() : '';
+      var gwTag = (typeof window.ArchieGiveawayBuildOrderTag === 'function') ? window.ArchieGiveawayBuildOrderTag() : '';
+      var planLabel = (currentOrder.durationLabel || 'Paket') + ' [GARANSI:UNCLAIMED' + custDataTag + loyTag + gwTag + '|PLAN_B:' + planB + ']';
+
+      var payload = {
+        initials: custName,
+        customer_name: custName,
+        product_id: String(currentOrder.productId || ''),
+        product_name: String(currentOrder.productName || 'Produk'),
+        plan_label: planLabel,
+        duration_tier: String(currentOrder.durationLabel || ''),
+        base_price: Number(currentOrder.basePrice) || 0,
+        discount_pct: 0,
+        saved_amount: 0,
+        donation_amount: 0,
+        is_donatur: false,
+        final_price: Number(currentOrder.basePrice) || 0,
+        status: 'CHECKING_STOCK',
+        void_reason: 'STOCK_META:' + JSON.stringify(meta)
+      };
+
+      var saved = await insertOrUpdateOrderInSupabase(payload, false);
+      if (!saved || !saved.id) throw new Error('Gagal membuat antrean cek stok');
+
+      var canonCode = (typeof resolveCleanArcCodeFromRow === 'function')
+        ? resolveCleanArcCodeFromRow(saved)
+        : (saved.order_code || ('ARC-' + String(saved.id).slice(-4)));
+      if (!saved.order_code && canonCode) {
+        try {
+          var c = (typeof getSupabaseClient === 'function') ? getSupabaseClient() : null;
+          if (c) await c.from('orders').update({ order_code: canonCode }).eq('id', saved.id);
+        } catch (e) {}
+        saved.order_code = canonCode;
+      }
+
+      currentOrder.dbOrderId = saved.id;
+      currentOrder.orderCode = canonCode;
+      try {
+        localStorage.setItem(PENDING_STOCK_KEY, JSON.stringify({ id: saved.id, orderCode: canonCode, ts: Date.now() }));
+      } catch (e) {}
+
+      applyIncomingStockOrderRow(saved);
+      startSgWatchers(saved.id);
+    } catch (e) {
+      if (typeof showCustomerToast === 'function') showCustomerToast('Gagal kirim cek stok, coba lagi ya~', 'error');
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = '🔍 Cek Stok ke Mimin →'; }
+    }
+  }
+
+  function openWaForStock(isOut) {
+    var code = (typeof currentOrder !== 'undefined' && currentOrder.orderCode) ? currentOrder.orderCode : '';
+    var prod = (typeof currentOrder !== 'undefined' && currentOrder.productName) ? currentOrder.productName : '';
+    var dur = (typeof currentOrder !== 'undefined' && currentOrder.durationLabel) ? currentOrder.durationLabel : '';
+    var msg = isOut
+      ? ('Halo Mimin Archie, order ' + code + ' (' + prod + ' - ' + dur + ') tadi stoknya kosong, boleh info alternatif yang ready?')
+      : ('Halo Mimin Archie, aku lagi nunggu cek stok untuk order ' + code + ' (' + prod + ' - ' + dur + ') ya~');
+    var waNum = (typeof ADMIN_WA_NUMBER !== 'undefined' && ADMIN_WA_NUMBER) ? ADMIN_WA_NUMBER : '6285174208064';
+    var waUrl = 'https://wa.me/' + String(waNum).replace(/\D/g, '') + '?text=' + encodeURIComponent(msg);
+    window.open(waUrl, '_blank');
+  }
+
+  window.ArchieStockGateIntercept = function() {
+    if (typeof currentOrder === 'undefined') return false;
+    if (currentOrder.productId === 'secret_menu') return false;
+    var key = getStockApprovalKey();
+    if (currentOrder.stockApprovedKey && currentOrder.stockApprovedKey === key && currentOrder.dbOrderId) {
+      return false;
+    }
+    openSgModal();
+    showSgState('sgStatePlanB');
+    var codePill = document.getElementById('sgOrderCodePill');
+    if (codePill) codePill.classList.add('hidden');
+    return true;
+  };
+
+  async function tryResumeFromUrl() {
+    try {
+      var sp = new URLSearchParams(window.location.search || '');
+      var resumeCode = (sp.get('resume') || '').trim();
+      if (!resumeCode) return;
+      var client = (typeof getSupabaseClient === 'function') ? getSupabaseClient() : null;
+      var row = null;
+      if (client) {
+        var r = await client.from('orders').select('*').ilike('order_code', resumeCode).order('created_at', { ascending: false }).limit(1);
+        if (!r.error && Array.isArray(r.data) && r.data[0]) row = r.data[0];
+      }
+      if (!row && typeof supabaseRestRequest === 'function') {
+        var rows = await supabaseRestRequest('orders?order_code=ilike.' + encodeURIComponent(resumeCode) + '&order=created_at.desc&limit=1');
+        if (Array.isArray(rows) && rows[0]) row = rows[0];
+      }
+      if (!row) return;
+
+      if (typeof currentOrder !== 'undefined') {
+        currentOrder.dbOrderId = row.id;
+        currentOrder.orderCode = row.order_code || resumeCode;
+        currentOrder.customerName = row.customer_name || row.initials || currentOrder.customerName || '';
+        currentOrder.productId = row.product_id || currentOrder.productId || '';
+        currentOrder.productName = row.product_name || currentOrder.productName || '';
+        currentOrder.durationLabel = row.duration_tier || String(row.plan_label || '').split('[')[0].trim() || currentOrder.durationLabel || '';
+        currentOrder.basePrice = Number(row.base_price) || currentOrder.basePrice || 0;
+        var nameInp = document.getElementById('custNameInput');
+        if (nameInp && currentOrder.customerName) nameInp.value = currentOrder.customerName;
+      }
+
+      var st = String(row.status || '').toUpperCase();
+      if (st === 'CHECKING_STOCK' || st === 'STOCK_READY' || st === 'OUT_OF_STOCK') {
+        openSgModal();
+        applyIncomingStockOrderRow(row);
+        if (st === 'CHECKING_STOCK') startSgWatchers(row.id);
+      } else if (st === 'QRIS_REQUESTED' || st === 'WAITING_QRIS' || st === 'QRIS_SENT' || st === 'PAID') {
+        if (typeof currentOrder !== 'undefined') {
+          currentOrder.stockApprovedKey = getStockApprovalKey();
+          currentOrder.hasSpun = true;
+          currentOrder.discountPct = Number(row.discount_pct) || 0;
+          currentOrder.savedAmount = Number(row.saved_amount) || 0;
+          currentOrder.finalPrice = Number(row.final_price) || Number(row.base_price) || 0;
+        }
+        if (typeof goToPage === 'function') goToPage(3);
+        if (typeof processIncomingOrderRow === 'function') processIncomingOrderRow(row);
+        if (typeof startOrderWatchers === 'function') startOrderWatchers(row.id);
+      }
+    } catch (e) {}
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    var closeBtn = document.getElementById('sgCloseBtn');
+    if (closeBtn) closeBtn.addEventListener('click', closeSgModal);
+    var subBtn = document.getElementById('sgSubmitCheckBtn');
+    if (subBtn) subBtn.addEventListener('click', submitStockCheckOrder);
+    var copyBtn = document.getElementById('sgCopyResumeBtn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function() {
+        var inp = document.getElementById('sgResumeLinkInput');
+        if (!inp || !inp.value) return;
+        navigator.clipboard && navigator.clipboard.writeText(inp.value).then(function() {
+          copyBtn.textContent = '✅ Disalin!';
+          setTimeout(function() { copyBtn.textContent = '📋 Salin'; }, 1600);
+        });
+      });
+    }
+    var refBtn = document.getElementById('sgWaitRefreshBtn');
+    if (refBtn) refBtn.addEventListener('click', function() {
+      if (typeof currentOrder !== 'undefined' && currentOrder.dbOrderId) pollSgOrderOnce(currentOrder.dbOrderId);
+    });
+    var waitWaBtn = document.getElementById('sgWaitWaBtn');
+    if (waitWaBtn) waitWaBtn.addEventListener('click', function() { openWaForStock(false); });
+    var outWaBtn = document.getElementById('sgOutWaBtn');
+    if (outWaBtn) outWaBtn.addEventListener('click', function() { openWaForStock(true); });
+    var procBtn = document.getElementById('sgProceedReadyBtn');
+    if (procBtn) {
+      procBtn.addEventListener('click', function() {
+        closeSgModal();
+        if (typeof openDonationPopupBeforeSpin === 'function') openDonationPopupBeforeSpin();
+      });
+    }
+    var pickBtn = document.getElementById('sgPickOtherBtn');
+    if (pickBtn) {
+      pickBtn.addEventListener('click', function() {
+        if (typeof currentOrder !== 'undefined') {
+          currentOrder.dbOrderId = null;
+          currentOrder.orderCode = '';
+          currentOrder.stockApprovedKey = '';
+          currentOrder.hasSpun = false;
+        }
+        closeSgModal();
+        if (typeof goToPage === 'function') goToPage(1);
+        if (typeof showCustomerToast === 'function') showCustomerToast('Data diri & Voucher Pelipur Lara aman tersimpan! Silakan pilih paket lain ✨', 'info');
+      });
+    }
+    if (typeof window.ArchiePelipurRefreshDisplays === 'function') window.ArchiePelipurRefreshDisplays();
+    setTimeout(tryResumeFromUrl, 500);
+  });
 })();
 </script>
 </body>
