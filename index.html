@@ -2756,6 +2756,32 @@
       const nameVal = document.getElementById('custNameInput').value.trim();
       currentOrder.customerName = nameVal;
 
+      // Khusus FREE Giveaway (Rp 0): skip donasi & skip Spin Wheel -> tampilkan animasi Overlay -> langsung Struk!
+      if (typeof window.ArchieGiveawayIsPlanFree === 'function' &&
+          window.ArchieGiveawayIsPlanFree(currentOrder.productName, currentOrder.durationLabel, currentOrder.basePrice)) {
+        currentOrder.hasSpun = true;
+        currentOrder.discountPct = 0;
+        currentOrder.savedAmount = 0;
+        currentOrder.autoRoundDonation = false;
+        currentOrder.donationAmount = 0;
+        currentOrder.isDonatur = false;
+        if (typeof recalculateCurrentOrderTotals === 'function') recalculateCurrentOrderTotals(true);
+        if (typeof window.ArchieGiveawayShowCelebrationOverlay === 'function') {
+          window.ArchieGiveawayShowCelebrationOverlay({
+            isFree: true,
+            onContinue: function() {
+              if (typeof goToQrisAndRequestDynamic === 'function') {
+                goToQrisAndRequestDynamic();
+              } else {
+                const qb = document.getElementById('goToQrisBtn');
+                if (qb) { qb.disabled = false; qb.click(); }
+              }
+            }
+          });
+          return;
+        }
+      }
+
       document.getElementById('donationStepInput').classList.remove('hidden');
       document.getElementById('donationStepAppreciation').classList.add('hidden');
 
@@ -3734,6 +3760,14 @@
           const hasLoyaltyAha = (typeof window.ArchieLoyaltyCheckAndRevealAha === 'function')
             ? Boolean(window.ArchieLoyaltyCheckAndRevealAha(winningSeg.pct))
             : false;
+
+          if (!hasLoyaltyAha && currentOrder.gwSavedAmount > 0 && typeof window.ArchieGiveawayShowCelebrationOverlay === 'function') {
+            window.ArchieGiveawayShowCelebrationOverlay({
+              isFree: false,
+              wheelPct: winningSeg.pct,
+              gwSaved: currentOrder.gwSavedAmount
+            });
+          }
 
           const finalDispPct = hasLoyaltyAha ? Number(currentOrder.discountPct || winningSeg.pct) : winningSeg.pct;
           const winMsg = hasLoyaltyAha
@@ -5625,6 +5659,7 @@
           '</div>' +
 
           '<div id="vmCatPillsRow" class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-0.5">' +
+            '<button type="button" id="vmGiveawayCatPill" data-vmcat="giveaway" class="hidden vm-cat-btn px-2 py-0.5 rounded-full text-[9px] font-black shrink-0 bg-[#FFF0F6] text-[#B82555] border border-[#D83162] cursor-pointer">🎁 Giveaway</button>' +
             '<button type="button" data-vmcat="populer" class="vm-cat-btn px-2 py-0.5 rounded-full text-[9px] font-black shrink-0 bg-[#D83162] text-white border border-[#D83162] cursor-pointer">🔥 Populer</button>' +
             '<button type="button" data-vmcat="all" class="vm-cat-btn px-2 py-0.5 rounded-full text-[9px] font-black shrink-0 bg-white text-[#6D3B53] border border-[#F5B8CE] cursor-pointer">🌈 Semua</button>' +
             '<button type="button" data-vmcat="streaming" class="vm-cat-btn px-2 py-0.5 rounded-full text-[9px] font-black shrink-0 bg-white text-[#6D3B53] border border-[#F5B8CE] cursor-pointer">🎬 Streaming</button>' +
@@ -5750,6 +5785,9 @@
         if (p.isSecret) return false;
         if (String(p.stockStatus || '').toUpperCase() === 'HIDDEN') return false;
         if (q) return p.name.toLowerCase().indexOf(q) !== -1 || (p.subtitle || '').toLowerCase().indexOf(q) !== -1;
+        if (vmCategory === 'giveaway') {
+          return (typeof window.ArchieGiveawayProductMatches === 'function') ? window.ArchieGiveawayProductMatches(p) : false;
+        }
         if (vmCategory === 'all') return true;
         return p.cat === vmCategory || p.subCat === vmCategory;
       });
@@ -5773,7 +5811,7 @@
                 '<span class="w-1.5 h-1.5 rounded-full ' + st.dot + '"></span>' + st.label.replace('● ', '') +
               '</span>' +
             '</div>' +
-            '<div class="text-[10px] font-black leading-tight">' + prod.name + '</div>' +
+            '<div class="text-[10px] font-black leading-tight">' + prod.name + ((typeof window.ArchieGiveawayProductMatches === 'function' && window.ArchieGiveawayProductMatches(prod)) ? ' <span class="inline-block px-1 rounded bg-[#FFE4EE] text-[#B82555] text-[8px]">🎁</span>' : '') + '</div>' +
             '<div class="v-app-sub text-[8.5px] font-extrabold text-[#D83162]">Mulai ' + formatRp(minP) + '</div>' +
           '</button>'
         );
@@ -5802,6 +5840,10 @@
       if (!vmSelectedVariant || variants.indexOf(vmSelectedVariant) === -1) vmSelectedVariant = variants[0];
 
       var durOptions = parsedPlans.filter(function(p) { return p.variant === vmSelectedVariant; });
+      if (vmCategory === 'giveaway' && typeof window.ArchieGiveawayPlanMatches === 'function') {
+        var gwOnlyDurs = durOptions.filter(function(d) { return window.ArchieGiveawayPlanMatches(prod.name, d.label, d.price); });
+        if (gwOnlyDurs.length > 0) durOptions = gwOnlyDurs;
+      }
       if (!vmSelectedDuration || !durOptions.some(function(d) { return d.duration === vmSelectedDuration; })) {
         vmSelectedDuration = durOptions[0].duration;
       }
@@ -5832,8 +5874,9 @@
       var durWrap = document.getElementById('vmDurationPills');
       durWrap.innerHTML = durOptions.map(function(d) {
         var act = d.duration === vmSelectedDuration;
+        var isGwMatch = (typeof window.ArchieGiveawayPlanMatches === 'function') && window.ArchieGiveawayPlanMatches(prod.name, d.label, d.price);
         return '<button type="button" data-vm-dur="' + d.duration + '" class="vm-dur-btn px-2 py-0.5 rounded-lg text-[9px] font-black cursor-pointer ' +
-          (act ? 'bg-[#4A2036] text-[#FFE066]' : 'bg-white text-[#4A2036] border border-[#F5B8CE]') + '">' + d.shortDur + ' (' + d.duration + ')</button>';
+          (act ? 'bg-[#4A2036] text-[#FFE066]' : 'bg-white text-[#4A2036] border border-[#F5B8CE]') + '">' + d.shortDur + ' (' + d.duration + ')' + (isGwMatch ? ' 🎁' : '') + '</button>';
       }).join('');
       durWrap.querySelectorAll('.vm-dur-btn').forEach(function(b) {
         b.addEventListener('click', function() {
@@ -5852,12 +5895,30 @@
 
       var spinBtn = document.getElementById('vmGoToSpinBtn');
       spinBtn.disabled = st.disabled;
-      spinBtn.textContent = st.disabled ? 'Stok Habis Sementara' : 'Spin Diskon 🎡 →';
+      var isGwFreePlan = (typeof window.ArchieGiveawayIsPlanFree === 'function') && window.ArchieGiveawayIsPlanFree(prod.name, activePlan.label, activePlan.price);
+      spinBtn.textContent = st.disabled ? 'Stok Habis Sementara' : (isGwFreePlan ? '🎁 Klaim Gratis (Rp 0) →' : 'Spin Diskon 🎡 →');
 
       selectPlanOption(prod.id, prod.name, activePlan.label, activePlan.price);
       renderDualTosModal();
       if (typeof window.ArchieLoyaltyRefreshUI === 'function') window.ArchieLoyaltyRefreshUI();
     }
+    window.__refreshVendingGiveawayCatalog = function(autoSwitchToGiveaway) {
+      var gwPill = document.getElementById('vmGiveawayCatPill');
+      var hasGw = Boolean(window.__ARCHIE_ACTIVE_GW__ && window.__ARCHIE_ACTIVE_GW__.camp);
+      if (gwPill) gwPill.classList.toggle('hidden', !hasGw);
+      if (hasGw && autoSwitchToGiveaway) {
+        vmCategory = 'giveaway';
+        document.querySelectorAll('.vm-cat-btn').forEach(function(b) {
+          var act = b.getAttribute('data-vmcat') === vmCategory;
+          b.className = 'vm-cat-btn px-2 py-0.5 rounded-full text-[9px] font-black shrink-0 cursor-pointer ' +
+            (act ? 'bg-[#D83162] text-white border border-[#D83162]' : 'bg-white text-[#6D3B53] border border-[#F5B8CE]');
+        });
+      } else if (!hasGw && vmCategory === 'giveaway') {
+        vmCategory = 'populer';
+      }
+      renderVendingShelf();
+      renderVendingDrawer();
+    };
 
     // 6. Dynamic WA Admin Redirect at End of Checkout (Page 4 QRIS & Page 5 Feedback)
     function buildDynamicCheckoutWaUrl() {
@@ -6218,6 +6279,37 @@
               try { di.setSelectionRange(prefix.length, prefix.length); } catch (_) {}
             }
           });
+        });
+
+        // Auto-restore & auto-save customer info (Device, Gmail, Pass, Phone) across tab/modal closes
+        var CUST_INFO_KEY = 'archie_saved_cust_info_v1';
+        var savedInfo = {};
+        try { savedInfo = JSON.parse(localStorage.getItem(CUST_INFO_KEY) || '{}') || {}; } catch (_) {}
+        var fieldMap = [
+          ['custDataDeviceInp', 'device'],
+          ['custDataGmailInp', 'gmail'],
+          ['custDataPassInp', 'pass'],
+          ['custDataPhoneInp', 'phone']
+        ];
+        var persistCustInfo = function() {
+          try {
+            var cur = JSON.parse(localStorage.getItem(CUST_INFO_KEY) || '{}') || {};
+            fieldMap.forEach(function(pair) {
+              var el = document.getElementById(pair[0]);
+              if (el) cur[pair[1]] = el.value;
+            });
+            localStorage.setItem(CUST_INFO_KEY, JSON.stringify(cur));
+          } catch (_) {}
+        };
+        fieldMap.forEach(function(pair) {
+          var el = document.getElementById(pair[0]);
+          if (el) {
+            if (!el.value && savedInfo[pair[1]]) el.value = savedInfo[pair[1]];
+            el.addEventListener('input', persistCustInfo);
+          }
+        });
+        fieldsEl.querySelectorAll('[data-pick-device]').forEach(function(chip) {
+          chip.addEventListener('click', persistCustInfo);
         });
 
         modalEl.classList.add('open');
@@ -7154,30 +7246,20 @@
           '<div class="text-[9px] font-bold text-[#8E5670]">Min. belanja <strong>Rp ' + Number(cfg.minOrderPrice || 15000).toLocaleString('id-ID') + '</strong> dapat +1 stempel (aktif saat PAID).</div>' +
         '</div>' +
 
-        '<div id="custLoyGiveawaySection" class="pt-2.5 border-t border-dashed border-[#F5C2D7] space-y-2">' +
-          '<label class="block text-[9.5px] font-black text-[#7A4961]">🎁 Punya Kode Giveaway? <span class="font-semibold text-[#8E5670]">(sekali masukin, otomatis aktif &amp; nambah diskon Wheel!)</span></label>' +
+        '<div id="custLoyGiveawaySection" class="pt-2.5 border-t border-dashed border-[#F5C2D7] space-y-1.5">' +
+          '<label class="block text-[9.5px] font-black text-[#7A4961]">🎁 Kode Giveaway <span class="font-semibold text-[#8E5670]">(ARCHIEE-)</span></label>' +
           '<div class="flex gap-1.5">' +
-            '<input id="custGwCodeInput" type="text" placeholder="Ketik kode ARCHIEE-XXXX" class="flex-1 px-2.5 py-1.5 rounded-xl bg-white/90 border border-[#F2C6D8] text-[11px] font-mono font-bold uppercase text-[#4A2036] focus:outline-none focus:border-[#D83162]" />' +
+            '<input id="custGwCodeInput" type="text" placeholder="ARCHIEE-XXXX" class="flex-1 px-2.5 py-1.5 rounded-xl bg-white/90 border border-[#F2C6D8] text-[11px] font-mono font-bold uppercase text-[#4A2036] focus:outline-none focus:border-[#D83162]" />' +
             '<button id="custGwVerifyBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#FFE4EE] hover:bg-[#FFD0E2] border border-[#F5B8CE] text-[#9B2358] text-[10px] font-black cursor-pointer shrink-0 transition">Pakai</button>' +
           '</div>' +
-          '<div id="custGwStatusMsg" class="hidden rounded-xl px-2.5 py-1.5 text-[10px] font-bold"></div>' +
-          '<div id="custGwVerifiedBox" class="hidden rounded-2xl bg-[#FFF9FB] border border-[#F5C2D7] p-3 space-y-2">' +
-            '<div class="flex items-center justify-between gap-2">' +
-              '<span id="custGwWinnerUser" class="text-[10.5px] font-black text-[#4A2036]">@-</span>' +
-              '<button id="custGwClearBtn" type="button" class="px-2 py-0.5 rounded-full bg-white border border-[#F5C2D7] text-[#8E5670] text-[8.5px] font-black cursor-pointer">Lepas</button>' +
+          '<div id="custGwStatusMsg" class="hidden text-[10px] font-bold px-1"></div>' +
+          '<div id="custGwVerifiedBox" class="hidden flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-[#FFF5F8] border border-[#F5C2D7]">' +
+            '<div class="min-w-0">' +
+              '<div id="custGwWinnerUser" class="text-[10px] font-black text-[#4A2036] truncate">🎁 Aktif</div>' +
+              '<div id="custGwPrizeDesc" class="text-[9.5px] font-bold text-[#B82555] truncate">-</div>' +
             '</div>' +
-            '<div class="rounded-xl bg-white/90 border border-[#F5C2D7] p-2.5 space-y-0.5">' +
-              '<div class="text-[9px] font-bold text-[#8E5670]">Diskon Giveaway Aktif (Tambahan di atas Spin Wheel):</div>' +
-              '<div id="custGwPrizeDesc" class="text-[11px] font-black text-[#4A2036]">-</div>' +
-              '<div id="custGwCalcSummary" class="text-[10px] font-extrabold text-[#B82555] pt-0.5"></div>' +
-            '</div>' +
-            '<div id="custGwInstantClaimWrap" class="hidden space-y-1.5">' +
-              '<input id="custGwClaimProductInp" type="text" placeholder="Produk / paket hadiah yang diambil" class="w-full px-2.5 py-1.5 rounded-xl bg-white border border-[#F2C6D8] text-[10.5px] font-bold text-[#4A2036] focus:outline-none focus:border-[#D83162]" />' +
-              '<input id="custGwClaimNoteInp" type="text" placeholder="Catatan opsional (misal: Device / Email invite)" class="w-full px-2.5 py-1.5 rounded-xl bg-white border border-[#F2C6D8] text-[10.5px] font-bold text-[#4A2036] focus:outline-none focus:border-[#D83162]" />' +
-              '<button id="custGwInstantClaimBtn" type="button" class="w-full py-2 rounded-xl bg-[#D83162] hover:bg-[#B82555] text-white text-[10.5px] font-black cursor-pointer transition">🎁 Klaim Langsung Gratis (Rp 0)</button>' +
-            '</div>' +
+            '<button id="custGwClearBtn" type="button" class="px-2 py-0.5 rounded-lg bg-white border border-[#F5C2D7] text-[#8E5670] text-[9px] font-black cursor-pointer shrink-0">Lepas</button>' +
           '</div>' +
-          '<div id="custGwSuccessBox" class="hidden rounded-2xl bg-[#FFF9FB] border border-[#F5C2D7] p-3 space-y-2 text-[10.5px]"></div>' +
         '</div>' +
       '</div>';
 
@@ -7928,6 +8010,89 @@
     return Math.max(0, extra);
   };
 
+  window.ArchieGiveawayPlanMatches = function(productName, durationLabel, price) {
+    const gw = window.__ARCHIE_ACTIVE_GW__;
+    if (!gw || !gw.camp) return false;
+    const camp = gw.camp;
+    const rule = parseGwRuleConfig(camp);
+    const bp = Math.max(0, Number(price) || 0);
+    if (rule.validDays > 0 && gw.entry && gw.entry.created_at) {
+      if (Date.now() > new Date(gw.entry.created_at).getTime() + rule.validDays * 86400000) return false;
+    }
+    if (rule.minSpend > 0 && bp < rule.minSpend) return false;
+    const fullStr = (String(productName || '') + ' ' + String(durationLabel || '')).toLowerCase();
+    if (rule.products.length > 0) {
+      const okP = rule.products.some(p => {
+        const toks = String(p).toLowerCase().split(/[\s•|+-]+/).filter(Boolean);
+        return toks.length && toks.every(t => fullStr.includes(t));
+      });
+      if (!okP) return false;
+    }
+    if (rule.durations.length > 0) {
+      const okD = rule.durations.some(d => {
+        const toks = String(d).toLowerCase().split(/[\s•|+-]+/).filter(Boolean);
+        return toks.length && toks.every(t => fullStr.includes(t));
+      });
+      if (!okD) return false;
+    }
+    return true;
+  };
+
+  window.ArchieGiveawayProductMatches = function(prod) {
+    if (!prod || prod.isSecret || !Array.isArray(prod.plans)) return false;
+    return prod.plans.some(pl => window.ArchieGiveawayPlanMatches(prod.name, pl.label, pl.price));
+  };
+
+  window.ArchieGiveawayIsPlanFree = function(productName, durationLabel, price) {
+    const gw = window.__ARCHIE_ACTIVE_GW__;
+    if (!gw || !gw.camp) return false;
+    const pType = String(gw.camp.prize_type || '').toUpperCase();
+    if (pType !== 'FREE_ANY' && pType !== 'FREE_PRODUCT') return false;
+    if (!window.ArchieGiveawayPlanMatches(productName, durationLabel, price)) return false;
+    const maxCap = Math.max(0, Number(gw.camp.prize_max_cap) || 0);
+    const bp = Math.max(0, Number(price) || 0);
+    return maxCap === 0 || bp <= maxCap;
+  };
+
+  window.ArchieGiveawayShowCelebrationOverlay = function(opts) {
+    const gw = window.__ARCHIE_ACTIVE_GW__;
+    if (!gw || !gw.camp) return;
+    const isFree = Boolean(opts && opts.isFree);
+    const old = document.getElementById('archieGwAhaOverlay');
+    if (old) old.remove();
+
+    if (typeof fireGuaranteedConfetti === 'function') fireGuaranteedConfetti();
+    if (typeof playWinFanfareSound === 'function') playWinFanfareSound();
+
+    const ov = document.createElement('div');
+    ov.id = 'archieGwAhaOverlay';
+    ov.className = 'fixed inset-0 z-[99] bg-[#4A2036]/75 backdrop-blur-md flex items-center justify-center p-4';
+    ov.style.animation = 'fadeIn 0.25s ease-out';
+    const titleTxt = isFree ? '🎉 GIVEAWAY FREE PRIZE!!' : '🎁 GIVEAWAY BONUS!!';
+    const bigVal = isFree ? 'GRATIS Rp 0' : ('-' + fmtRp(opts.gwSaved || 0));
+    const subTxt = isFree
+      ? `Kode ${gw.code} aktif — hadiah ${currentOrder.productName} (${currentOrder.durationLabel}) langsung GRATIS tanpa QRIS!`
+      : `Kode ${gw.code} aktif — tambahan potongan di atas diskon Wheel ${opts.wheelPct || 0}% kamu!`;
+    const btnTxt = isFree ? '✨ Lanjut ke Struk & Garansi →' : '✨ Mantap! Lanjut Checkout';
+
+    ov.innerHTML =
+      '<div class="w-full max-w-sm rounded-[28px] bg-gradient-to-b from-[#FFF5F8] via-white to-[#FFF9EE] border-2 border-[#F5B8CE] shadow-2xl p-6 text-center space-y-3.5" style="animation:popIn 0.35s cubic-bezier(0.34,1.56,0.64,1);">' +
+        '<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFE4EE] text-[#D83162] text-[10px] font-black tracking-wide">' + titleTxt + '</div>' +
+        '<div class="text-4xl">🎁✨</div>' +
+        '<div class="text-2xl font-black text-[#4A2036]">' + bigVal + '</div>' +
+        '<p class="text-xs font-bold text-[#6D3B53] leading-relaxed">' + esc(subTxt) + '</p>' +
+        '<button id="archieGwAhaContinueBtn" type="button" class="w-full py-3 rounded-2xl sweet-btn text-xs font-black cursor-pointer">' + btnTxt + '</button>' +
+      '</div>';
+
+    document.body.appendChild(ov);
+    document.getElementById('archieGwAhaContinueBtn').addEventListener('click', function() {
+      ov.style.transition = 'opacity 0.2s ease';
+      ov.style.opacity = '0';
+      setTimeout(function() { if (ov.parentNode) ov.remove(); }, 210);
+      if (opts && typeof opts.onContinue === 'function') opts.onContinue();
+    });
+  };
+
   window.ArchieGiveawayRefreshDisplays = function() {
     const gw = window.__ARCHIE_ACTIVE_GW__;
     const extra = (typeof currentOrder !== 'undefined' && currentOrder) ? (Number(currentOrder.gwSavedAmount) || 0) : 0;
@@ -8010,9 +8175,10 @@
     if (typeof recalculateCurrentOrderTotals === 'function') recalculateCurrentOrderTotals();
     if (typeof updateWheelCalculationUI === 'function') updateWheelCalculationUI(false);
     window.ArchieGiveawayRefreshDisplays();
+    if (typeof window.__refreshVendingGiveawayCatalog === 'function') window.__refreshVendingGiveawayCatalog(true);
 
     onActivated(window.__ARCHIE_ACTIVE_GW__);
-    setStatus(`✨ Kode ${code} aktif! Otomatis kepotong saat checkout.`, false);
+    setStatus(`✨ Kode aktif! Cek tab 🎁 Giveaway di katalog.`, false);
     return true;
   }
 
@@ -8036,29 +8202,9 @@
       }
       const { entry, camp, code } = gw;
       if ($('custGwCodeInput')) $('custGwCodeInput').value = code;
-      $('custGwWinnerUser').textContent = `🏆 ${entry.twitter_username} • ${code}`;
-      $('custGwPrizeDesc').textContent = `${camp.prize_label || camp.title || 'Hadiah Giveaway'} (${describeGwBenefit(camp)})`;
-
-      const curProd = (typeof currentOrder !== 'undefined' && currentOrder && currentOrder.productName) ? currentOrder.productName : '';
-      const curPlan = (typeof currentOrder !== 'undefined' && currentOrder && currentOrder.durationLabel) ? currentOrder.durationLabel : '';
-      const curBase = (typeof currentOrder !== 'undefined' && currentOrder && currentOrder.basePrice) ? Number(currentOrder.basePrice) : 0;
-      const gwExtra = (typeof currentOrder !== 'undefined' && currentOrder) ? (Number(currentOrder.gwSavedAmount) || 0) : 0;
-
-      if (curBase > 0) {
-        $('custGwCalcSummary').textContent = `Otomatis aktif di pesananmu! Potongan giveaway: -${fmtRp(gwExtra)} → Total sementara ${fmtRp(currentOrder.finalPrice)}`;
-      } else {
-        $('custGwCalcSummary').textContent = 'Otomatis aktif untuk pesanan apa pun yang kamu pilih di katalog!';
-      }
-
-      const pType = String(camp.prize_type || 'FREE_ANY').toUpperCase();
-      const showInstant = pType === 'FREE_ANY' || pType === 'FREE_PRODUCT';
-      $('custGwInstantClaimWrap').classList.toggle('hidden', !showInstant);
-      if (showInstant) {
-        $('custGwClaimProductInp').value = curProd
-          ? `${curProd}${curPlan ? ' — ' + curPlan : ''}`
-          : (camp.prize_product_keyword || camp.prize_label || 'Hadiah Giveaway');
-      }
-      $('custGwVerifiedBox').classList.remove('hidden');
+      if ($('custGwWinnerUser')) $('custGwWinnerUser').textContent = `🎁 ${code} Aktif`;
+      if ($('custGwPrizeDesc')) $('custGwPrizeDesc').textContent = camp.prize_label || describeGwBenefit(camp);
+      if ($('custGwVerifiedBox')) $('custGwVerifiedBox').classList.remove('hidden');
     }
 
     async function instantClaimFreeOrder() {
@@ -8147,6 +8293,7 @@
         if (typeof recalculateCurrentOrderTotals === 'function') recalculateCurrentOrderTotals();
         if (typeof updateWheelCalculationUI === 'function') updateWheelCalculationUI(false);
         window.ArchieGiveawayRefreshDisplays();
+        if (typeof window.__refreshVendingGiveawayCatalog === 'function') window.__refreshVendingGiveawayCatalog(false);
         renderActiveBox(null);
         setStatus('Kode giveaway dilepas.', false);
       });
