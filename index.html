@@ -4920,208 +4920,4374 @@
   var DEFAULT_PORTAL_BASE = ['https:/', 's.id', 'archie-garansi'].join('/');
 
   var DEFAULT_CATALOG = [
-    { id: 'netflix', cat: 'populer', subCat: 'streaming', badge: '🎬', labelBadge: 'Terlaris', stockStatus: 'READY', name: 'NETFLIX PREMIUM UHD 4K', subtitle: '4K HDR Anti-Limit • Garansi Full', minAgreed: 16000, idealBase: 18000, fhCost: 11500, fhName: 'FH Utama', tag: '#NF-01',
-      tncPoints: [
-        'Wajib gunakan di 1 perangkat sesuai profil yang diberikan Mimin.',
-        'Dilarang mengubah PIN, pengaturan profil, atau email/sandi akun.',
-        'Jika muncul peringatan Household, jangan logout dan langsung kirim SS ke WA Mimin.'
-      ],
-      plans: [
-        { label: 'Sharing 1P2U • 1 Bulan', price: 18000, minAgreed: 16000, fhCost: 11500, tip: '1 Profil dipakai bersama 2 user, wajib pakai di 1 device & dilarang ubah PIN.' },
-        { label: 'Sharing 1P1U • 1 Bulan', price: 28000, minAgreed: 25000, fhCost: 19000, tip: '1 Profil khusus milik kakak sendiri, bebas pasang PIN & anti ke-kick.' },
-        { label: 'Semi Private • 1 Bulan', price: 54000, minAgreed: 48000, fhCost: 37000, tip: 'Akses 2 device sekaligus dengan profil khusus milik kakak sendiri.' },
-        { label: 'Private Full Akun • 1 Bulan', price: 135000, minAgreed: 125000, fhCost: 105000, tip: '1 Akun utuh 5 profil khusus milik kakak sendiri, bebas atur semua profil.' }
-      ]
-    },
-    { id: 'youtube', cat: 'populer', subCat: 'streaming', badge: '▶️', labelBadge: 'Favorit', stockStatus: 'READY', name: 'YOUTUBE PREMIUM + MUSIC', subtitle: 'Bebas Iklan + Background Play + YT Music', minAgreed: 14000, idealBase: 16000, fhCost: 7000, fhName: 'FH Utama', tag: '#YT-04',
-      tncPoints: [
-        'Untuk Invite Family wajib email tidak berpindah family dalam 12 bulan terakhir.',
-        'Untuk Indplan wajib simpan informasi akun yang diberikan Mimin.'
-      ],
-      plans: [
-        { label: 'Invite Family • 1 Bulan', price: 16000, minAgreed: 14000, fhCost: 7000, tip: 'Pakai akun pribadi kakak sendiri via undangan Family resmi.' },
-        { label: 'Sharing 1P1U Indplan • 1 Bulan', price: 18000, minAgreed: 16000, fhCost: 8500, tip: '1 Akun Individual Plan dari Mimin, bebas limit riwayat family.' },
-        { label: 'Private Indplan • 3 Bulan', price: 48000, minAgreed: 45000, fhCost: 26000, tip: 'Akun Private Individual 3 bulan penuh dengan jaminan perpanjangan aman.' },
-        { label: 'Sharing Family • 1 Tahun', price: 110000, minAgreed: 100000, fhCost: 65000, tip: 'Paket hemat 12 bulan penuh dengan jaminan garansi refill bulanan.' }
-      ]
-    },
-    { id: 'spotify', cat: 'populer', subCat: 'musik', badge: '🎧', labelBadge: 'Populer', stockStatus: 'READY', name: 'SPOTIFY PREMIUM', subtitle: 'Audio Jernih • Bebas Shuffle & Offline', minAgreed: 14500, idealBase: 16000, fhCost: 9000, fhName: 'FH Utama', tag: '#SP-03',
-      tncPoints: [
-        'Dilarang mengubah alamat atau region pada pengaturan Family Plan.',
-        'Jika terkeluar dari Family, kirim SS ke Mimin untuk re-invite dalam 1x24 jam.'
-      ],
-      plans: [
-        { label: 'Sharing Family • 1 Bulan', price: 16000, minAgreed: 14500, fhCost: 9000, tip: 'Masuk grup Family Premium, playlist & akun tetap milik kakak sendiri.' },
-        { label: 'Individual Private • 1 Bulan', price: 24000, minAgreed: 22000, fhCost: 15000, tip: 'Akun Individual Private anti mental family, bebas dengar offline.' },
-        { label: 'Individual Private • 3 Bulan', price: 68000, minAgreed: 62000, fhCost: 45000, tip: 'Paket 3 bulan Individual Private dengan garansi penuh.' }
-      ]
-    },
-    { id: 'canva_ai', cat: 'populer', subCat: 'editing', badge: '🎨', labelBadge: 'Best Value', stockStatus: 'READY', name: 'CANVA PRO EDU / TEAMS', subtitle: 'Elemen Pro, Brand Kit & Magic Studio AI', minAgreed: 9000, idealBase: 10000, fhCost: 3500, fhName: 'FH Utama', tag: '#CV-02',
-      tncPoints: [
-        'Garansi mencakup durasi akses fitur Pro (bukan backup file desain).',
-        'Wajib cadangkan desain penting secara berkala ke akun pribadi atau perangkat lokal.'
-      ],
-      plans: [
-        { label: 'Canva Pro Invite • 1 Hari', price: 2500, minAgreed: 2000, fhCost: 800, tip: 'Akses kilat 24 jam penuh seluruh fitur Canva Pro.' },
-        { label: 'Canva Pro Invite • 1 Bulan', price: 10000, minAgreed: 9000, fhCost: 3500, tip: 'Menggunakan akun Canva kakak sendiri via link undangan tim resmi.' },
-        { label: 'Canva Pro Invite • 6 Bulan', price: 28000, minAgreed: 25000, fhCost: 11000, tip: 'Akses 6 bulan penuh dengan garansi re-invite jika tim berganti.' },
-        { label: 'Canva Pro Invite • 1 Tahun', price: 45000, minAgreed: 40000, fhCost: 18000, tip: 'Paket 1 tahun favorit desainer lengkap dengan garansi re-invite.' }
-      ]
-    },
-    { id: 'chatgpt', cat: 'populer', subCat: 'ai', badge: '🤖', labelBadge: 'AI Pro', stockStatus: 'READY', name: 'CHATGPT PLUS (GPT-4o / o3)', subtitle: 'Akses Model Flagship, Upload File & DALL-E', minAgreed: 29000, idealBase: 32000, fhCost: 19000, fhName: 'FH Utama', tag: '#CG-05',
-      tncPoints: [
-        'Dilarang menghapus riwayat chat pengguna lain pada akun Sharing.',
-        'Dilarang mengubah pengaturan keamanan/2FA akun.',
-        'Gunakan fitur Temporary Chat untuk menjaga privasi dokumen kakak.'
-      ],
-      plans: [
-        { label: 'Sharing 5 User • 1 Bulan', price: 32000, minAgreed: 29000, fhCost: 19000, tip: '1 Akun Plus dipakai bersama 5 user tertib, hemat untuk tugas harian.' },
-        { label: 'Sharing 3 User • 1 Bulan', price: 45000, minAgreed: 41000, fhCost: 27000, tip: 'Slot longgar hanya 3 user, kuota prompt GPT-4o jauh lebih lega.' },
-        { label: 'Private Workspace • 1 Bulan', price: 145000, minAgreed: 135000, fhCost: 110000, tip: 'Workspace pribadi 100% privasi aman tanpa terlihat user lain.' }
-      ]
-    },
-    { id: 'capcut', cat: 'populer', subCat: 'editing', badge: '✂️', labelBadge: 'Creator', stockStatus: 'READY', name: 'CAPCUT PRO FULL AKSES', subtitle: 'Efek Pro, Auto Captions & Cloud Export 4K', minAgreed: 14000, idealBase: 16000, fhCost: 8500, fhName: 'FH Utama', tag: '#CC-01',
-      tncPoints: [
-        'Wajib masuk di 1 perangkat saja.',
-        'Jangan simpan draft mentah di Cloud Space bersama agar tidak tertimpa.'
-      ],
-      plans: [
-        { label: 'Sharing 1P2U • 1 Bulan', price: 16000, minAgreed: 14000, fhCost: 8500, tip: 'Akun CapCut Pro siap pakai untuk 1 device HP/PC.' },
-        { label: 'Sharing 1P1U • 1 Bulan', price: 24000, minAgreed: 21500, fhCost: 14000, tip: 'Slot khusus 1 device milik kakak sendiri, bebas mental.' },
-        { label: 'Private Full • 1 Bulan', price: 38000, minAgreed: 35000, fhCost: 25000, tip: '1 Akun CapCut Pro Private khusus untuk kakak sendiri.' }
-      ]
-    },
-    { id: 'disney', cat: 'streaming', subCat: 'streaming', badge: '🏰', stockStatus: 'READY', name: 'DISNEY+ HOTSTAR PREMIUM', subtitle: 'Marvel, Disney, Pixar & Korea 4K', minAgreed: 21000, idealBase: 24000, fhCost: 15000, fhName: 'FH Utama', tag: '#DS-01',
-      tncPoints: ['Masuk via OTP dari Mimin. Wajib 1 layar aktif & dilarang keluar akun sembarangan.'],
-      plans: [
-        { label: 'Sharing 6U • 1 Bulan', price: 24000, minAgreed: 21000, fhCost: 15000, tip: 'Masuk via OTP Mimin, wajib hanya 1 layar aktif saat menonton.' },
-        { label: 'Sharing 3U • 1 Bulan', price: 36000, minAgreed: 33000, fhCost: 24000, tip: 'Hanya 3 user dalam 1 akun, bebas bentrok jam tayang.' }
-      ]
-    },
-    { id: 'prime_video', cat: 'streaming', subCat: 'streaming', badge: '📺', stockStatus: 'READY', name: 'AMAZON PRIME VIDEO UHD', subtitle: 'Series Eksklusif & Anime 4K', minAgreed: 12000, idealBase: 14000, fhCost: 7000, fhName: 'FH Utama', tag: '#PV-01',
-      tncPoints: ['Gunakan profil sesuai nomor dari Mimin & dilarang menyewa film berbayar tambahan.'],
-      plans: [
-        { label: 'Sharing 1P1U • 1 Bulan', price: 14000, minAgreed: 12000, fhCost: 7000, tip: '1 Profil khusus milik kakak sendiri, resolusi UHD.' },
-        { label: 'Private Full • 1 Bulan', price: 28000, minAgreed: 25000, fhCost: 17000, tip: '1 Akun Prime Video utuh milik kakak sendiri.' }
-      ]
-    },
-    { id: 'viu', cat: 'streaming', subCat: 'streaming', badge: '🇰🇷', stockStatus: 'READY', name: 'VIU PREMIUM ANTI IKLAN', subtitle: 'Drakor & Variety Show Korea Tercepat', minAgreed: 10000, idealBase: 12000, fhCost: 5000, fhName: 'FH Utama', tag: '#VU-01',
-      tncPoints: ['Gunakan maksimal di 1 device & dilarang mengubah pengaturan akun.'],
-      plans: [
-        { label: 'Private • 1 Bulan', price: 12000, minAgreed: 10000, fhCost: 5000, tip: '1 Akun Viu Private bebas iklan selama 1 bulan.' },
-        { label: 'Private • 6 Bulan', price: 25000, minAgreed: 22000, fhCost: 11000, tip: 'Paket hemat 6 bulan Drakor sepuasnya.' },
-        { label: 'Private • 1 Tahun', price: 35000, minAgreed: 31000, fhCost: 15000, tip: 'Paket 1 tahun penuh dengan garansi resmi.' }
-      ]
-    },
-    { id: 'vidio', cat: 'streaming', subCat: 'streaming', badge: '⚽', stockStatus: 'READY', name: 'VIDIO PLATINUM / DIAMOND', subtitle: 'Liga Inggris, UCL, Timnas & Sinetron', minAgreed: 22000, idealBase: 25000, fhCost: 16500, fhName: 'FH Utama', tag: '#VD-01',
-      tncPoints: ['Wajib 1 layar sesuai tipe device (Mobile/All Screen) & dilarang menonton bersamaan di 2 layar.'],
-      plans: [
-        { label: 'Platinum Mobile • 1 Bulan', price: 25000, minAgreed: 22000, fhCost: 16500, tip: 'Khusus layar HP/Tablet, bebas nonton UCL & BRI Liga 1.' },
-        { label: 'Platinum All Screen • 1 Bulan', price: 36000, minAgreed: 33000, fhCost: 25000, tip: 'Bisa digunakan di Smart TV, Laptop, maupun HP.' },
-        { label: 'Diamond EPL • 1 Bulan', price: 68000, minAgreed: 62000, fhCost: 52000, tip: 'Paket lengkap Liga Inggris (EPL) + semua channel Platinum.' }
-      ]
-    },
-    { id: 'wetv', cat: 'streaming', subCat: 'streaming', badge: '🏮', stockStatus: 'READY', name: 'WETV VIP EXPRESS', subtitle: 'Drachin & Series Lokal Episode Lebih Cepat', minAgreed: 12000, idealBase: 14000, fhCost: 7500, fhName: 'FH Utama', tag: '#WT-01',
-      tncPoints: ['Maksimal 1 device & dilarang mengubah profil akun.'],
-      plans: [
-        { label: 'Sharing 1P1U • 1 Bulan', price: 14000, minAgreed: 12000, fhCost: 7500, tip: '1 Slot VIP khusus untuk 1 device kakak.' },
-        { label: 'Private VIP • 1 Bulan', price: 28000, minAgreed: 25000, fhCost: 18000, tip: 'Akun WeTV VIP Private khusus milik kakak sendiri.' }
-      ]
-    },
-    { id: 'iqiyi', cat: 'streaming', subCat: 'streaming', badge: '🐉', stockStatus: 'READY', name: 'IQIYI VIP STANDARD / PREMIUM', subtitle: 'Drachin & Anime 1080P/4K Dolby', minAgreed: 13000, idealBase: 15000, fhCost: 8000, fhName: 'FH Utama', tag: '#IQ-01',
-      tncPoints: ['Wajib 1 device saja.'],
-      plans: [
-        { label: 'Sharing • 1 Bulan', price: 15000, minAgreed: 13000, fhCost: 8000, tip: 'Akses VIP 1080P untuk 1 device.' },
-        { label: 'Private • 1 Bulan', price: 29000, minAgreed: 26000, fhCost: 19000, tip: 'Akun Private iQIYI VIP 1 bulan.' }
-      ]
-    },
-    { id: 'bstation', cat: 'streaming', subCat: 'streaming', badge: '👾', stockStatus: 'READY', name: 'BSTATION / BILIBILI PREMIUM', subtitle: 'Anime Legal 1080P 60FPS Tanpa Iklan', minAgreed: 12000, idealBase: 14000, fhCost: 7500, fhName: 'FH Utama', tag: '#BS-01',
-      tncPoints: ['Gunakan di 1 device saja.'],
-      plans: [
-        { label: 'Sharing 1P1U • 1 Bulan', price: 14000, minAgreed: 12000, fhCost: 7500, tip: 'Streaming anime 1080P 60fps di 1 device.' },
-        { label: 'Sharing • 3 Bulan', price: 32000, minAgreed: 29000, fhCost: 19000, tip: 'Paket 3 bulan hemat untuk pecinta anime.' }
-      ]
-    },
-    { id: 'claude', cat: 'ai', subCat: 'ai', badge: '🧠', stockStatus: 'READY', name: 'CLAUDE 3.7 SONNET PRO', subtitle: 'AI Coding, Penulisan Ilmiah & Analisis Dokumen', minAgreed: 42000, idealBase: 48000, fhCost: 31000, fhName: 'FH Utama', tag: '#CL-01',
-      tncPoints: ['Dilarang spam prompt otomatis atau API scraper agar akun tidak terkena rate-limit.'],
-      plans: [
-        { label: 'Sharing 4 User • 1 Bulan', price: 48000, minAgreed: 42000, fhCost: 31000, tip: 'Akses Claude Pro bersama 4 user tertib.' },
-        { label: 'Private Pro • 1 Bulan', price: 165000, minAgreed: 150000, fhCost: 128000, tip: 'Akun Claude Pro Private khusus milik kakak sendiri.' }
-      ]
-    },
-    { id: 'perplexity', cat: 'ai', subCat: 'ai', badge: '🔎', stockStatus: 'READY', name: 'PERPLEXITY AI PRO', subtitle: 'Riset Jurnal Ilmiah, Sitasi Real-Time & Multi-Model', minAgreed: 25000, idealBase: 28000, fhCost: 17000, fhName: 'FH Utama', tag: '#PX-01',
-      tncPoints: ['Gunakan Spaces pribadi & jangan hapus riwayat riset user lain.'],
-      plans: [
-        { label: 'Sharing Pro • 1 Bulan', price: 28000, minAgreed: 25000, fhCost: 17000, tip: 'Bebas pilih model GPT-4o, Claude Sonnet & DeepSeek R1.' },
-        { label: 'Private Pro • 1 Bulan', price: 75000, minAgreed: 68000, fhCost: 52000, tip: 'Akun Perplexity Pro Private 1 bulan.' }
-      ]
-    },
-    { id: 'gemini_adv', cat: 'ai', subCat: 'ai', badge: '✨', stockStatus: 'READY', name: 'GEMINI ADVANCED + 2TB GOOGLE ONE', subtitle: 'AI Google Pro + Cloud Storage 2TB Resmi', minAgreed: 26000, idealBase: 30000, fhCost: 18000, fhName: 'FH Utama', tag: '#GM-01',
-      tncPoints: ['Wajib backup data Google Drive penting sebelum masa langganan berakhir.'],
-      plans: [
-        { label: 'Invite Family 2TB • 1 Bulan', price: 30000, minAgreed: 26000, fhCost: 18000, tip: 'Pakai akun pribadi kakak sendiri via Family Plan.' },
-        { label: 'Private Akun Baru • 1 Bulan', price: 45000, minAgreed: 40000, fhCost: 29000, tip: 'Akun utuh Gemini Advanced + 2TB Drive.' }
-      ]
-    },
-    { id: 'grammarly', cat: 'ai', subCat: 'ai', badge: '📝', stockStatus: 'READY', name: 'GRAMMARLY PREMIUM + AI', subtitle: 'Cek Grammar, Paraphrase & Plagiarism Checker', minAgreed: 14000, idealBase: 16000, fhCost: 8500, fhName: 'FH Utama', tag: '#GR-01',
-      tncPoints: ['Dilarang menghapus dokumen user lain di dashboard Grammarly.'],
-      plans: [
-        { label: 'Sharing 1 Device • 1 Bulan', price: 16000, minAgreed: 14000, fhCost: 8500, tip: 'Cocok untuk skripsi, jurnal & penulisan profesional.' },
-        { label: 'Private Edu • 1 Bulan', price: 38000, minAgreed: 34000, fhCost: 24000, tip: 'Akun Grammarly Private dokumen 100% terpisah.' }
-      ]
-    },
-    { id: 'turnitin', cat: 'ai', subCat: 'ai', badge: '🎓', stockStatus: 'READY', name: 'TURNITIN NO REPOSITORY', subtitle: 'Cek Similarity Skripsi/Jurnal Aman Anti Tersimpan', minAgreed: 15000, idealBase: 18000, fhCost: 9500, fhName: 'FH Utama', tag: '#TN-01',
-      tncPoints: ['Selalu gunakan kelas No Repository agar dokumen tidak masuk database kampus.'],
-      plans: [
-        { label: 'Student Account • 1 Bulan', price: 18000, minAgreed: 15000, fhCost: 9500, tip: 'Cek similarity mandiri kapan saja 24 jam (No Repository).' },
-        { label: 'Student Account • 3 Bulan', price: 42000, minAgreed: 38000, fhCost: 25000, tip: 'Paket 1 semester bimbingan skripsi tenang.' }
-      ]
-    },
-    { id: 'alight_motion', cat: 'editing', subCat: 'editing', badge: '🎞️', stockStatus: 'READY', name: 'ALIGHT MOTION PRO', subtitle: 'Preset XML, Keyframe Smooth & Tanpa Watermark', minAgreed: 10000, idealBase: 12000, fhCost: 5000, fhName: 'FH Utama', tag: '#AM-01',
-      tncPoints: ['Masuk sesuai panduan iOS/Android & dilarang menyebar detail akses.'],
-      plans: [
-        { label: 'Sharing • 1 Bulan', price: 12000, minAgreed: 10000, fhCost: 5000, tip: 'Support Android & iOS, bebas import preset XML.' },
-        { label: 'Sharing • 1 Tahun', price: 26000, minAgreed: 23000, fhCost: 12000, tip: 'Paket 1 tahun penuh editor JJ/AMV.' }
-      ]
-    },
-    { id: 'lightroom', cat: 'editing', subCat: 'editing', badge: '📸', stockStatus: 'READY', name: 'ADOBE LIGHTROOM PREMIUM', subtitle: 'Preset DNG, Masking AI & Healing Brush', minAgreed: 12000, idealBase: 15000, fhCost: 7500, fhName: 'FH Utama', tag: '#LR-01',
-      tncPoints: ['Wajib matikan Auto-Sync Cloud agar foto pribadi tidak masuk ke galeri bersama.'],
-      plans: [
-        { label: 'Sharing • 1 Bulan', price: 15000, minAgreed: 12000, fhCost: 7500, tip: 'Fitur Masking & Preset penuh, wajib matikan Cloud Sync.' },
-        { label: 'Sharing • 1 Tahun', price: 32000, minAgreed: 28000, fhCost: 15000, tip: 'Paket hemat 1 tahun color grading foto.' }
-      ]
-    },
-    { id: 'goodnotes', cat: 'lainnya', subCat: 'lainnya', badge: '✏️', stockStatus: 'READY', name: 'GOODNOTES 6 FULL VERSION (IPAD)', subtitle: 'Catatan Digital Kuliah & Planner Aesthetic', minAgreed: 22000, idealBase: 25000, fhCost: 12000, fhName: 'FH Utama', tag: '#GN-01',
-      tncPoints: [
-        'KHUSUS iOS/iPadOS: Wajib hanya masuk di App Store (DILARANG KERAS masuk di iCloud Settings!).',
-        'Segera keluar dari Apple ID toko maksimal 15 menit setelah aplikasi selesai terunduh.'
-      ],
-      plans: [
-        { label: 'Full Unlock iPad • 1 Tahun', price: 25000, minAgreed: 22000, fhCost: 12000, tip: 'Buka semua fitur buku catatan tanpa batas.' }
-      ]
-    },
-    { id: 'zoom_pro', cat: 'lainnya', subCat: 'lainnya', badge: '📹', stockStatus: 'READY', name: 'ZOOM PRO MEETING (UNLIMITED)', subtitle: 'Bebas Batas 40 Menit, Co-Host, Breakout & Record', minAgreed: 8500, idealBase: 10000, fhCost: 4000, fhName: 'FH Utama', tag: '#ZM-01',
-      tncPoints: ['Untuk sewa harian wajib konfirmasi jam mulai; untuk bulanan wajib 1 host aktif.'],
-      plans: [
-        { label: '100 Peserta • 1 Hari', price: 10000, minAgreed: 8500, fhCost: 4000, tip: 'Bebas rapat >40 menit seharian penuh 24 jam.' },
-        { label: '100 Peserta • 1 Bulan', price: 28000, minAgreed: 25000, fhCost: 16500, tip: 'Akun Zoom Pro 1 bulan penuh siap pakai kapan saja.' }
-      ]
-    },
-    { id: 'apple_music', cat: 'musik', subCat: 'musik', badge: '🍎', stockStatus: 'READY', name: 'APPLE MUSIC LOSSLESS + ATMOS', subtitle: 'Audio Hi-Res Lossless & Spatial Audio', minAgreed: 14000, idealBase: 16500, fhCost: 9000, fhName: 'FH Utama', tag: '#AP-01',
-      tncPoints: ['Pastikan Apple ID berada di region Indonesia.'],
-      plans: [
-        { label: 'Invite Family • 1 Bulan', price: 16500, minAgreed: 14000, fhCost: 9000, tip: 'Pakai Apple ID kakak sendiri, library musik aman.' },
-        { label: 'Invite Family • 3 Bulan', price: 42000, minAgreed: 38000, fhCost: 25000, tip: 'Paket 3 bulan audio Lossless Dolby Atmos.' }
-      ]
-    },
-    { id: 'secret_menu', isSecret: true, cat: 'populer', subCat: 'lainnya', badge: '👀', stockStatus: 'READY', name: '👀Secret Menu ?', subtitle: 'Isi menu spontan uhuy~ Wajib tanya Archie!', minAgreed: 10000, idealBase: 15000, fhCost: 8000, fhName: 'FH Mimin Archie', tag: '#SC-99',
-      tncPoints: ['Mengikuti kesepakatan khusus dengan Mimin Archie di WhatsApp.'],
-      plans: []
-    }
-  ];
+  {
+    "id": "netflix",
+    "cat": "populer",
+    "subCat": "streaming",
+    "badge": "🎬",
+    "labelBadge": "Terlaris",
+    "stockStatus": "READY",
+    "name": "NETFLIX PREMIUM",
+    "subtitle": "4K UHD • Garansi Full • Anti-Limit",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib gunakan di 1 perangkat sesuai profil yang diberikan Mimin.",
+      "Dilarang mengubah PIN, pengaturan profil, atau email/sandi akun.",
+      "Jika muncul peringatan Household, jangan logout dan langsung kirim SS ke WA Mimin."
+    ],
+    "plans": [
+      {
+        "label": "1P1U • 1 Hari",
+        "price": 6400,
+        "minAgreed": 6000,
+        "fhCost": 3000,
+        "tip": "1 Profil 1 User, bebas pasang PIN."
+      },
+      {
+        "label": "1P1U • 3 Hari",
+        "price": 12700,
+        "minAgreed": 12000,
+        "fhCost": 5000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "1P1U • 7 Hari",
+        "price": 19000,
+        "minAgreed": 18000,
+        "fhCost": 8000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "1P1U • 1 Bulan",
+        "price": 47500,
+        "minAgreed": 45000,
+        "fhCost": 35000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "1P1U • 2 Bulan",
+        "price": 89600,
+        "minAgreed": 85000,
+        "fhCost": 70000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "1P1U • 3 Bulan",
+        "price": 131700,
+        "minAgreed": 125000,
+        "fhCost": 100000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "1P2U • 1 Bulan",
+        "price": 31700,
+        "minAgreed": 30000,
+        "fhCost": 20000,
+        "tip": "1 Profil dipakai bersama 2 user, wajib 1 device."
+      },
+      {
+        "label": "1P2U • 2 Bulan",
+        "price": 58000,
+        "minAgreed": 55000,
+        "fhCost": 40000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "1P2U • 3 Bulan",
+        "price": 89600,
+        "minAgreed": 85000,
+        "fhCost": 55000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Semi Private • 7 Hari",
+        "price": 19000,
+        "minAgreed": 0,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Semi Private • 1 Bulan",
+        "price": 58000,
+        "minAgreed": 55000,
+        "fhCost": 40000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Semi Private • 2 Bulan",
+        "price": 94800,
+        "minAgreed": 0,
+        "fhCost": 80000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Semi Private • 3 Bulan",
+        "price": 126400,
+        "minAgreed": 0,
+        "fhCost": 110000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Anti Limit • 1 Hari",
+        "price": 8000,
+        "minAgreed": 0,
+        "fhCost": 5000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Anti Limit • 3 Hari",
+        "price": 13300,
+        "minAgreed": 0,
+        "fhCost": 10000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Anti Limit • 7 Hari",
+        "price": 19000,
+        "minAgreed": 0,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Anti Limit • 1 Bulan",
+        "price": 63300,
+        "minAgreed": 60000,
+        "fhCost": 50000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Anti Limit • 2 Bulan",
+        "price": 115900,
+        "minAgreed": 0,
+        "fhCost": 100000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Anti Limit • 3 Bulan",
+        "price": 152700,
+        "minAgreed": 0,
+        "fhCost": 135000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "youtube",
+    "cat": "populer",
+    "subCat": "streaming",
+    "badge": "▶️",
+    "labelBadge": "Favorit",
+    "stockStatus": "READY",
+    "name": "YOUTUBE PREMIUM + MUSIC",
+    "subtitle": "Bebas Iklan • Background Play",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Family Plan • 1 Bulan",
+        "price": 12700,
+        "minAgreed": 12000,
+        "fhCost": 4000,
+        "tip": "Invite ke Gmail pribadi kakak (belum pindah family 12 bln)."
+      },
+      {
+        "label": "Family Plan • 3 Bulan",
+        "price": 21100,
+        "minAgreed": 0,
+        "fhCost": 10000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Family Plan • 4 Bulan",
+        "price": 26400,
+        "minAgreed": 0,
+        "fhCost": 13000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Individual Plan • 1 Bulan",
+        "price": 22200,
+        "minAgreed": 20000,
+        "fhCost": 18000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Individual Plan (Renew) • 2 Bulan",
+        "price": 41200,
+        "minAgreed": 0,
+        "fhCost": 35000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Individual Plan (Renew) • 3 Bulan",
+        "price": 53800,
+        "minAgreed": 45000,
+        "fhCost": 45000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "disney",
+    "cat": "populer",
+    "subCat": "streaming",
+    "badge": "🏰",
+    "labelBadge": "Populer",
+    "stockStatus": "READY",
+    "name": "DISNEY+ HOTSTAR",
+    "subtitle": "Film Disney, Marvel, Pixar & Drakor",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Premium 6U • 1 Hari",
+        "price": 5400,
+        "minAgreed": 5000,
+        "fhCost": 3000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Premium 6U • 3 Hari",
+        "price": 12700,
+        "minAgreed": 12000,
+        "fhCost": 6000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Premium 6U • 7 Hari",
+        "price": 21100,
+        "minAgreed": 20000,
+        "fhCost": 10000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Premium 6U • 1 Bulan",
+        "price": 36900,
+        "minAgreed": 35000,
+        "fhCost": 25000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Premium 4U • 1 Hari",
+        "price": 8000,
+        "minAgreed": 0,
+        "fhCost": 5000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Premium 4U • 3 Hari",
+        "price": 11200,
+        "minAgreed": 0,
+        "fhCost": 8000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Premium 4U • 7 Hari",
+        "price": 19000,
+        "minAgreed": 0,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Premium 4U • 1 Bulan",
+        "price": 48500,
+        "minAgreed": 46000,
+        "fhCost": 38000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Standar 4U • 1 Hari",
+        "price": 4300,
+        "minAgreed": 4000,
+        "fhCost": 2000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Standar 4U • 3 Hari",
+        "price": 9600,
+        "minAgreed": 9000,
+        "fhCost": 5000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Standar 4U • 7 Hari",
+        "price": 16900,
+        "minAgreed": 16000,
+        "fhCost": 8000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Standar 4U • 1 Bulan",
+        "price": 36900,
+        "minAgreed": 35000,
+        "fhCost": 22000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Standar 2U • 1 Hari",
+        "price": 6400,
+        "minAgreed": 0,
+        "fhCost": 4000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Standar 2U • 3 Hari",
+        "price": 12200,
+        "minAgreed": 0,
+        "fhCost": 9000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Standar 2U • 7 Hari",
+        "price": 17500,
+        "minAgreed": 0,
+        "fhCost": 14000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Standar 2U • 1 Bulan",
+        "price": 47500,
+        "minAgreed": 45000,
+        "fhCost": 34000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "vidio",
+    "cat": "populer",
+    "subCat": "streaming",
+    "badge": "📺",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "VIDIO PLATINUM",
+    "subtitle": "Khusus Paket Platinum (All Dev / Mobile / TV)",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "All Dev Sharing • 1 Hari",
+        "price": 10600,
+        "minAgreed": 10000,
+        "fhCost": 5000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "All Dev Sharing • 3 Hari",
+        "price": 15900,
+        "minAgreed": 15000,
+        "fhCost": 8000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "All Dev Sharing • 7 Hari",
+        "price": 21100,
+        "minAgreed": 20000,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "All Dev Sharing • 1 Bulan",
+        "price": 36900,
+        "minAgreed": 35000,
+        "fhCost": 25000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "All Dev Private • 1 Hari",
+        "price": 12700,
+        "minAgreed": 12000,
+        "fhCost": 7000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "All Dev Private • 3 Hari",
+        "price": 19000,
+        "minAgreed": 18000,
+        "fhCost": 12000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "All Dev Private • 7 Hari",
+        "price": 26400,
+        "minAgreed": 25000,
+        "fhCost": 20000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "All Dev Private • 1 Bulan",
+        "price": 58000,
+        "minAgreed": 55000,
+        "fhCost": 40000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Mobile Sharing • 1 Hari",
+        "price": 7500,
+        "minAgreed": 7000,
+        "fhCost": 5000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Mobile Sharing • 3 Hari",
+        "price": 12700,
+        "minAgreed": 12000,
+        "fhCost": 8000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Mobile Sharing • 7 Hari",
+        "price": 19000,
+        "minAgreed": 18000,
+        "fhCost": 12000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Mobile Sharing • 1 Bulan",
+        "price": 31700,
+        "minAgreed": 30000,
+        "fhCost": 18000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Mobile Private • 1 Hari",
+        "price": 10600,
+        "minAgreed": 10000,
+        "fhCost": 7000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Mobile Private • 3 Hari",
+        "price": 15900,
+        "minAgreed": 15000,
+        "fhCost": 10000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Mobile Private • 7 Hari",
+        "price": 21100,
+        "minAgreed": 20000,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Mobile Private • 1 Bulan",
+        "price": 42200,
+        "minAgreed": 40000,
+        "fhCost": 30000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "TV Only Sharing • 7 Hari",
+        "price": 15900,
+        "minAgreed": 15000,
+        "fhCost": 8000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "TV Only Sharing • 1 Bulan",
+        "price": 26400,
+        "minAgreed": 25000,
+        "fhCost": 12000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "TV Only Private • 1 Hari",
+        "price": 8500,
+        "minAgreed": 8000,
+        "fhCost": 3000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "TV Only Private • 3 Hari",
+        "price": 12700,
+        "minAgreed": 12000,
+        "fhCost": 5000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "TV Only Private • 7 Hari",
+        "price": 21100,
+        "minAgreed": 20000,
+        "fhCost": 10000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "TV Only Private • 1 Bulan",
+        "price": 36900,
+        "minAgreed": 35000,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "hbo",
+    "cat": "streaming",
+    "subCat": "streaming",
+    "badge": "🎞️",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "HBO (MAX)",
+    "subtitle": "Serial & Film Box Office HBO",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Standar Sharing • 1 Hari",
+        "price": 5400,
+        "minAgreed": 5000,
+        "fhCost": 2000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Standar Sharing • 3 Hari",
+        "price": 8500,
+        "minAgreed": 8000,
+        "fhCost": 3000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Standar Sharing • 7 Hari",
+        "price": 15900,
+        "minAgreed": 15000,
+        "fhCost": 5000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Standar Sharing • 1 Bulan",
+        "price": 26400,
+        "minAgreed": 25000,
+        "fhCost": 10000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Standar Private • 1 Bulan",
+        "price": 79000,
+        "minAgreed": 75000,
+        "fhCost": 30000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Ultimate Sharing • 1 Hari",
+        "price": 7500,
+        "minAgreed": 7000,
+        "fhCost": 4000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Ultimate Sharing • 3 Hari",
+        "price": 12700,
+        "minAgreed": 12000,
+        "fhCost": 6000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Ultimate Sharing • 7 Hari",
+        "price": 21100,
+        "minAgreed": 20000,
+        "fhCost": 8000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Ultimate Sharing • 1 Bulan",
+        "price": 36900,
+        "minAgreed": 35000,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Ultimate Antilimit • 1 Hari",
+        "price": 8500,
+        "minAgreed": 8000,
+        "fhCost": 5000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Ultimate Antilimit • 3 Hari",
+        "price": 19000,
+        "minAgreed": 18000,
+        "fhCost": 7000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Ultimate Antilimit • 7 Hari",
+        "price": 26400,
+        "minAgreed": 25000,
+        "fhCost": 10000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Ultimate Antilimit • 1 Bulan",
+        "price": 47500,
+        "minAgreed": 45000,
+        "fhCost": 18000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Ultimate Private • 1 Bulan",
+        "price": 131700,
+        "minAgreed": 125000,
+        "fhCost": 50000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "viu",
+    "cat": "streaming",
+    "subCat": "streaming",
+    "badge": "💛",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "VIU PREMIUM",
+    "subtitle": "Drakor & Variety Show Bebas Iklan",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Private • 1 Bulan",
+        "price": 10600,
+        "minAgreed": 10000,
+        "fhCost": 2000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 2 Bulan",
+        "price": 15900,
+        "minAgreed": 15000,
+        "fhCost": 2500,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 3 Bulan",
+        "price": 21100,
+        "minAgreed": 20000,
+        "fhCost": 3000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 4 Bulan",
+        "price": 23200,
+        "minAgreed": 0,
+        "fhCost": 4000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 5 Bulan",
+        "price": 26400,
+        "minAgreed": 0,
+        "fhCost": 5000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 6 Bulan",
+        "price": 31700,
+        "minAgreed": 30000,
+        "fhCost": 5500,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 1 Tahun",
+        "price": 42200,
+        "minAgreed": 40000,
+        "fhCost": 6000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Anti Limit • 1 Bulan",
+        "price": 15900,
+        "minAgreed": 15000,
+        "fhCost": 3000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Anti Limit • 2 Bulan",
+        "price": 21100,
+        "minAgreed": 20000,
+        "fhCost": 3500,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Anti Limit • 3 Bulan",
+        "price": 26400,
+        "minAgreed": 25000,
+        "fhCost": 4000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Anti Limit • 4 Bulan",
+        "price": 31700,
+        "minAgreed": 0,
+        "fhCost": 5000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Anti Limit • 5 Bulan",
+        "price": 36900,
+        "minAgreed": 0,
+        "fhCost": 5500,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Anti Limit • 6 Bulan",
+        "price": 42200,
+        "minAgreed": 40000,
+        "fhCost": 6000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Anti Limit • 1 Tahun",
+        "price": 52700,
+        "minAgreed": 50000,
+        "fhCost": 8000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "prime",
+    "cat": "streaming",
+    "subCat": "streaming",
+    "badge": "📦",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "AMAZON PRIME VIDEO",
+    "subtitle": "Film & Serial Original Prime",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 1 Hari",
+        "price": 4300,
+        "minAgreed": 4000,
+        "fhCost": 2000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 3 Hari",
+        "price": 8500,
+        "minAgreed": 8000,
+        "fhCost": 3000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 7 Hari",
+        "price": 12700,
+        "minAgreed": 12000,
+        "fhCost": 4000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 15900,
+        "minAgreed": 15000,
+        "fhCost": 7000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 1 Hari",
+        "price": 6400,
+        "minAgreed": 0,
+        "fhCost": 4000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 3 Hari",
+        "price": 9100,
+        "minAgreed": 0,
+        "fhCost": 6000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 7 Hari",
+        "price": 11200,
+        "minAgreed": 0,
+        "fhCost": 8000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 1 Bulan",
+        "price": 36900,
+        "minAgreed": 35000,
+        "fhCost": 12000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "wetv",
+    "cat": "streaming",
+    "subCat": "streaming",
+    "badge": "🧡",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "WETV VIP",
+    "subtitle": "Drachin & Anime Sub Indo",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 3 Hari",
+        "price": 7500,
+        "minAgreed": 7000,
+        "fhCost": 5000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 7 Hari",
+        "price": 10600,
+        "minAgreed": 10000,
+        "fhCost": 7000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 15900,
+        "minAgreed": 15000,
+        "fhCost": 10000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 3 Bulan",
+        "price": 31700,
+        "minAgreed": 30000,
+        "fhCost": 20000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 1 Tahun",
+        "price": 53800,
+        "minAgreed": 0,
+        "fhCost": 45000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Antilimit • 1 Bulan",
+        "price": 26400,
+        "minAgreed": 25000,
+        "fhCost": 16000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 1 Bulan",
+        "price": 42200,
+        "minAgreed": 40000,
+        "fhCost": 30000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "iqiyi",
+    "cat": "streaming",
+    "subCat": "streaming",
+    "badge": "💚",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "IQIYI VIP",
+    "subtitle": "Drama Asia & Anime HD",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing Standar • 1 Hari",
+        "price": 4300,
+        "minAgreed": 4000,
+        "fhCost": 2000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing Standar • 3 Hari",
+        "price": 8500,
+        "minAgreed": 8000,
+        "fhCost": 3000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing Standar • 5 Hari",
+        "price": 10600,
+        "minAgreed": 10000,
+        "fhCost": 4000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing Standar • 7 Hari",
+        "price": 11700,
+        "minAgreed": 0,
+        "fhCost": 4500,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing Standar • 1 Bulan",
+        "price": 15900,
+        "minAgreed": 15000,
+        "fhCost": 5000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing Standar • 2 Bulan",
+        "price": 21100,
+        "minAgreed": 0,
+        "fhCost": 8000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing Standar • 3 Bulan",
+        "price": 31700,
+        "minAgreed": 30000,
+        "fhCost": 12000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing Standar (No Renew) • 1 Tahun",
+        "price": 42200,
+        "minAgreed": 40000,
+        "fhCost": 18000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing Premium • 1 Bulan",
+        "price": 26400,
+        "minAgreed": 25000,
+        "fhCost": 7000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Antilimit Premium • 1 Bulan",
+        "price": 31700,
+        "minAgreed": 30000,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private Premium • 1 Bulan",
+        "price": 47500,
+        "minAgreed": 45000,
+        "fhCost": 28000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "loklok",
+    "cat": "streaming",
+    "subCat": "streaming",
+    "badge": "🍿",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "LOKLOK VIP",
+    "subtitle": "Drakor, Anime & Film Asia",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing Basic (Mobile/PC 3U) • 1 Bulan",
+        "price": 28500,
+        "minAgreed": 27000,
+        "fhCost": 17000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing Standar (AllDev 4U) • 1 Bulan",
+        "price": 31700,
+        "minAgreed": 30000,
+        "fhCost": 25000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private Basic (Mobile/PC) • 1 Bulan",
+        "price": 63300,
+        "minAgreed": 60000,
+        "fhCost": 50000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private Standar (AllDev) • 1 Hari",
+        "price": 5400,
+        "minAgreed": 0,
+        "fhCost": 3000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private Standar (AllDev) • 3 Hari",
+        "price": 11200,
+        "minAgreed": 0,
+        "fhCost": 8000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private Standar (AllDev) • 7 Hari",
+        "price": 19000,
+        "minAgreed": 0,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private Standar (AllDev) • 1 Bulan",
+        "price": 84300,
+        "minAgreed": 80000,
+        "fhCost": 70000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "youku",
+    "cat": "streaming",
+    "subCat": "streaming",
+    "badge": "🔵",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "YOUKU VIP",
+    "subtitle": "Drachin Sub Indo HD",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 15900,
+        "minAgreed": 15000,
+        "fhCost": 8000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 3 Bulan",
+        "price": 26400,
+        "minAgreed": 25000,
+        "fhCost": 12000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 1 Tahun",
+        "price": 47500,
+        "minAgreed": 45000,
+        "fhCost": 16000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 1 Bulan",
+        "price": 47500,
+        "minAgreed": 45000,
+        "fhCost": 27000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "bstation",
+    "cat": "streaming",
+    "subCat": "streaming",
+    "badge": "💙",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "BSTATION (BILIBILI)",
+    "subtitle": "Anime Sub Indo Tanpa Iklan",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 15900,
+        "minAgreed": 15000,
+        "fhCost": 8000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 2 Bulan",
+        "price": 21100,
+        "minAgreed": 0,
+        "fhCost": 10000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 3 Bulan",
+        "price": 26400,
+        "minAgreed": 25000,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "crunchyroll",
+    "cat": "streaming",
+    "subCat": "streaming",
+    "badge": "🍥",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "CRUNCHYROLL",
+    "subtitle": "Anime Legal Sub Indo/Eng",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 21100,
+        "minAgreed": 20000,
+        "fhCost": 8000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 6 Bulan",
+        "price": 35900,
+        "minAgreed": 0,
+        "fhCost": 30000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 1 Bulan",
+        "price": 30600,
+        "minAgreed": 0,
+        "fhCost": 25000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "visionplus",
+    "cat": "streaming",
+    "subCat": "streaming",
+    "badge": "📡",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "VISION+ PAYTV",
+    "subtitle": "TV Lokal, Olahraga & Film",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "PayTV Sharing • 7 Hari",
+        "price": 15900,
+        "minAgreed": 15000,
+        "fhCost": 8000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "PayTV Sharing • 1 Bulan",
+        "price": 26400,
+        "minAgreed": 25000,
+        "fhCost": 12000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "PayTV Private • 3 Hari",
+        "price": 15900,
+        "minAgreed": 15000,
+        "fhCost": 5000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "PayTV Private • 7 Hari",
+        "price": 21100,
+        "minAgreed": 20000,
+        "fhCost": 10000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "PayTV Private • 1 Bulan",
+        "price": 52700,
+        "minAgreed": 50000,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "drakorid",
+    "cat": "streaming",
+    "subCat": "streaming",
+    "badge": "🇰🇷",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "DRAKOR.ID",
+    "subtitle": "Nonton Drakor Bebas Iklan",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 15900,
+        "minAgreed": 15000,
+        "fhCost": 8000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 3 Bulan",
+        "price": 36900,
+        "minAgreed": 35000,
+        "fhCost": 10000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 1 Tahun",
+        "price": 47500,
+        "minAgreed": 45000,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "viki",
+    "cat": "streaming",
+    "subCat": "streaming",
+    "badge": "🌸",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "RAKUTEN VIKI",
+    "subtitle": "Drama Korea, China & Jepang",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 19000,
+        "minAgreed": 18000,
+        "fhCost": 8500,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 1 Bulan",
+        "price": 31700,
+        "minAgreed": 30000,
+        "fhCost": 26000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "gagaoolala",
+    "cat": "streaming",
+    "subCat": "streaming",
+    "badge": "🌈",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "GAGAOOLALA",
+    "subtitle": "Film & Serial Asia Eksklusif",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 21100,
+        "minAgreed": 20000,
+        "fhCost": 7000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 3 Bulan",
+        "price": 31700,
+        "minAgreed": 30000,
+        "fhCost": 16000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "mangotv",
+    "cat": "streaming",
+    "subCat": "streaming",
+    "badge": "🥭",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "MANGO TV",
+    "subtitle": "Variety Show & Drama China",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing VIP • 1 Bulan",
+        "price": 15900,
+        "minAgreed": 15000,
+        "fhCost": 10000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing SVIP • 1 Bulan",
+        "price": 17500,
+        "minAgreed": 15000,
+        "fhCost": 13000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "moviebox",
+    "cat": "streaming",
+    "subCat": "streaming",
+    "badge": "🎥",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "MOVIEBOX",
+    "subtitle": "Streaming Film Android & iOS",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing Android • 1 Bulan",
+        "price": 9100,
+        "minAgreed": 0,
+        "fhCost": 6000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing iOS • 1 Bulan",
+        "price": 11200,
+        "minAgreed": 0,
+        "fhCost": 8000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "sushiroll",
+    "cat": "streaming",
+    "subCat": "streaming",
+    "badge": "🍣",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "SUSHIROLL",
+    "subtitle": "Anime Legal Sub Indo",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 13300,
+        "minAgreed": 0,
+        "fhCost": 10000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 1 Bulan",
+        "price": 30600,
+        "minAgreed": 0,
+        "fhCost": 25000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "wibuku",
+    "cat": "streaming",
+    "subCat": "streaming",
+    "badge": "⚡",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "WIBUKU",
+    "subtitle": "Streaming Anime Tanpa Iklan",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 16400,
+        "minAgreed": 0,
+        "fhCost": 13000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 1 Bulan",
+        "price": 32700,
+        "minAgreed": 0,
+        "fhCost": 27000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "catchplay",
+    "cat": "streaming",
+    "subCat": "streaming",
+    "badge": "🎟️",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "CATCHPLAY+",
+    "subtitle": "Film Bioskop & Series HD",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 8000,
+        "minAgreed": 0,
+        "fhCost": 5000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 2 Bulan",
+        "price": 12200,
+        "minAgreed": 0,
+        "fhCost": 9000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 3 Bulan",
+        "price": 16400,
+        "minAgreed": 0,
+        "fhCost": 13000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 1 Tahun",
+        "price": 25400,
+        "minAgreed": 0,
+        "fhCost": 20000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "canva_ai",
+    "cat": "populer",
+    "subCat": "editing",
+    "badge": "🎨",
+    "labelBadge": "Best Value",
+    "stockStatus": "READY",
+    "name": "CANVA PRO",
+    "subtitle": "Invite Email • Member, Designer & Edu Lifetime",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Member • 1 Hari",
+        "price": 3300,
+        "minAgreed": 3000,
+        "fhCost": 400,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Member • 2 Hari",
+        "price": 4300,
+        "minAgreed": 0,
+        "fhCost": 500,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Member • 3 Hari",
+        "price": 5400,
+        "minAgreed": 5000,
+        "fhCost": 600,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Member • 4-6 Hari",
+        "price": 6400,
+        "minAgreed": 0,
+        "fhCost": 900,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Member • 7 Hari",
+        "price": 7500,
+        "minAgreed": 7000,
+        "fhCost": 1000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Member • 1 Bulan",
+        "price": 12700,
+        "minAgreed": 12000,
+        "fhCost": 2000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Member • 2 Bulan",
+        "price": 14800,
+        "minAgreed": 14000,
+        "fhCost": 3000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Member • 3 Bulan",
+        "price": 18000,
+        "minAgreed": 17000,
+        "fhCost": 4000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Member • 4 Bulan",
+        "price": 21100,
+        "minAgreed": 20000,
+        "fhCost": 5000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Member • 5 Bulan",
+        "price": 25400,
+        "minAgreed": 24000,
+        "fhCost": 6000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Member • 6 Bulan",
+        "price": 28500,
+        "minAgreed": 27000,
+        "fhCost": 7000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Member (Renew Tiap Bulan) • 1 Tahun",
+        "price": 33800,
+        "minAgreed": 32000,
+        "fhCost": 8000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Member (Renew Per 3B) • 1 Tahun",
+        "price": 33800,
+        "minAgreed": 32000,
+        "fhCost": 12000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Member (No Renewal) • 1 Tahun",
+        "price": 39000,
+        "minAgreed": 37000,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Edu Lifetime (Garansi 6B) • Lifetime",
+        "price": 35900,
+        "minAgreed": 34000,
+        "fhCost": 13000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Edu Lifetime (Garansi 1T) • Lifetime",
+        "price": 42200,
+        "minAgreed": 40000,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "capcut",
+    "cat": "populer",
+    "subCat": "editing",
+    "badge": "✂️",
+    "labelBadge": "Laris",
+    "stockStatus": "READY",
+    "name": "CAPCUT PRO",
+    "subtitle": "Private Full Fitur • Tanpa Watermark",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Private • 1 Hari",
+        "price": 10600,
+        "minAgreed": 10000,
+        "fhCost": 5000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 3 Hari",
+        "price": 19000,
+        "minAgreed": 18000,
+        "fhCost": 10000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 7 Hari",
+        "price": 26400,
+        "minAgreed": 25000,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private (Renew) • 1 Bulan",
+        "price": 49600,
+        "minAgreed": 47000,
+        "fhCost": 27000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private (No Renew) • 1 Bulan",
+        "price": 58000,
+        "minAgreed": 55000,
+        "fhCost": 35000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "camscanner",
+    "cat": "editing",
+    "subCat": "editing",
+    "badge": "📄",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "CAMSCANNER PRO",
+    "subtitle": "Scan PDF HD Tanpa Watermark",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 21100,
+        "minAgreed": 20000,
+        "fhCost": 10000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 1 Tahun",
+        "price": 42200,
+        "minAgreed": 40000,
+        "fhCost": 22000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 1 Bulan",
+        "price": 31700,
+        "minAgreed": 30000,
+        "fhCost": 17000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "vsco",
+    "cat": "editing",
+    "subCat": "editing",
+    "badge": "📷",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "VSCO X",
+    "subtitle": "Full Filter Aesthetic Android & iOS",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing Android • 1 Tahun",
+        "price": 36900,
+        "minAgreed": 35000,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing iOS • 1 Tahun",
+        "price": 36900,
+        "minAgreed": 35000,
+        "fhCost": 16000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "alightmotion",
+    "cat": "editing",
+    "subCat": "editing",
+    "badge": "✨",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "ALIGHT MOTION PRO",
+    "subtitle": "Edit Jedag-Jedug & Motion Tanpa Watermark",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 1 Tahun",
+        "price": 31700,
+        "minAgreed": 30000,
+        "fhCost": 10000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 1 Tahun",
+        "price": 52700,
+        "minAgreed": 50000,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "wink",
+    "cat": "editing",
+    "subCat": "editing",
+    "badge": "🌟",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "WINK VIP",
+    "subtitle": "HD Video Enhancer & Retouch",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing Android • 7 Hari",
+        "price": 21100,
+        "minAgreed": 20000,
+        "fhCost": 8000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing Android • 1 Bulan",
+        "price": 40100,
+        "minAgreed": 38000,
+        "fhCost": 22000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private Android • 7 Hari",
+        "price": 26400,
+        "minAgreed": 25000,
+        "fhCost": 10000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private Android • 1 Bulan",
+        "price": 63300,
+        "minAgreed": 60000,
+        "fhCost": 25000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private iOS • 7 Hari",
+        "price": 26400,
+        "minAgreed": 25000,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private iOS • 1 Bulan",
+        "price": 63300,
+        "minAgreed": 60000,
+        "fhCost": 35000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "picsart",
+    "cat": "editing",
+    "subCat": "editing",
+    "badge": "🖌️",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "PICSART GOLD",
+    "subtitle": "Edit Foto & Stiker Pro",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 15900,
+        "minAgreed": 15000,
+        "fhCost": 8000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 3 Bulan",
+        "price": 25400,
+        "minAgreed": 0,
+        "fhCost": 20000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 1 Bulan",
+        "price": 26400,
+        "minAgreed": 25000,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "remini",
+    "cat": "editing",
+    "subCat": "editing",
+    "badge": "🖼️",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "REMINI PRO",
+    "subtitle": "Jernihkan Foto Buram Jadi HD",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 21100,
+        "minAgreed": 20000,
+        "fhCost": 8000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 1 Bulan",
+        "price": 36900,
+        "minAgreed": 35000,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "lightroom",
+    "cat": "editing",
+    "subCat": "editing",
+    "badge": "📸",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "ADOBE LIGHTROOM",
+    "subtitle": "Preset & Edit Foto Pro",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 1 Tahun",
+        "price": 42200,
+        "minAgreed": 40000,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "photoroom",
+    "cat": "editing",
+    "subCat": "editing",
+    "badge": "🪄",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "PHOTOROOM PRO",
+    "subtitle": "Hapus Background & Foto Produk AI",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 1 Tahun",
+        "price": 25400,
+        "minAgreed": 0,
+        "fhCost": 20000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "meitu",
+    "cat": "editing",
+    "subCat": "editing",
+    "badge": "🎀",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "MEITU VIP",
+    "subtitle": "Retouch Foto & Video All Device",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing AllDev • 7 Hari",
+        "price": 15900,
+        "minAgreed": 15000,
+        "fhCost": 8000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing AllDev • 1 Bulan",
+        "price": 29600,
+        "minAgreed": 28000,
+        "fhCost": 18000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private AllDev • 7 Hari",
+        "price": 26400,
+        "minAgreed": 25000,
+        "fhCost": 10000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private AllDev • 1 Bulan",
+        "price": 47500,
+        "minAgreed": 45000,
+        "fhCost": 35000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "pixlr",
+    "cat": "editing",
+    "subCat": "editing",
+    "badge": "🧩",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "PIXLR PRO",
+    "subtitle": "Photo Editor & AI Design",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 18500,
+        "minAgreed": 0,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 3 Bulan",
+        "price": 25400,
+        "minAgreed": 0,
+        "fhCost": 20000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 1 Tahun",
+        "price": 35900,
+        "minAgreed": 0,
+        "fhCost": 30000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "tezza",
+    "cat": "editing",
+    "subCat": "editing",
+    "badge": "🎞️",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "TEZZA (iOS)",
+    "subtitle": "Preset Aesthetic Khusus iOS",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "iOS • 1 Tahun",
+        "price": 35900,
+        "minAgreed": 0,
+        "fhCost": 30000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "oldroll",
+    "cat": "editing",
+    "subCat": "editing",
+    "badge": "📽️",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "OLDROLL",
+    "subtitle": "Kamera Film Retro Lifetime",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • Lifetime",
+        "price": 36900,
+        "minAgreed": 35000,
+        "fhCost": 17000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "chatgpt",
+    "cat": "populer",
+    "subCat": "ai",
+    "badge": "🤖",
+    "labelBadge": "Favorit",
+    "stockStatus": "READY",
+    "name": "CHATGPT PLUS / GO",
+    "subtitle": "Legal Paid • Cepat & Lengkap",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Plus 8U Legal Paid • 1 Hari",
+        "price": 10600,
+        "minAgreed": 10000,
+        "fhCost": 5000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Plus 8U Legal Paid • 3 Hari",
+        "price": 15900,
+        "minAgreed": 15000,
+        "fhCost": 10000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Plus 8U Legal Paid • 7 Hari",
+        "price": 22200,
+        "minAgreed": 20000,
+        "fhCost": 18000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Plus 8U Legal Paid • 1 Bulan",
+        "price": 64300,
+        "minAgreed": 40000,
+        "fhCost": 55000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Go Sharing 5U • 1 Bulan",
+        "price": 36900,
+        "minAgreed": 35000,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "gemini",
+    "cat": "populer",
+    "subCat": "ai",
+    "badge": "✨",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "GEMINI AI PRO",
+    "subtitle": "Google One AI Pro Private",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Private • 1 Bulan",
+        "price": 26400,
+        "minAgreed": 25000,
+        "fhCost": 10000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 2 Bulan",
+        "price": 42200,
+        "minAgreed": 40000,
+        "fhCost": 18000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 3 Bulan",
+        "price": 58000,
+        "minAgreed": 55000,
+        "fhCost": 25000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 6 Bulan",
+        "price": 100100,
+        "minAgreed": 95000,
+        "fhCost": 50000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 1 Tahun",
+        "price": 126400,
+        "minAgreed": 120000,
+        "fhCost": 75000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "claude",
+    "cat": "ai",
+    "subCat": "ai",
+    "badge": "🧠",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "CLAUDE AI PRO",
+    "subtitle": "AI Coding & Writing Terbaik",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing 3U • 1 Hari",
+        "price": 35900,
+        "minAgreed": 0,
+        "fhCost": 30000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing 3U • 3 Hari",
+        "price": 48500,
+        "minAgreed": 0,
+        "fhCost": 40000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing 3U • 7 Hari",
+        "price": 69600,
+        "minAgreed": 65000,
+        "fhCost": 60000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing 5U • 3 Hari",
+        "price": 41200,
+        "minAgreed": 0,
+        "fhCost": 35000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing 5U • 7 Hari",
+        "price": 64300,
+        "minAgreed": 60000,
+        "fhCost": 55000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 1 Hari",
+        "price": 48500,
+        "minAgreed": 0,
+        "fhCost": 40000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 3 Hari",
+        "price": 89600,
+        "minAgreed": 0,
+        "fhCost": 75000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 7 Hari",
+        "price": 179000,
+        "minAgreed": 140000,
+        "fhCost": 160000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "quillbot",
+    "cat": "ai",
+    "subCat": "ai",
+    "badge": "🪶",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "QUILLBOT PREMIUM",
+    "subtitle": "Parafrase & Grammar Checker",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 26400,
+        "minAgreed": 25000,
+        "fhCost": 12000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 1 Bulan",
+        "price": 63300,
+        "minAgreed": 60000,
+        "fhCost": 45000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "grammarly",
+    "cat": "ai",
+    "subCat": "ai",
+    "badge": "📝",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "GRAMMARLY PREMIUM",
+    "subtitle": "Cek Grammar & Plagiarism Skripsi",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 26400,
+        "minAgreed": 25000,
+        "fhCost": 6000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 7 Hari",
+        "price": 14800,
+        "minAgreed": 0,
+        "fhCost": 10000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 1 Bulan",
+        "price": 58000,
+        "minAgreed": 55000,
+        "fhCost": 28000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "zoom",
+    "cat": "ai",
+    "subCat": "ai",
+    "badge": "💻",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "ZOOM PRO 100 PESERTA",
+    "subtitle": "Meeting Unlimited Tanpa Putus 40 Menit",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "100 Peserta • 1 Hari",
+        "price": 15900,
+        "minAgreed": 15000,
+        "fhCost": 3000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "100 Peserta • 3 Hari",
+        "price": 21100,
+        "minAgreed": 0,
+        "fhCost": 6000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "100 Peserta • 7 Hari",
+        "price": 47500,
+        "minAgreed": 45000,
+        "fhCost": 8000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "100 Peserta • 14 Hari",
+        "price": 58000,
+        "minAgreed": 55000,
+        "fhCost": 10000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "100 Peserta • 1 Bulan",
+        "price": 79000,
+        "minAgreed": 75000,
+        "fhCost": 18000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "ms365",
+    "cat": "ai",
+    "subCat": "ai",
+    "badge": "📊",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "MICROSOFT 365",
+    "subtitle": "Word, Excel, PPT Resmi + OneDrive",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Invite Member • 1 Bulan",
+        "price": 15900,
+        "minAgreed": 15000,
+        "fhCost": 4000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Invite Member • 2 Bulan",
+        "price": 26400,
+        "minAgreed": 25000,
+        "fhCost": 6000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Invite Member • 3 Bulan",
+        "price": 31700,
+        "minAgreed": 30000,
+        "fhCost": 10000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Famhead • 1 Bulan",
+        "price": 47500,
+        "minAgreed": 45000,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "duolingo",
+    "cat": "ai",
+    "subCat": "ai",
+    "badge": "🦉",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "DUOLINGO SUPER",
+    "subtitle": "Belajar Bahasa Tanpa Iklan & Unlimited Heart",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Family Plan • 1 Bulan",
+        "price": 21100,
+        "minAgreed": 20000,
+        "fhCost": 7000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Family Plan • 2 Bulan",
+        "price": 31700,
+        "minAgreed": 0,
+        "fhCost": 12000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Family Plan • 3 Bulan",
+        "price": 42200,
+        "minAgreed": 40000,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Family Plan • 6 Bulan",
+        "price": 73800,
+        "minAgreed": 70000,
+        "fhCost": 40000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Indplan • 1 Bulan",
+        "price": 31700,
+        "minAgreed": 30000,
+        "fhCost": 10000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Indplan • 2 Bulan",
+        "price": 39000,
+        "minAgreed": 0,
+        "fhCost": 17000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Indplan • 3 Bulan",
+        "price": 47500,
+        "minAgreed": 45000,
+        "fhCost": 20000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Head Plan • 1 Bulan",
+        "price": 47500,
+        "minAgreed": 45000,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "scribd",
+    "cat": "ai",
+    "subCat": "ai",
+    "badge": "📚",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "SCRIBD / EVERAND",
+    "subtitle": "Download Jurnal, E-Book & Dokumen",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 15900,
+        "minAgreed": 15000,
+        "fhCost": 8000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 1 Bulan",
+        "price": 36900,
+        "minAgreed": 35000,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "wps",
+    "cat": "ai",
+    "subCat": "ai",
+    "badge": "📑",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "WPS OFFICE PRO",
+    "subtitle": "Edit PDF & Dokumen Tanpa Iklan",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 21100,
+        "minAgreed": 20000,
+        "fhCost": 6000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 1 Bulan",
+        "price": 42200,
+        "minAgreed": 40000,
+        "fhCost": 28000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "wattpad",
+    "cat": "ai",
+    "subCat": "ai",
+    "badge": "📖",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "WATTPAD PREMIUM",
+    "subtitle": "Baca Cerita Bebas Iklan & Offline",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 15900,
+        "minAgreed": 15000,
+        "fhCost": 10000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 3 Bulan",
+        "price": 21100,
+        "minAgreed": 0,
+        "fhCost": 12000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 1 Tahun",
+        "price": 36900,
+        "minAgreed": 35000,
+        "fhCost": 20000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "fizzo",
+    "cat": "ai",
+    "subCat": "ai",
+    "badge": "📕",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "FIZZO NOVEL",
+    "subtitle": "Baca Novel Bebas Iklan",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 9100,
+        "minAgreed": 0,
+        "fhCost": 6000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "noveltoon",
+    "cat": "ai",
+    "subCat": "ai",
+    "badge": "📘",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "NOVELTOON",
+    "subtitle": "Baca Novel & Komik VIP",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 13300,
+        "minAgreed": 0,
+        "fhCost": 10000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 3 Bulan",
+        "price": 18500,
+        "minAgreed": 0,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 6 Bulan",
+        "price": 25400,
+        "minAgreed": 0,
+        "fhCost": 20000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "spotify",
+    "cat": "populer",
+    "subCat": "musik",
+    "badge": "🎧",
+    "labelBadge": "Populer",
+    "stockStatus": "READY",
+    "name": "SPOTIFY PREMIUM",
+    "subtitle": "Audio Jernih • Bebas Iklan & Offline",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Family Plan Reg Luar • 1 Bulan",
+        "price": 30600,
+        "minAgreed": 25000,
+        "fhCost": 25000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Legal Paid Indo Family • 1 Bulan",
+        "price": 59000,
+        "minAgreed": 45000,
+        "fhCost": 50000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "applemusic",
+    "cat": "musik",
+    "subCat": "musik",
+    "badge": "🍎",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "APPLE MUSIC",
+    "subtitle": "Lossless Audio • iMess / Famplan",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "iMess / Famplan • 1 Bulan",
+        "price": 24300,
+        "minAgreed": 23000,
+        "fhCost": 5000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "joox",
+    "cat": "musik",
+    "subCat": "musik",
+    "badge": "🎶",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "JOOX VIP",
+    "subtitle": "Streaming Musik & Karaoke VIP",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "VIP • 1 Bulan",
+        "price": 35900,
+        "minAgreed": 0,
+        "fhCost": 30000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "VIP • 3 Bulan",
+        "price": 59000,
+        "minAgreed": 0,
+        "fhCost": 50000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "dramabox",
+    "cat": "lainnya",
+    "subCat": "lainnya",
+    "badge": "🎭",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "DRAMABOX",
+    "subtitle": "Short Drama China Sub Indo",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 7 Hari",
+        "price": 15900,
+        "minAgreed": 15000,
+        "fhCost": 5000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 26400,
+        "minAgreed": 25000,
+        "fhCost": 8000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 7 Hari",
+        "price": 30600,
+        "minAgreed": 0,
+        "fhCost": 25000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 1 Bulan",
+        "price": 69600,
+        "minAgreed": 0,
+        "fhCost": 60000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "shortmax",
+    "cat": "lainnya",
+    "subCat": "lainnya",
+    "badge": "🎬",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "SHORTMAX",
+    "subtitle": "Short Drama Viral Sub Indo",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 7 Hari",
+        "price": 21100,
+        "minAgreed": 20000,
+        "fhCost": 8000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 26400,
+        "minAgreed": 25000,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 7 Hari",
+        "price": 25400,
+        "minAgreed": 0,
+        "fhCost": 20000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 1 Bulan",
+        "price": 79000,
+        "minAgreed": 75000,
+        "fhCost": 50000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "melolo",
+    "cat": "lainnya",
+    "subCat": "lainnya",
+    "badge": "🌷",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "MELOLO",
+    "subtitle": "Short Drama China HD",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 7 Hari",
+        "price": 15900,
+        "minAgreed": 15000,
+        "fhCost": 8000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 21100,
+        "minAgreed": 20000,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 7 Hari",
+        "price": 31700,
+        "minAgreed": 30000,
+        "fhCost": 20000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 1 Bulan",
+        "price": 58000,
+        "minAgreed": 55000,
+        "fhCost": 35000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "netshort",
+    "cat": "lainnya",
+    "subCat": "lainnya",
+    "badge": "🎞️",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "NETSHORT",
+    "subtitle": "Short Drama Populer Sub Indo",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 7 Hari",
+        "price": 26400,
+        "minAgreed": 25000,
+        "fhCost": 10000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 42200,
+        "minAgreed": 40000,
+        "fhCost": 30000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 7 Hari",
+        "price": 25400,
+        "minAgreed": 0,
+        "fhCost": 20000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 1 Bulan",
+        "price": 59000,
+        "minAgreed": 0,
+        "fhCost": 50000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "bilitv",
+    "cat": "lainnya",
+    "subCat": "lainnya",
+    "badge": "📺",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "BILITV",
+    "subtitle": "Short Drama & Series",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 7 Hari",
+        "price": 18500,
+        "minAgreed": 0,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 30600,
+        "minAgreed": 0,
+        "fhCost": 25000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 7 Hari",
+        "price": 35900,
+        "minAgreed": 0,
+        "fhCost": 30000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 1 Bulan",
+        "price": 59000,
+        "minAgreed": 0,
+        "fhCost": 50000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "dramawave",
+    "cat": "lainnya",
+    "subCat": "lainnya",
+    "badge": "🌊",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "DRAMAWAVE",
+    "subtitle": "Short Drama Sub Indo",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 7 Hari",
+        "price": 58000,
+        "minAgreed": 55000,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 30600,
+        "minAgreed": 0,
+        "fhCost": 25000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 7 Hari",
+        "price": 41200,
+        "minAgreed": 35000,
+        "fhCost": 35000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 1 Bulan",
+        "price": 73800,
+        "minAgreed": 70000,
+        "fhCost": 50000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "dramabite",
+    "cat": "lainnya",
+    "subCat": "lainnya",
+    "badge": "🍿",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "DRAMABITE",
+    "subtitle": "Short Drama China",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 7 Hari",
+        "price": 13300,
+        "minAgreed": 0,
+        "fhCost": 10000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 25400,
+        "minAgreed": 0,
+        "fhCost": 20000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 7 Hari",
+        "price": 41200,
+        "minAgreed": 0,
+        "fhCost": 35000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 1 Bulan",
+        "price": 59000,
+        "minAgreed": 0,
+        "fhCost": 50000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "reelshort",
+    "cat": "lainnya",
+    "subCat": "lainnya",
+    "badge": "🎞️",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "REELSHORT",
+    "subtitle": "Short Drama Viral",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 7 Hari",
+        "price": 9100,
+        "minAgreed": 0,
+        "fhCost": 6000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 21100,
+        "minAgreed": 20000,
+        "fhCost": 10000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 7 Hari",
+        "price": 18500,
+        "minAgreed": 0,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 1 Bulan",
+        "price": 30600,
+        "minAgreed": 0,
+        "fhCost": 25000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "dreamshort",
+    "cat": "lainnya",
+    "subCat": "lainnya",
+    "badge": "☁️",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "DREAMSHORT",
+    "subtitle": "Short Drama Sub Indo",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 7 Hari",
+        "price": 11200,
+        "minAgreed": 0,
+        "fhCost": 8000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 18500,
+        "minAgreed": 0,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 7 Hari",
+        "price": 18500,
+        "minAgreed": 0,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 1 Bulan",
+        "price": 30600,
+        "minAgreed": 0,
+        "fhCost": 25000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "flickreels",
+    "cat": "lainnya",
+    "subCat": "lainnya",
+    "badge": "🎬",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "FLICKREELS",
+    "subtitle": "Short Drama HD",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 7 Hari",
+        "price": 18500,
+        "minAgreed": 0,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 30600,
+        "minAgreed": 0,
+        "fhCost": 25000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 7 Hari",
+        "price": 41200,
+        "minAgreed": 0,
+        "fhCost": 35000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 1 Bulan",
+        "price": 59000,
+        "minAgreed": 0,
+        "fhCost": 50000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "goodshort",
+    "cat": "lainnya",
+    "subCat": "lainnya",
+    "badge": "⭐",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "GOODSHORT",
+    "subtitle": "Short Drama Pilihan",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 7 Hari",
+        "price": 13300,
+        "minAgreed": 0,
+        "fhCost": 10000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 25400,
+        "minAgreed": 0,
+        "fhCost": 20000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 7 Hari",
+        "price": 30600,
+        "minAgreed": 0,
+        "fhCost": 25000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 1 Bulan",
+        "price": 59000,
+        "minAgreed": 0,
+        "fhCost": 50000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "idrama",
+    "cat": "lainnya",
+    "subCat": "lainnya",
+    "badge": "📱",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "IDRAMA",
+    "subtitle": "Short Drama Sub Indo",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 7 Hari",
+        "price": 18500,
+        "minAgreed": 0,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 30600,
+        "minAgreed": 0,
+        "fhCost": 25000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 7 Hari",
+        "price": 35900,
+        "minAgreed": 0,
+        "fhCost": 30000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 1 Bulan",
+        "price": 59000,
+        "minAgreed": 0,
+        "fhCost": 50000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "snackshort",
+    "cat": "lainnya",
+    "subCat": "lainnya",
+    "badge": "🥨",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "SNACKSHORT",
+    "subtitle": "Short Drama Ringan",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 7 Hari",
+        "price": 18500,
+        "minAgreed": 0,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 30600,
+        "minAgreed": 0,
+        "fhCost": 25000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 7 Hari",
+        "price": 35900,
+        "minAgreed": 0,
+        "fhCost": 30000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 1 Bulan",
+        "price": 59000,
+        "minAgreed": 0,
+        "fhCost": 50000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "stardust",
+    "cat": "lainnya",
+    "subCat": "lainnya",
+    "badge": "✨",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "STARDUST",
+    "subtitle": "Short Drama Sub Indo",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 7 Hari",
+        "price": 11200,
+        "minAgreed": 0,
+        "fhCost": 8000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 18500,
+        "minAgreed": 0,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 7 Hari",
+        "price": 18500,
+        "minAgreed": 0,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 1 Bulan",
+        "price": 30600,
+        "minAgreed": 0,
+        "fhCost": 25000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "stardustv",
+    "cat": "lainnya",
+    "subCat": "lainnya",
+    "badge": "🌠",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "STARDUSTV",
+    "subtitle": "Short Drama HD",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 7 Hari",
+        "price": 13300,
+        "minAgreed": 0,
+        "fhCost": 10000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 25400,
+        "minAgreed": 0,
+        "fhCost": 20000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 7 Hari",
+        "price": 41200,
+        "minAgreed": 0,
+        "fhCost": 35000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 1 Bulan",
+        "price": 59000,
+        "minAgreed": 0,
+        "fhCost": 50000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "getcontact",
+    "cat": "lainnya",
+    "subCat": "lainnya",
+    "badge": "📞",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "GETCONTACT",
+    "subtitle": "Cek Tag Nomor & Private Premium",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Cek Nomor • 1 Nomor",
+        "price": 2700,
+        "minAgreed": 0,
+        "fhCost": 1000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 1 Bulan",
+        "price": 16400,
+        "minAgreed": 15000,
+        "fhCost": 13000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "expressvpn",
+    "cat": "lainnya",
+    "subCat": "lainnya",
+    "badge": "🛡️",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "EXPRESS VPN",
+    "subtitle": "VPN Cepat & Aman",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 26400,
+        "minAgreed": 25000,
+        "fhCost": 10000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Private • 1 Bulan",
+        "price": 42200,
+        "minAgreed": 40000,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "hmavpn",
+    "cat": "lainnya",
+    "subCat": "lainnya",
+    "badge": "🔒",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "HMA VPN",
+    "subtitle": "VPN Multi Negara",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 21100,
+        "minAgreed": 20000,
+        "fhCost": 10000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "windscribe",
+    "cat": "lainnya",
+    "subCat": "lainnya",
+    "badge": "💨",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "WINDSCRIBE VPN",
+    "subtitle": "VPN Ringan & Stabil",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Sharing • 1 Bulan",
+        "price": 23200,
+        "minAgreed": 20000,
+        "fhCost": 18000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "nordvpn",
+    "cat": "lainnya",
+    "subCat": "lainnya",
+    "badge": "🌐",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "NORD VPN",
+    "subtitle": "VPN Private Harian",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Private • 3 Hari",
+        "price": 9100,
+        "minAgreed": 0,
+        "fhCost": 6000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "sos_ig",
+    "cat": "lainnya",
+    "subCat": "lainnya",
+    "badge": "📸",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "SOSNEEDS INSTAGRAM",
+    "subtitle": "Followers, Likes, Views, Insights & Reposts",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Followers WW (Gar 7H) • 100F",
+        "price": 12200,
+        "minAgreed": 0,
+        "fhCost": 9000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Followers WW (Gar 7H) • 500F",
+        "price": 34800,
+        "minAgreed": 0,
+        "fhCost": 29000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Followers WW (Gar 7H) • 1000F",
+        "price": 63300,
+        "minAgreed": 0,
+        "fhCost": 54000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Followers WW (Gar 30H) • 100F",
+        "price": 16400,
+        "minAgreed": 0,
+        "fhCost": 13000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Followers WW (Gar 30H) • 500F",
+        "price": 39000,
+        "minAgreed": 0,
+        "fhCost": 33000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Followers WW (Gar 30H) • 1000F",
+        "price": 67500,
+        "minAgreed": 0,
+        "fhCost": 58000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Followers Indo (Gar 7H) • 100F",
+        "price": 17500,
+        "minAgreed": 0,
+        "fhCost": 14000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Followers Indo (Gar 7H) • 500F",
+        "price": 59000,
+        "minAgreed": 0,
+        "fhCost": 50000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Followers Indo (Gar 7H) • 1000F",
+        "price": 110600,
+        "minAgreed": 0,
+        "fhCost": 95000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Followers Indo (Gar 25H) • 100F",
+        "price": 28500,
+        "minAgreed": 0,
+        "fhCost": 23000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Followers Indo (Gar 25H) • 500F",
+        "price": 68500,
+        "minAgreed": 0,
+        "fhCost": 59000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Followers Indo (Gar 25H) • 1000F",
+        "price": 120100,
+        "minAgreed": 0,
+        "fhCost": 104000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Likes/Shares/Saves WW (Gar 7H) • 100L",
+        "price": 9100,
+        "minAgreed": 0,
+        "fhCost": 6000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Likes/Shares/Saves WW (Gar 7H) • 1000L",
+        "price": 29600,
+        "minAgreed": 0,
+        "fhCost": 24000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Likes Indo (Gar 7H) • 100L",
+        "price": 13300,
+        "minAgreed": 0,
+        "fhCost": 10000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Likes Indo (Gar 7H) • 1000L",
+        "price": 54800,
+        "minAgreed": 0,
+        "fhCost": 46000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Insights (Gar 7H) • 100I",
+        "price": 10100,
+        "minAgreed": 0,
+        "fhCost": 7000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Reposts (Gar 7H) • 100R",
+        "price": 10100,
+        "minAgreed": 0,
+        "fhCost": 7000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Views (Gar 7H) • 100V",
+        "price": 2500,
+        "minAgreed": 0,
+        "fhCost": 800,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Views (Gar 7H) • 1000V",
+        "price": 6900,
+        "minAgreed": 0,
+        "fhCost": 4000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Views (Gar 7H) • 10.000V",
+        "price": 27500,
+        "minAgreed": 0,
+        "fhCost": 22000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "sos_tt",
+    "cat": "lainnya",
+    "subCat": "lainnya",
+    "badge": "🎵",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "SOSNEEDS TIKTOK",
+    "subtitle": "Followers, Likes, Views & Reposts (Gar 7H)",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Followers WW • 100F",
+        "price": 18500,
+        "minAgreed": 0,
+        "fhCost": 15000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Followers WW • 500F",
+        "price": 60100,
+        "minAgreed": 0,
+        "fhCost": 51000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Followers WW • 1000F",
+        "price": 111700,
+        "minAgreed": 0,
+        "fhCost": 96000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Followers Indo • 100F",
+        "price": 31700,
+        "minAgreed": 0,
+        "fhCost": 26000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Followers Indo • 500F",
+        "price": 118000,
+        "minAgreed": 0,
+        "fhCost": 102000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Followers Indo • 1000F",
+        "price": 218000,
+        "minAgreed": 0,
+        "fhCost": 197000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Likes/Shares/Saves WW • 100L",
+        "price": 10100,
+        "minAgreed": 0,
+        "fhCost": 7000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Likes/Shares/Saves WW • 1000L",
+        "price": 30600,
+        "minAgreed": 0,
+        "fhCost": 25000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Likes Indo • 100L",
+        "price": 17500,
+        "minAgreed": 0,
+        "fhCost": 14000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Likes Indo • 1000L",
+        "price": 110600,
+        "minAgreed": 0,
+        "fhCost": 95000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Reposts • 100R",
+        "price": 13300,
+        "minAgreed": 0,
+        "fhCost": 10000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Reposts • 1000R",
+        "price": 54800,
+        "minAgreed": 0,
+        "fhCost": 46000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Views • 100V",
+        "price": 4800,
+        "minAgreed": 0,
+        "fhCost": 3000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Views • 1000V",
+        "price": 14300,
+        "minAgreed": 0,
+        "fhCost": 11000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Views • 10.000V",
+        "price": 55900,
+        "minAgreed": 0,
+        "fhCost": 47000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "sos_x",
+    "cat": "lainnya",
+    "subCat": "lainnya",
+    "badge": "🐦",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "SOSNEEDS TWITTER / X",
+    "subtitle": "Followers, Likes, Retweets, Impressions & Views",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Followers WW (Non Gar) • 100F",
+        "price": 17500,
+        "minAgreed": 0,
+        "fhCost": 14000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Followers WW (Non Gar) • 1000F",
+        "price": 91700,
+        "minAgreed": 0,
+        "fhCost": 77000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Likes Post (Non Gar) • 100L",
+        "price": 16400,
+        "minAgreed": 0,
+        "fhCost": 13000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Likes Post (Non Gar) • 1000L",
+        "price": 90600,
+        "minAgreed": 0,
+        "fhCost": 76000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Retweets (Non Gar) • 100R",
+        "price": 15400,
+        "minAgreed": 0,
+        "fhCost": 12000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Retweets (Non Gar) • 1000R",
+        "price": 89600,
+        "minAgreed": 0,
+        "fhCost": 75000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Bundle Impressions (Non Gar) • 100I",
+        "price": 4800,
+        "minAgreed": 0,
+        "fhCost": 3000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Bundle Impressions (Non Gar) • 1000I",
+        "price": 11200,
+        "minAgreed": 0,
+        "fhCost": 8000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Bundle Impressions (Non Gar) • 10.000I",
+        "price": 41200,
+        "minAgreed": 0,
+        "fhCost": 35000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Views (Non Gar) • 100V",
+        "price": 2500,
+        "minAgreed": 0,
+        "fhCost": 800,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Views (Non Gar) • 1000V",
+        "price": 6900,
+        "minAgreed": 0,
+        "fhCost": 4000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Views (Non Gar) • 10.000V",
+        "price": 27500,
+        "minAgreed": 0,
+        "fhCost": 22000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "sos_yt",
+    "cat": "lainnya",
+    "subCat": "lainnya",
+    "badge": "▶️",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "SOSNEEDS YOUTUBE",
+    "subtitle": "Subscribers, Likes & Views Short (Gar 3H)",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Subscribers • 50S",
+        "price": 34800,
+        "minAgreed": 0,
+        "fhCost": 29000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Subscribers • 100S",
+        "price": 55900,
+        "minAgreed": 0,
+        "fhCost": 47000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Subscribers • 500S",
+        "price": 186400,
+        "minAgreed": 0,
+        "fhCost": 167000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Likes • 100L",
+        "price": 15400,
+        "minAgreed": 0,
+        "fhCost": 12000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Likes • 1000L",
+        "price": 99000,
+        "minAgreed": 0,
+        "fhCost": 84000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Views Short • 100V",
+        "price": 16400,
+        "minAgreed": 0,
+        "fhCost": 13000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Views Short • 1000V",
+        "price": 77000,
+        "minAgreed": 0,
+        "fhCost": 67000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "sos_fb",
+    "cat": "lainnya",
+    "subCat": "lainnya",
+    "badge": "📘",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "SOSNEEDS FACEBOOK",
+    "subtitle": "Followers & Likes Post/Page (Gar 7H)",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Followers Profile/Page • 100F",
+        "price": 12200,
+        "minAgreed": 0,
+        "fhCost": 9000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Followers Profile/Page • 1000F",
+        "price": 53800,
+        "minAgreed": 0,
+        "fhCost": 45000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Likes Post • 100L",
+        "price": 11200,
+        "minAgreed": 0,
+        "fhCost": 8000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Likes Post • 1000L",
+        "price": 52700,
+        "minAgreed": 0,
+        "fhCost": 44000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Likes + Followers Page • 100",
+        "price": 14300,
+        "minAgreed": 0,
+        "fhCost": 11000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Likes + Followers Page • 1000",
+        "price": 55900,
+        "minAgreed": 0,
+        "fhCost": 47000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "sos_shopee",
+    "cat": "lainnya",
+    "subCat": "lainnya",
+    "badge": "🧡",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "SOSNEEDS SHOPEE",
+    "subtitle": "Followers, Likes & Views Video Indo (Gar 7H)",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Followers Indo • 100F",
+        "price": 10100,
+        "minAgreed": 0,
+        "fhCost": 7000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Followers Indo • 1000F",
+        "price": 40100,
+        "minAgreed": 0,
+        "fhCost": 34000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Likes Produk/Video • 100L",
+        "price": 9100,
+        "minAgreed": 0,
+        "fhCost": 6000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Likes Produk/Video • 1000L",
+        "price": 29600,
+        "minAgreed": 0,
+        "fhCost": 24000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Views Video • 100V",
+        "price": 4800,
+        "minAgreed": 0,
+        "fhCost": 3000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Views Video • 1000V",
+        "price": 26400,
+        "minAgreed": 0,
+        "fhCost": 21000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "sos_spotify",
+    "cat": "lainnya",
+    "subCat": "lainnya",
+    "badge": "🎧",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "SOSNEEDS SPOTIFY",
+    "subtitle": "Followers, Plays & Saves (Gar 3H)",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Followers • 100F",
+        "price": 10100,
+        "minAgreed": 0,
+        "fhCost": 7000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Followers • 1000F",
+        "price": 40100,
+        "minAgreed": 0,
+        "fhCost": 34000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Saves • 100S",
+        "price": 11200,
+        "minAgreed": 0,
+        "fhCost": 8000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Saves • 1000S",
+        "price": 41200,
+        "minAgreed": 0,
+        "fhCost": 35000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Plays • 100P",
+        "price": 12200,
+        "minAgreed": 0,
+        "fhCost": 9000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Plays • 1000P",
+        "price": 53800,
+        "minAgreed": 0,
+        "fhCost": 45000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "sos_tg",
+    "cat": "lainnya",
+    "subCat": "lainnya",
+    "badge": "✈️",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "SOSNEEDS TELEGRAM",
+    "subtitle": "Members, Reactions & Views (Gar 3H)",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Members • 100M",
+        "price": 12200,
+        "minAgreed": 0,
+        "fhCost": 9000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Members • 1000M",
+        "price": 53800,
+        "minAgreed": 0,
+        "fhCost": 45000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Reactions Positif • 100R",
+        "price": 4800,
+        "minAgreed": 0,
+        "fhCost": 3000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Reactions Positif • 1000R",
+        "price": 26400,
+        "minAgreed": 0,
+        "fhCost": 21000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Views • 100V",
+        "price": 2500,
+        "minAgreed": 0,
+        "fhCost": 800,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Views • 1000V",
+        "price": 6900,
+        "minAgreed": 0,
+        "fhCost": 4000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Views • 10.000V",
+        "price": 27500,
+        "minAgreed": 0,
+        "fhCost": 22000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  },
+  {
+    "id": "sos_wa",
+    "cat": "lainnya",
+    "subCat": "lainnya",
+    "badge": "💬",
+    "labelBadge": "",
+    "stockStatus": "READY",
+    "name": "SOSNEEDS WHATSAPP",
+    "subtitle": "Channel Members & Reactions (Non Gar)",
+    "minOrder": 0,
+    "tncPoints": [
+      "Wajib login di 1 perangkat sesuai ketentuan paket.",
+      "Dilarang mengubah email, password, profil, atau pengaturan akun.",
+      "Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif."
+    ],
+    "plans": [
+      {
+        "label": "Members • 100M",
+        "price": 28500,
+        "minAgreed": 0,
+        "fhCost": 23000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Members • 1000M",
+        "price": 148500,
+        "minAgreed": 0,
+        "fhCost": 131000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Reactions Positif • 100R",
+        "price": 14300,
+        "minAgreed": 0,
+        "fhCost": 11000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      },
+      {
+        "label": "Reactions Positif • 1000R",
+        "price": 65400,
+        "minAgreed": 0,
+        "fhCost": 56000,
+        "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
+      }
+    ]
+  }
+];
 
   var DEFAULT_CMS = {
     version: 1,
+    catalogSchemaVersion: 2,
     updatedAt: '',
     catalog: DEFAULT_CATALOG,
     storeTos: {
@@ -5267,7 +9433,12 @@
         if (resp.ok) {
           var rows = await resp.json();
           if (Array.isArray(rows) && rows[0] && rows[0].config_json && Object.keys(rows[0].config_json).length > 0) {
-            var merged = deepMerge(DEFAULT_CMS, rows[0].config_json);
+            var remoteCfg = Object.assign({}, rows[0].config_json);
+            if (!remoteCfg.catalogSchemaVersion || Number(remoteCfg.catalogSchemaVersion) < 2) {
+              delete remoteCfg.catalog;
+            }
+            var merged = deepMerge(DEFAULT_CMS, remoteCfg);
+            merged.catalogSchemaVersion = 2;
             merged.updatedAt = rows[0].updated_at || merged.updatedAt;
             this.current = merged;
             try { localStorage.setItem('archie_live_cms_config', JSON.stringify(merged)); } catch (e) {}
@@ -8205,7 +12376,22 @@
     }
 
     // Immediately active across ALL orders!
-    window.__ARCHIE_ACTIVE_GW__ = { entry, camp, code };
+    // ARCHIE_GW_CUSTOM_PRIZE_V1: Override prize from Tiered Podium / Mystery Box if present in entry.note
+    let effectiveCamp = Object.assign({}, camp);
+    try {
+      const noteObj = entry && entry.note ? JSON.parse(String(entry.note)) : null;
+      if (noteObj && noteObj.customPrize && noteObj.customPrize.prizeType) {
+        const cp = noteObj.customPrize;
+        effectiveCamp.prize_type = cp.prizeType;
+        effectiveCamp.prize_value = Number(cp.prizeValue) || 0;
+        if (cp.prizeLabel) effectiveCamp.prize_label = cp.prizeLabel;
+        const baseCfg = (() => { try { return JSON.parse(String(camp.prize_product_keyword || '{}')); } catch (_) { return {}; } })();
+        if (cp.product !== undefined) baseCfg.product = cp.product;
+        if (cp.duration !== undefined) baseCfg.duration = cp.duration;
+        effectiveCamp.prize_product_keyword = JSON.stringify(baseCfg);
+      }
+    } catch (_) {}
+    window.__ARCHIE_ACTIVE_GW__ = { entry, camp: effectiveCamp, code };
     try { localStorage.setItem(GW_STORAGE_KEY, code); } catch (_) {}
 
     if (typeof recalculateCurrentOrderTotals === 'function') recalculateCurrentOrderTotals();
