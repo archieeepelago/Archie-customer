@@ -847,8 +847,14 @@
             </svg>
           </div>
 
-          <div class="inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-[#FFE5EE] border border-[#FFB8D0] text-[10px] font-extrabold text-[#B82555]">
-            <span>🪷</span> <span>OFFICIAL DIGITAL STORE</span>
+          <div class="flex flex-wrap items-center justify-center gap-1.5">
+            <div class="inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-[#FFE5EE] border border-[#FFB8D0] text-[10px] font-extrabold text-[#B82555]">
+              <span>🪷</span> <span>OFFICIAL DIGITAL STORE</span>
+            </div>
+            <div id="custOpenHoursBadge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[9.5px] font-black text-emerald-800">
+              <span id="custOpenHoursDot" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              <span id="custOpenHoursText">Jam Buka 10:45 – 02:45 WIB</span>
+            </div>
           </div>
 
           <h1 id="txtHomeTitle" class="text-lg sm:text-xl font-black tracking-tight text-[#4A2036] leading-tight">
@@ -2627,8 +2633,21 @@
       }
     }
 
+    const ARCHIE_SECRET_MENU_FALLBACK = {
+      id: 'secret_menu',
+      isSecret: true,
+      name: '👀Secret Menu ?',
+      badge: '🤫',
+      subtitle: 'Tanya Archie untuk request produk khusus!',
+      plans: [{ label: 'Spontan Special uhuy~', price: 0 }]
+    };
+
     function openProductDurationModal(prodId) {
-      const prod = PREMIUM_PRODUCTS.find(p => p.id === prodId);
+      let prod = PREMIUM_PRODUCTS.find(p => p.id === prodId);
+      if (!prod && prodId === 'secret_menu') {
+        prod = ARCHIE_SECRET_MENU_FALLBACK;
+        PREMIUM_PRODUCTS.push(prod);
+      }
       if (!prod) return;
 
       document.getElementById('modalProductTitle').textContent = prod.name;
@@ -4919,7 +4938,7 @@
 
   var DEFAULT_PORTAL_BASE = ['https:/', 's.id', 'archie-garansi'].join('/');
 
-  var DEFAULT_CATALOG = [
+    var DEFAULT_CATALOG = [
   {
     "id": "netflix",
     "cat": "populer",
@@ -4959,112 +4978,112 @@
       },
       {
         "label": "1P1U • 1 Bulan",
-        "price": 47500,
+        "price": 47400,
         "minAgreed": 45000,
         "fhCost": 35000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "1P1U • 2 Bulan",
-        "price": 89600,
+        "price": 89500,
         "minAgreed": 85000,
         "fhCost": 70000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "1P1U • 3 Bulan",
-        "price": 131700,
+        "price": 131600,
         "minAgreed": 125000,
         "fhCost": 100000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "1P2U • 1 Bulan",
-        "price": 31700,
+        "price": 31600,
         "minAgreed": 30000,
         "fhCost": 20000,
         "tip": "1 Profil dipakai bersama 2 user, wajib 1 device."
       },
       {
         "label": "1P2U • 2 Bulan",
-        "price": 58000,
+        "price": 57900,
         "minAgreed": 55000,
         "fhCost": 40000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "1P2U • 3 Bulan",
-        "price": 89600,
+        "price": 89500,
         "minAgreed": 85000,
         "fhCost": 55000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Semi Private • 7 Hari",
-        "price": 19000,
+        "price": 18500,
         "minAgreed": 0,
         "fhCost": 15000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Semi Private • 1 Bulan",
-        "price": 58000,
+        "price": 57900,
         "minAgreed": 55000,
         "fhCost": 40000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Semi Private • 2 Bulan",
-        "price": 94800,
+        "price": 90600,
         "minAgreed": 0,
         "fhCost": 80000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Semi Private • 3 Bulan",
-        "price": 126400,
+        "price": 122200,
         "minAgreed": 0,
         "fhCost": 110000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Anti Limit • 1 Hari",
-        "price": 8000,
+        "price": 6900,
         "minAgreed": 0,
         "fhCost": 5000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Anti Limit • 3 Hari",
-        "price": 13300,
+        "price": 13200,
         "minAgreed": 0,
         "fhCost": 10000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Anti Limit • 7 Hari",
-        "price": 19000,
+        "price": 18500,
         "minAgreed": 0,
         "fhCost": 15000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Anti Limit • 1 Bulan",
-        "price": 63300,
+        "price": 63200,
         "minAgreed": 60000,
         "fhCost": 50000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Anti Limit • 2 Bulan",
-        "price": 115900,
+        "price": 111600,
         "minAgreed": 0,
         "fhCost": 100000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Anti Limit • 3 Bulan",
-        "price": 152700,
+        "price": 150600,
         "minAgreed": 0,
         "fhCost": 135000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -5096,35 +5115,35 @@
       },
       {
         "label": "Family Plan • 3 Bulan",
-        "price": 21100,
+        "price": 13200,
         "minAgreed": 0,
         "fhCost": 10000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Family Plan • 4 Bulan",
-        "price": 26400,
+        "price": 16400,
         "minAgreed": 0,
         "fhCost": 13000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Individual Plan • 1 Bulan",
-        "price": 22200,
+        "price": 21100,
         "minAgreed": 20000,
         "fhCost": 18000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Individual Plan (Renew) • 2 Bulan",
-        "price": 41200,
+        "price": 41100,
         "minAgreed": 0,
         "fhCost": 35000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Individual Plan (Renew) • 3 Bulan",
-        "price": 53800,
+        "price": 47400,
         "minAgreed": 45000,
         "fhCost": 45000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -5149,7 +5168,7 @@
     "plans": [
       {
         "label": "Premium 6U • 1 Hari",
-        "price": 5400,
+        "price": 5300,
         "minAgreed": 5000,
         "fhCost": 3000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -5177,21 +5196,21 @@
       },
       {
         "label": "Premium 4U • 1 Hari",
-        "price": 8000,
+        "price": 6900,
         "minAgreed": 0,
         "fhCost": 5000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Premium 4U • 3 Hari",
-        "price": 11200,
+        "price": 10000,
         "minAgreed": 0,
         "fhCost": 8000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Premium 4U • 7 Hari",
-        "price": 19000,
+        "price": 18500,
         "minAgreed": 0,
         "fhCost": 15000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -5212,7 +5231,7 @@
       },
       {
         "label": "Standar 4U • 3 Hari",
-        "price": 9600,
+        "price": 9500,
         "minAgreed": 9000,
         "fhCost": 5000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -5233,28 +5252,28 @@
       },
       {
         "label": "Standar 2U • 1 Hari",
-        "price": 6400,
+        "price": 5800,
         "minAgreed": 0,
         "fhCost": 4000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Standar 2U • 3 Hari",
-        "price": 12200,
+        "price": 11100,
         "minAgreed": 0,
         "fhCost": 9000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Standar 2U • 7 Hari",
-        "price": 17500,
+        "price": 17400,
         "minAgreed": 0,
         "fhCost": 14000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Standar 2U • 1 Bulan",
-        "price": 47500,
+        "price": 47400,
         "minAgreed": 45000,
         "fhCost": 34000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -5286,7 +5305,7 @@
       },
       {
         "label": "All Dev Sharing • 3 Hari",
-        "price": 15900,
+        "price": 15800,
         "minAgreed": 15000,
         "fhCost": 8000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -5328,14 +5347,14 @@
       },
       {
         "label": "All Dev Private • 1 Bulan",
-        "price": 58000,
+        "price": 57900,
         "minAgreed": 55000,
         "fhCost": 40000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Mobile Sharing • 1 Hari",
-        "price": 7500,
+        "price": 7400,
         "minAgreed": 7000,
         "fhCost": 5000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -5356,7 +5375,7 @@
       },
       {
         "label": "Mobile Sharing • 1 Bulan",
-        "price": 31700,
+        "price": 31600,
         "minAgreed": 30000,
         "fhCost": 18000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -5370,7 +5389,7 @@
       },
       {
         "label": "Mobile Private • 3 Hari",
-        "price": 15900,
+        "price": 15800,
         "minAgreed": 15000,
         "fhCost": 10000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -5391,7 +5410,7 @@
       },
       {
         "label": "TV Only Sharing • 7 Hari",
-        "price": 15900,
+        "price": 15800,
         "minAgreed": 15000,
         "fhCost": 8000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -5451,7 +5470,7 @@
     "plans": [
       {
         "label": "Standar Sharing • 1 Hari",
-        "price": 5400,
+        "price": 5300,
         "minAgreed": 5000,
         "fhCost": 2000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -5465,7 +5484,7 @@
       },
       {
         "label": "Standar Sharing • 7 Hari",
-        "price": 15900,
+        "price": 15800,
         "minAgreed": 15000,
         "fhCost": 5000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -5486,7 +5505,7 @@
       },
       {
         "label": "Ultimate Sharing • 1 Hari",
-        "price": 7500,
+        "price": 7400,
         "minAgreed": 7000,
         "fhCost": 4000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -5535,14 +5554,14 @@
       },
       {
         "label": "Ultimate Antilimit • 1 Bulan",
-        "price": 47500,
+        "price": 47400,
         "minAgreed": 45000,
         "fhCost": 18000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Ultimate Private • 1 Bulan",
-        "price": 131700,
+        "price": 131600,
         "minAgreed": 125000,
         "fhCost": 50000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -5574,7 +5593,7 @@
       },
       {
         "label": "Private • 2 Bulan",
-        "price": 15900,
+        "price": 15800,
         "minAgreed": 15000,
         "fhCost": 2500,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -5588,21 +5607,21 @@
       },
       {
         "label": "Private • 4 Bulan",
-        "price": 23200,
+        "price": 5800,
         "minAgreed": 0,
         "fhCost": 4000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Private • 5 Bulan",
-        "price": 26400,
+        "price": 6900,
         "minAgreed": 0,
         "fhCost": 5000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Private • 6 Bulan",
-        "price": 31700,
+        "price": 31600,
         "minAgreed": 30000,
         "fhCost": 5500,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -5616,7 +5635,7 @@
       },
       {
         "label": "Anti Limit • 1 Bulan",
-        "price": 15900,
+        "price": 15800,
         "minAgreed": 15000,
         "fhCost": 3000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -5637,14 +5656,14 @@
       },
       {
         "label": "Anti Limit • 4 Bulan",
-        "price": 31700,
+        "price": 6900,
         "minAgreed": 0,
         "fhCost": 5000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Anti Limit • 5 Bulan",
-        "price": 36900,
+        "price": 7400,
         "minAgreed": 0,
         "fhCost": 5500,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -5704,28 +5723,28 @@
       },
       {
         "label": "Sharing • 1 Bulan",
-        "price": 15900,
+        "price": 15800,
         "minAgreed": 15000,
         "fhCost": 7000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Private • 1 Hari",
-        "price": 6400,
+        "price": 5800,
         "minAgreed": 0,
         "fhCost": 4000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Private • 3 Hari",
-        "price": 9100,
+        "price": 7900,
         "minAgreed": 0,
         "fhCost": 6000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Private • 7 Hari",
-        "price": 11200,
+        "price": 10000,
         "minAgreed": 0,
         "fhCost": 8000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -5757,7 +5776,7 @@
     "plans": [
       {
         "label": "Sharing • 3 Hari",
-        "price": 7500,
+        "price": 7400,
         "minAgreed": 7000,
         "fhCost": 5000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -5771,21 +5790,21 @@
       },
       {
         "label": "Sharing • 1 Bulan",
-        "price": 15900,
+        "price": 15800,
         "minAgreed": 15000,
         "fhCost": 10000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Sharing • 3 Bulan",
-        "price": 31700,
+        "price": 31600,
         "minAgreed": 30000,
         "fhCost": 20000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Sharing • 1 Tahun",
-        "price": 53800,
+        "price": 51600,
         "minAgreed": 0,
         "fhCost": 45000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -5845,28 +5864,28 @@
       },
       {
         "label": "Sharing Standar • 7 Hari",
-        "price": 11700,
+        "price": 6400,
         "minAgreed": 0,
         "fhCost": 4500,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Sharing Standar • 1 Bulan",
-        "price": 15900,
+        "price": 15800,
         "minAgreed": 15000,
         "fhCost": 5000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Sharing Standar • 2 Bulan",
-        "price": 21100,
+        "price": 10000,
         "minAgreed": 0,
         "fhCost": 8000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Sharing Standar • 3 Bulan",
-        "price": 31700,
+        "price": 31600,
         "minAgreed": 30000,
         "fhCost": 12000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -5887,14 +5906,14 @@
       },
       {
         "label": "Antilimit Premium • 1 Bulan",
-        "price": 31700,
+        "price": 31600,
         "minAgreed": 30000,
         "fhCost": 15000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Private Premium • 1 Bulan",
-        "price": 47500,
+        "price": 47400,
         "minAgreed": 45000,
         "fhCost": 28000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -5926,35 +5945,35 @@
       },
       {
         "label": "Sharing Standar (AllDev 4U) • 1 Bulan",
-        "price": 31700,
+        "price": 31600,
         "minAgreed": 30000,
         "fhCost": 25000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Private Basic (Mobile/PC) • 1 Bulan",
-        "price": 63300,
+        "price": 63200,
         "minAgreed": 60000,
         "fhCost": 50000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Private Standar (AllDev) • 1 Hari",
-        "price": 5400,
+        "price": 4800,
         "minAgreed": 0,
         "fhCost": 3000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Private Standar (AllDev) • 3 Hari",
-        "price": 11200,
+        "price": 10000,
         "minAgreed": 0,
         "fhCost": 8000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Private Standar (AllDev) • 7 Hari",
-        "price": 19000,
+        "price": 18500,
         "minAgreed": 0,
         "fhCost": 15000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -5986,7 +6005,7 @@
     "plans": [
       {
         "label": "Sharing • 1 Bulan",
-        "price": 15900,
+        "price": 15800,
         "minAgreed": 15000,
         "fhCost": 8000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -6000,14 +6019,14 @@
       },
       {
         "label": "Sharing • 1 Tahun",
-        "price": 47500,
+        "price": 47400,
         "minAgreed": 45000,
         "fhCost": 16000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Private • 1 Bulan",
-        "price": 47500,
+        "price": 47400,
         "minAgreed": 45000,
         "fhCost": 27000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -6032,14 +6051,14 @@
     "plans": [
       {
         "label": "Sharing • 1 Bulan",
-        "price": 15900,
+        "price": 15800,
         "minAgreed": 15000,
         "fhCost": 8000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Sharing • 2 Bulan",
-        "price": 21100,
+        "price": 13200,
         "minAgreed": 0,
         "fhCost": 10000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -6078,7 +6097,7 @@
       },
       {
         "label": "Sharing • 6 Bulan",
-        "price": 35900,
+        "price": 35800,
         "minAgreed": 0,
         "fhCost": 30000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -6110,7 +6129,7 @@
     "plans": [
       {
         "label": "PayTV Sharing • 7 Hari",
-        "price": 15900,
+        "price": 15800,
         "minAgreed": 15000,
         "fhCost": 8000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -6124,7 +6143,7 @@
       },
       {
         "label": "PayTV Private • 3 Hari",
-        "price": 15900,
+        "price": 15800,
         "minAgreed": 15000,
         "fhCost": 5000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -6163,7 +6182,7 @@
     "plans": [
       {
         "label": "Sharing • 1 Bulan",
-        "price": 15900,
+        "price": 15800,
         "minAgreed": 15000,
         "fhCost": 8000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -6177,7 +6196,7 @@
       },
       {
         "label": "Sharing • 1 Tahun",
-        "price": 47500,
+        "price": 47400,
         "minAgreed": 45000,
         "fhCost": 15000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -6209,7 +6228,7 @@
       },
       {
         "label": "Private • 1 Bulan",
-        "price": 31700,
+        "price": 31600,
         "minAgreed": 30000,
         "fhCost": 26000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -6241,7 +6260,7 @@
       },
       {
         "label": "Sharing • 3 Bulan",
-        "price": 31700,
+        "price": 31600,
         "minAgreed": 30000,
         "fhCost": 16000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -6266,14 +6285,14 @@
     "plans": [
       {
         "label": "Sharing VIP • 1 Bulan",
-        "price": 15900,
+        "price": 15800,
         "minAgreed": 15000,
         "fhCost": 10000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Sharing SVIP • 1 Bulan",
-        "price": 17500,
+        "price": 15800,
         "minAgreed": 15000,
         "fhCost": 13000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -6298,14 +6317,14 @@
     "plans": [
       {
         "label": "Sharing Android • 1 Bulan",
-        "price": 9100,
+        "price": 7900,
         "minAgreed": 0,
         "fhCost": 6000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Sharing iOS • 1 Bulan",
-        "price": 11200,
+        "price": 10000,
         "minAgreed": 0,
         "fhCost": 8000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -6330,7 +6349,7 @@
     "plans": [
       {
         "label": "Sharing • 1 Bulan",
-        "price": 13300,
+        "price": 13200,
         "minAgreed": 0,
         "fhCost": 10000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -6394,14 +6413,14 @@
     "plans": [
       {
         "label": "Sharing • 1 Bulan",
-        "price": 8000,
+        "price": 6900,
         "minAgreed": 0,
         "fhCost": 5000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Sharing • 2 Bulan",
-        "price": 12200,
+        "price": 11100,
         "minAgreed": 0,
         "fhCost": 9000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -6415,7 +6434,7 @@
       },
       {
         "label": "Sharing • 1 Tahun",
-        "price": 25400,
+        "price": 23700,
         "minAgreed": 0,
         "fhCost": 20000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -6440,35 +6459,35 @@
     "plans": [
       {
         "label": "Member • 1 Hari",
-        "price": 3300,
+        "price": 3200,
         "minAgreed": 3000,
         "fhCost": 400,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Member • 2 Hari",
-        "price": 4300,
+        "price": 2200,
         "minAgreed": 0,
         "fhCost": 500,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Member • 3 Hari",
-        "price": 5400,
+        "price": 5300,
         "minAgreed": 5000,
         "fhCost": 600,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Member • 4-6 Hari",
-        "price": 6400,
+        "price": 2600,
         "minAgreed": 0,
         "fhCost": 900,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Member • 7 Hari",
-        "price": 7500,
+        "price": 7400,
         "minAgreed": 7000,
         "fhCost": 1000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -6489,7 +6508,7 @@
       },
       {
         "label": "Member • 3 Bulan",
-        "price": 18000,
+        "price": 17900,
         "minAgreed": 17000,
         "fhCost": 4000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -6503,7 +6522,7 @@
       },
       {
         "label": "Member • 5 Bulan",
-        "price": 25400,
+        "price": 25300,
         "minAgreed": 24000,
         "fhCost": 6000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -6517,14 +6536,14 @@
       },
       {
         "label": "Member (Renew Tiap Bulan) • 1 Tahun",
-        "price": 33800,
+        "price": 33700,
         "minAgreed": 32000,
         "fhCost": 8000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Member (Renew Per 3B) • 1 Tahun",
-        "price": 33800,
+        "price": 33700,
         "minAgreed": 32000,
         "fhCost": 12000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -6538,7 +6557,7 @@
       },
       {
         "label": "Edu Lifetime (Garansi 6B) • Lifetime",
-        "price": 35900,
+        "price": 35800,
         "minAgreed": 34000,
         "fhCost": 13000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -6591,14 +6610,14 @@
       },
       {
         "label": "Private (Renew) • 1 Bulan",
-        "price": 49600,
+        "price": 49500,
         "minAgreed": 47000,
         "fhCost": 27000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Private (No Renew) • 1 Bulan",
-        "price": 58000,
+        "price": 57900,
         "minAgreed": 55000,
         "fhCost": 35000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -6637,7 +6656,7 @@
       },
       {
         "label": "Private • 1 Bulan",
-        "price": 31700,
+        "price": 31600,
         "minAgreed": 30000,
         "fhCost": 17000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -6694,7 +6713,7 @@
     "plans": [
       {
         "label": "Sharing • 1 Tahun",
-        "price": 31700,
+        "price": 31600,
         "minAgreed": 30000,
         "fhCost": 10000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -6733,7 +6752,7 @@
       },
       {
         "label": "Sharing Android • 1 Bulan",
-        "price": 40100,
+        "price": 40000,
         "minAgreed": 38000,
         "fhCost": 22000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -6747,7 +6766,7 @@
       },
       {
         "label": "Private Android • 1 Bulan",
-        "price": 63300,
+        "price": 63200,
         "minAgreed": 60000,
         "fhCost": 25000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -6761,7 +6780,7 @@
       },
       {
         "label": "Private iOS • 1 Bulan",
-        "price": 63300,
+        "price": 63200,
         "minAgreed": 60000,
         "fhCost": 35000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -6786,14 +6805,14 @@
     "plans": [
       {
         "label": "Sharing • 1 Bulan",
-        "price": 15900,
+        "price": 15800,
         "minAgreed": 15000,
         "fhCost": 8000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Sharing • 3 Bulan",
-        "price": 25400,
+        "price": 23700,
         "minAgreed": 0,
         "fhCost": 20000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -6882,7 +6901,7 @@
     "plans": [
       {
         "label": "Sharing • 1 Tahun",
-        "price": 25400,
+        "price": 23700,
         "minAgreed": 0,
         "fhCost": 20000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -6907,14 +6926,14 @@
     "plans": [
       {
         "label": "Sharing AllDev • 7 Hari",
-        "price": 15900,
+        "price": 15800,
         "minAgreed": 15000,
         "fhCost": 8000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Sharing AllDev • 1 Bulan",
-        "price": 29600,
+        "price": 29500,
         "minAgreed": 28000,
         "fhCost": 18000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -6928,7 +6947,7 @@
       },
       {
         "label": "Private AllDev • 1 Bulan",
-        "price": 47500,
+        "price": 47400,
         "minAgreed": 45000,
         "fhCost": 35000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -6960,14 +6979,14 @@
       },
       {
         "label": "Sharing • 3 Bulan",
-        "price": 25400,
+        "price": 23700,
         "minAgreed": 0,
         "fhCost": 20000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Sharing • 1 Tahun",
-        "price": 35900,
+        "price": 35800,
         "minAgreed": 0,
         "fhCost": 30000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -6992,7 +7011,7 @@
     "plans": [
       {
         "label": "iOS • 1 Tahun",
-        "price": 35900,
+        "price": 35800,
         "minAgreed": 0,
         "fhCost": 30000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -7049,21 +7068,21 @@
       },
       {
         "label": "Plus 8U Legal Paid • 3 Hari",
-        "price": 15900,
+        "price": 15800,
         "minAgreed": 15000,
         "fhCost": 10000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Plus 8U Legal Paid • 7 Hari",
-        "price": 22200,
+        "price": 21100,
         "minAgreed": 20000,
         "fhCost": 18000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Plus 8U Legal Paid • 1 Bulan",
-        "price": 64300,
+        "price": 57900,
         "minAgreed": 40000,
         "fhCost": 55000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -7109,14 +7128,14 @@
       },
       {
         "label": "Private • 3 Bulan",
-        "price": 58000,
+        "price": 57900,
         "minAgreed": 55000,
         "fhCost": 25000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Private • 6 Bulan",
-        "price": 100100,
+        "price": 100000,
         "minAgreed": 95000,
         "fhCost": 50000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -7148,56 +7167,56 @@
     "plans": [
       {
         "label": "Sharing 3U • 1 Hari",
-        "price": 35900,
+        "price": 35800,
         "minAgreed": 0,
         "fhCost": 30000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Sharing 3U • 3 Hari",
-        "price": 48500,
+        "price": 46400,
         "minAgreed": 0,
         "fhCost": 40000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Sharing 3U • 7 Hari",
-        "price": 69600,
+        "price": 68500,
         "minAgreed": 65000,
         "fhCost": 60000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Sharing 5U • 3 Hari",
-        "price": 41200,
+        "price": 41100,
         "minAgreed": 0,
         "fhCost": 35000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Sharing 5U • 7 Hari",
-        "price": 64300,
+        "price": 63200,
         "minAgreed": 60000,
         "fhCost": 55000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Private • 1 Hari",
-        "price": 48500,
+        "price": 46400,
         "minAgreed": 0,
         "fhCost": 40000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Private • 3 Hari",
-        "price": 89600,
+        "price": 85300,
         "minAgreed": 0,
         "fhCost": 75000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Private • 7 Hari",
-        "price": 179000,
+        "price": 168500,
         "minAgreed": 140000,
         "fhCost": 160000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -7229,7 +7248,7 @@
       },
       {
         "label": "Private • 1 Bulan",
-        "price": 63300,
+        "price": 63200,
         "minAgreed": 60000,
         "fhCost": 45000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -7261,14 +7280,14 @@
       },
       {
         "label": "Private • 7 Hari",
-        "price": 14800,
+        "price": 13200,
         "minAgreed": 0,
         "fhCost": 10000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Private • 1 Bulan",
-        "price": 58000,
+        "price": 57900,
         "minAgreed": 55000,
         "fhCost": 28000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -7293,28 +7312,28 @@
     "plans": [
       {
         "label": "100 Peserta • 1 Hari",
-        "price": 15900,
+        "price": 15800,
         "minAgreed": 15000,
         "fhCost": 3000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "100 Peserta • 3 Hari",
-        "price": 21100,
+        "price": 7900,
         "minAgreed": 0,
         "fhCost": 6000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "100 Peserta • 7 Hari",
-        "price": 47500,
+        "price": 47400,
         "minAgreed": 45000,
         "fhCost": 8000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "100 Peserta • 14 Hari",
-        "price": 58000,
+        "price": 57900,
         "minAgreed": 55000,
         "fhCost": 10000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -7346,7 +7365,7 @@
     "plans": [
       {
         "label": "Invite Member • 1 Bulan",
-        "price": 15900,
+        "price": 15800,
         "minAgreed": 15000,
         "fhCost": 4000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -7360,14 +7379,14 @@
       },
       {
         "label": "Invite Member • 3 Bulan",
-        "price": 31700,
+        "price": 31600,
         "minAgreed": 30000,
         "fhCost": 10000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Famhead • 1 Bulan",
-        "price": 47500,
+        "price": 47400,
         "minAgreed": 45000,
         "fhCost": 15000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -7399,7 +7418,7 @@
       },
       {
         "label": "Family Plan • 2 Bulan",
-        "price": 31700,
+        "price": 15300,
         "minAgreed": 0,
         "fhCost": 12000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -7413,35 +7432,35 @@
       },
       {
         "label": "Family Plan • 6 Bulan",
-        "price": 73800,
+        "price": 73700,
         "minAgreed": 70000,
         "fhCost": 40000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Indplan • 1 Bulan",
-        "price": 31700,
+        "price": 31600,
         "minAgreed": 30000,
         "fhCost": 10000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Indplan • 2 Bulan",
-        "price": 39000,
+        "price": 20600,
         "minAgreed": 0,
         "fhCost": 17000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Indplan • 3 Bulan",
-        "price": 47500,
+        "price": 47400,
         "minAgreed": 45000,
         "fhCost": 20000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Head Plan • 1 Bulan",
-        "price": 47500,
+        "price": 47400,
         "minAgreed": 45000,
         "fhCost": 15000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -7466,7 +7485,7 @@
     "plans": [
       {
         "label": "Sharing • 1 Bulan",
-        "price": 15900,
+        "price": 15800,
         "minAgreed": 15000,
         "fhCost": 8000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -7530,14 +7549,14 @@
     "plans": [
       {
         "label": "Sharing • 1 Bulan",
-        "price": 15900,
+        "price": 15800,
         "minAgreed": 15000,
         "fhCost": 10000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Sharing • 3 Bulan",
-        "price": 21100,
+        "price": 15300,
         "minAgreed": 0,
         "fhCost": 12000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -7569,7 +7588,7 @@
     "plans": [
       {
         "label": "Sharing • 1 Bulan",
-        "price": 9100,
+        "price": 7900,
         "minAgreed": 0,
         "fhCost": 6000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -7594,7 +7613,7 @@
     "plans": [
       {
         "label": "Sharing • 1 Bulan",
-        "price": 13300,
+        "price": 13200,
         "minAgreed": 0,
         "fhCost": 10000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -7608,7 +7627,7 @@
       },
       {
         "label": "Sharing • 6 Bulan",
-        "price": 25400,
+        "price": 23700,
         "minAgreed": 0,
         "fhCost": 20000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -7633,14 +7652,14 @@
     "plans": [
       {
         "label": "Family Plan Reg Luar • 1 Bulan",
-        "price": 30600,
+        "price": 26400,
         "minAgreed": 25000,
         "fhCost": 25000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Legal Paid Indo Family • 1 Bulan",
-        "price": 59000,
+        "price": 52700,
         "minAgreed": 45000,
         "fhCost": 50000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -7690,14 +7709,14 @@
     "plans": [
       {
         "label": "VIP • 1 Bulan",
-        "price": 35900,
+        "price": 35800,
         "minAgreed": 0,
         "fhCost": 30000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "VIP • 3 Bulan",
-        "price": 59000,
+        "price": 56900,
         "minAgreed": 0,
         "fhCost": 50000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -7706,8 +7725,8 @@
   },
   {
     "id": "dramabox",
-    "cat": "lainnya",
-    "subCat": "lainnya",
+    "cat": "streaming",
+    "subCat": "streaming",
     "badge": "🎭",
     "labelBadge": "",
     "stockStatus": "READY",
@@ -7722,7 +7741,7 @@
     "plans": [
       {
         "label": "Sharing • 7 Hari",
-        "price": 15900,
+        "price": 15800,
         "minAgreed": 15000,
         "fhCost": 5000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -7743,7 +7762,7 @@
       },
       {
         "label": "Private • 1 Bulan",
-        "price": 69600,
+        "price": 69500,
         "minAgreed": 0,
         "fhCost": 60000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -7752,8 +7771,8 @@
   },
   {
     "id": "shortmax",
-    "cat": "lainnya",
-    "subCat": "lainnya",
+    "cat": "streaming",
+    "subCat": "streaming",
     "badge": "🎬",
     "labelBadge": "",
     "stockStatus": "READY",
@@ -7782,7 +7801,7 @@
       },
       {
         "label": "Private • 7 Hari",
-        "price": 25400,
+        "price": 23700,
         "minAgreed": 0,
         "fhCost": 20000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -7798,8 +7817,8 @@
   },
   {
     "id": "melolo",
-    "cat": "lainnya",
-    "subCat": "lainnya",
+    "cat": "streaming",
+    "subCat": "streaming",
     "badge": "🌷",
     "labelBadge": "",
     "stockStatus": "READY",
@@ -7814,7 +7833,7 @@
     "plans": [
       {
         "label": "Sharing • 7 Hari",
-        "price": 15900,
+        "price": 15800,
         "minAgreed": 15000,
         "fhCost": 8000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -7828,14 +7847,14 @@
       },
       {
         "label": "Private • 7 Hari",
-        "price": 31700,
+        "price": 31600,
         "minAgreed": 30000,
         "fhCost": 20000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Private • 1 Bulan",
-        "price": 58000,
+        "price": 57900,
         "minAgreed": 55000,
         "fhCost": 35000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -7844,8 +7863,8 @@
   },
   {
     "id": "netshort",
-    "cat": "lainnya",
-    "subCat": "lainnya",
+    "cat": "streaming",
+    "subCat": "streaming",
     "badge": "🎞️",
     "labelBadge": "",
     "stockStatus": "READY",
@@ -7874,14 +7893,14 @@
       },
       {
         "label": "Private • 7 Hari",
-        "price": 25400,
+        "price": 23700,
         "minAgreed": 0,
         "fhCost": 20000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Private • 1 Bulan",
-        "price": 59000,
+        "price": 56900,
         "minAgreed": 0,
         "fhCost": 50000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -7890,8 +7909,8 @@
   },
   {
     "id": "bilitv",
-    "cat": "lainnya",
-    "subCat": "lainnya",
+    "cat": "streaming",
+    "subCat": "streaming",
     "badge": "📺",
     "labelBadge": "",
     "stockStatus": "READY",
@@ -7920,14 +7939,14 @@
       },
       {
         "label": "Private • 7 Hari",
-        "price": 35900,
+        "price": 35800,
         "minAgreed": 0,
         "fhCost": 30000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Private • 1 Bulan",
-        "price": 59000,
+        "price": 56900,
         "minAgreed": 0,
         "fhCost": 50000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -7936,8 +7955,8 @@
   },
   {
     "id": "dramawave",
-    "cat": "lainnya",
-    "subCat": "lainnya",
+    "cat": "streaming",
+    "subCat": "streaming",
     "badge": "🌊",
     "labelBadge": "",
     "stockStatus": "READY",
@@ -7952,8 +7971,8 @@
     "plans": [
       {
         "label": "Sharing • 7 Hari",
-        "price": 58000,
-        "minAgreed": 55000,
+        "price": 18500,
+        "minAgreed": 0,
         "fhCost": 15000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
@@ -7966,14 +7985,14 @@
       },
       {
         "label": "Private • 7 Hari",
-        "price": 41200,
+        "price": 36900,
         "minAgreed": 35000,
         "fhCost": 35000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Private • 1 Bulan",
-        "price": 73800,
+        "price": 73700,
         "minAgreed": 70000,
         "fhCost": 50000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -7982,8 +8001,8 @@
   },
   {
     "id": "dramabite",
-    "cat": "lainnya",
-    "subCat": "lainnya",
+    "cat": "streaming",
+    "subCat": "streaming",
     "badge": "🍿",
     "labelBadge": "",
     "stockStatus": "READY",
@@ -7998,28 +8017,28 @@
     "plans": [
       {
         "label": "Sharing • 7 Hari",
-        "price": 13300,
+        "price": 13200,
         "minAgreed": 0,
         "fhCost": 10000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Sharing • 1 Bulan",
-        "price": 25400,
+        "price": 23700,
         "minAgreed": 0,
         "fhCost": 20000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Private • 7 Hari",
-        "price": 41200,
+        "price": 41100,
         "minAgreed": 0,
         "fhCost": 35000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Private • 1 Bulan",
-        "price": 59000,
+        "price": 56900,
         "minAgreed": 0,
         "fhCost": 50000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -8028,8 +8047,8 @@
   },
   {
     "id": "reelshort",
-    "cat": "lainnya",
-    "subCat": "lainnya",
+    "cat": "streaming",
+    "subCat": "streaming",
     "badge": "🎞️",
     "labelBadge": "",
     "stockStatus": "READY",
@@ -8044,7 +8063,7 @@
     "plans": [
       {
         "label": "Sharing • 7 Hari",
-        "price": 9100,
+        "price": 7900,
         "minAgreed": 0,
         "fhCost": 6000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -8074,8 +8093,8 @@
   },
   {
     "id": "dreamshort",
-    "cat": "lainnya",
-    "subCat": "lainnya",
+    "cat": "streaming",
+    "subCat": "streaming",
     "badge": "☁️",
     "labelBadge": "",
     "stockStatus": "READY",
@@ -8090,7 +8109,7 @@
     "plans": [
       {
         "label": "Sharing • 7 Hari",
-        "price": 11200,
+        "price": 10000,
         "minAgreed": 0,
         "fhCost": 8000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -8120,8 +8139,8 @@
   },
   {
     "id": "flickreels",
-    "cat": "lainnya",
-    "subCat": "lainnya",
+    "cat": "streaming",
+    "subCat": "streaming",
     "badge": "🎬",
     "labelBadge": "",
     "stockStatus": "READY",
@@ -8150,14 +8169,14 @@
       },
       {
         "label": "Private • 7 Hari",
-        "price": 41200,
+        "price": 41100,
         "minAgreed": 0,
         "fhCost": 35000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Private • 1 Bulan",
-        "price": 59000,
+        "price": 56900,
         "minAgreed": 0,
         "fhCost": 50000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -8166,8 +8185,8 @@
   },
   {
     "id": "goodshort",
-    "cat": "lainnya",
-    "subCat": "lainnya",
+    "cat": "streaming",
+    "subCat": "streaming",
     "badge": "⭐",
     "labelBadge": "",
     "stockStatus": "READY",
@@ -8182,14 +8201,14 @@
     "plans": [
       {
         "label": "Sharing • 7 Hari",
-        "price": 13300,
+        "price": 13200,
         "minAgreed": 0,
         "fhCost": 10000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Sharing • 1 Bulan",
-        "price": 25400,
+        "price": 23700,
         "minAgreed": 0,
         "fhCost": 20000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -8203,7 +8222,7 @@
       },
       {
         "label": "Private • 1 Bulan",
-        "price": 59000,
+        "price": 56900,
         "minAgreed": 0,
         "fhCost": 50000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -8212,8 +8231,8 @@
   },
   {
     "id": "idrama",
-    "cat": "lainnya",
-    "subCat": "lainnya",
+    "cat": "streaming",
+    "subCat": "streaming",
     "badge": "📱",
     "labelBadge": "",
     "stockStatus": "READY",
@@ -8242,14 +8261,14 @@
       },
       {
         "label": "Private • 7 Hari",
-        "price": 35900,
+        "price": 35800,
         "minAgreed": 0,
         "fhCost": 30000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Private • 1 Bulan",
-        "price": 59000,
+        "price": 56900,
         "minAgreed": 0,
         "fhCost": 50000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -8258,8 +8277,8 @@
   },
   {
     "id": "snackshort",
-    "cat": "lainnya",
-    "subCat": "lainnya",
+    "cat": "streaming",
+    "subCat": "streaming",
     "badge": "🥨",
     "labelBadge": "",
     "stockStatus": "READY",
@@ -8288,14 +8307,14 @@
       },
       {
         "label": "Private • 7 Hari",
-        "price": 35900,
+        "price": 35800,
         "minAgreed": 0,
         "fhCost": 30000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Private • 1 Bulan",
-        "price": 59000,
+        "price": 56900,
         "minAgreed": 0,
         "fhCost": 50000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -8304,8 +8323,8 @@
   },
   {
     "id": "stardust",
-    "cat": "lainnya",
-    "subCat": "lainnya",
+    "cat": "streaming",
+    "subCat": "streaming",
     "badge": "✨",
     "labelBadge": "",
     "stockStatus": "READY",
@@ -8320,7 +8339,7 @@
     "plans": [
       {
         "label": "Sharing • 7 Hari",
-        "price": 11200,
+        "price": 10000,
         "minAgreed": 0,
         "fhCost": 8000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -8350,8 +8369,8 @@
   },
   {
     "id": "stardustv",
-    "cat": "lainnya",
-    "subCat": "lainnya",
+    "cat": "streaming",
+    "subCat": "streaming",
     "badge": "🌠",
     "labelBadge": "",
     "stockStatus": "READY",
@@ -8366,28 +8385,28 @@
     "plans": [
       {
         "label": "Sharing • 7 Hari",
-        "price": 13300,
+        "price": 13200,
         "minAgreed": 0,
         "fhCost": 10000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Sharing • 1 Bulan",
-        "price": 25400,
+        "price": 23700,
         "minAgreed": 0,
         "fhCost": 20000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Private • 7 Hari",
-        "price": 41200,
+        "price": 41100,
         "minAgreed": 0,
         "fhCost": 35000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Private • 1 Bulan",
-        "price": 59000,
+        "price": 56900,
         "minAgreed": 0,
         "fhCost": 50000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -8419,7 +8438,7 @@
       },
       {
         "label": "Private • 1 Bulan",
-        "price": 16400,
+        "price": 15800,
         "minAgreed": 15000,
         "fhCost": 13000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -8428,8 +8447,8 @@
   },
   {
     "id": "expressvpn",
-    "cat": "lainnya",
-    "subCat": "lainnya",
+    "cat": "vpn",
+    "subCat": "vpn",
     "badge": "🛡️",
     "labelBadge": "",
     "stockStatus": "READY",
@@ -8460,8 +8479,8 @@
   },
   {
     "id": "hmavpn",
-    "cat": "lainnya",
-    "subCat": "lainnya",
+    "cat": "vpn",
+    "subCat": "vpn",
     "badge": "🔒",
     "labelBadge": "",
     "stockStatus": "READY",
@@ -8485,8 +8504,8 @@
   },
   {
     "id": "windscribe",
-    "cat": "lainnya",
-    "subCat": "lainnya",
+    "cat": "vpn",
+    "subCat": "vpn",
     "badge": "💨",
     "labelBadge": "",
     "stockStatus": "READY",
@@ -8501,7 +8520,7 @@
     "plans": [
       {
         "label": "Sharing • 1 Bulan",
-        "price": 23200,
+        "price": 21100,
         "minAgreed": 20000,
         "fhCost": 18000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -8510,8 +8529,8 @@
   },
   {
     "id": "nordvpn",
-    "cat": "lainnya",
-    "subCat": "lainnya",
+    "cat": "vpn",
+    "subCat": "vpn",
     "badge": "🌐",
     "labelBadge": "",
     "stockStatus": "READY",
@@ -8526,7 +8545,7 @@
     "plans": [
       {
         "label": "Private • 3 Hari",
-        "price": 9100,
+        "price": 7900,
         "minAgreed": 0,
         "fhCost": 6000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -8535,8 +8554,8 @@
   },
   {
     "id": "sos_ig",
-    "cat": "lainnya",
-    "subCat": "lainnya",
+    "cat": "sosneeds",
+    "subCat": "sosneeds",
     "badge": "📸",
     "labelBadge": "",
     "stockStatus": "READY",
@@ -8551,7 +8570,7 @@
     "plans": [
       {
         "label": "Followers WW (Gar 7H) • 100F",
-        "price": 12200,
+        "price": 11100,
         "minAgreed": 0,
         "fhCost": 9000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -8565,7 +8584,7 @@
       },
       {
         "label": "Followers WW (Gar 7H) • 1000F",
-        "price": 63300,
+        "price": 61100,
         "minAgreed": 0,
         "fhCost": 54000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -8586,91 +8605,91 @@
       },
       {
         "label": "Followers WW (Gar 30H) • 1000F",
-        "price": 67500,
+        "price": 65300,
         "minAgreed": 0,
         "fhCost": 58000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Followers Indo (Gar 7H) • 100F",
-        "price": 17500,
+        "price": 17400,
         "minAgreed": 0,
         "fhCost": 14000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Followers Indo (Gar 7H) • 500F",
-        "price": 59000,
+        "price": 56900,
         "minAgreed": 0,
         "fhCost": 50000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Followers Indo (Gar 7H) • 1000F",
-        "price": 110600,
+        "price": 106400,
         "minAgreed": 0,
         "fhCost": 95000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Followers Indo (Gar 25H) • 100F",
-        "price": 28500,
+        "price": 26900,
         "minAgreed": 0,
         "fhCost": 23000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Followers Indo (Gar 25H) • 500F",
-        "price": 68500,
+        "price": 66400,
         "minAgreed": 0,
         "fhCost": 59000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Followers Indo (Gar 25H) • 1000F",
-        "price": 120100,
+        "price": 115800,
         "minAgreed": 0,
         "fhCost": 104000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Likes/Shares/Saves WW (Gar 7H) • 100L",
-        "price": 9100,
+        "price": 7900,
         "minAgreed": 0,
         "fhCost": 6000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Likes/Shares/Saves WW (Gar 7H) • 1000L",
-        "price": 29600,
+        "price": 27900,
         "minAgreed": 0,
         "fhCost": 24000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Likes Indo (Gar 7H) • 100L",
-        "price": 13300,
+        "price": 13200,
         "minAgreed": 0,
         "fhCost": 10000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Likes Indo (Gar 7H) • 1000L",
-        "price": 54800,
+        "price": 52700,
         "minAgreed": 0,
         "fhCost": 46000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Insights (Gar 7H) • 100I",
-        "price": 10100,
+        "price": 9000,
         "minAgreed": 0,
         "fhCost": 7000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Reposts (Gar 7H) • 100R",
-        "price": 10100,
+        "price": 9000,
         "minAgreed": 0,
         "fhCost": 7000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -8684,14 +8703,14 @@
       },
       {
         "label": "Views (Gar 7H) • 1000V",
-        "price": 6900,
+        "price": 5800,
         "minAgreed": 0,
         "fhCost": 4000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Views (Gar 7H) • 10.000V",
-        "price": 27500,
+        "price": 25800,
         "minAgreed": 0,
         "fhCost": 22000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -8700,8 +8719,8 @@
   },
   {
     "id": "sos_tt",
-    "cat": "lainnya",
-    "subCat": "lainnya",
+    "cat": "sosneeds",
+    "subCat": "sosneeds",
     "badge": "🎵",
     "labelBadge": "",
     "stockStatus": "READY",
@@ -8723,42 +8742,42 @@
       },
       {
         "label": "Followers WW • 500F",
-        "price": 60100,
+        "price": 57900,
         "minAgreed": 0,
         "fhCost": 51000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Followers WW • 1000F",
-        "price": 111700,
+        "price": 107400,
         "minAgreed": 0,
         "fhCost": 96000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Followers Indo • 100F",
-        "price": 31700,
+        "price": 31600,
         "minAgreed": 0,
         "fhCost": 26000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Followers Indo • 500F",
-        "price": 118000,
+        "price": 113700,
         "minAgreed": 0,
         "fhCost": 102000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Followers Indo • 1000F",
-        "price": 218000,
+        "price": 215800,
         "minAgreed": 0,
         "fhCost": 197000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Likes/Shares/Saves WW • 100L",
-        "price": 10100,
+        "price": 9000,
         "minAgreed": 0,
         "fhCost": 7000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -8772,28 +8791,28 @@
       },
       {
         "label": "Likes Indo • 100L",
-        "price": 17500,
+        "price": 17400,
         "minAgreed": 0,
         "fhCost": 14000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Likes Indo • 1000L",
-        "price": 110600,
+        "price": 106400,
         "minAgreed": 0,
         "fhCost": 95000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Reposts • 100R",
-        "price": 13300,
+        "price": 13200,
         "minAgreed": 0,
         "fhCost": 10000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Reposts • 1000R",
-        "price": 54800,
+        "price": 52700,
         "minAgreed": 0,
         "fhCost": 46000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -8814,7 +8833,7 @@
       },
       {
         "label": "Views • 10.000V",
-        "price": 55900,
+        "price": 53700,
         "minAgreed": 0,
         "fhCost": 47000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -8823,8 +8842,8 @@
   },
   {
     "id": "sos_x",
-    "cat": "lainnya",
-    "subCat": "lainnya",
+    "cat": "sosneeds",
+    "subCat": "sosneeds",
     "badge": "🐦",
     "labelBadge": "",
     "stockStatus": "READY",
@@ -8839,14 +8858,14 @@
     "plans": [
       {
         "label": "Followers WW (Non Gar) • 100F",
-        "price": 17500,
+        "price": 17400,
         "minAgreed": 0,
         "fhCost": 14000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Followers WW (Non Gar) • 1000F",
-        "price": 91700,
+        "price": 87400,
         "minAgreed": 0,
         "fhCost": 77000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -8860,21 +8879,21 @@
       },
       {
         "label": "Likes Post (Non Gar) • 1000L",
-        "price": 90600,
+        "price": 86400,
         "minAgreed": 0,
         "fhCost": 76000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Retweets (Non Gar) • 100R",
-        "price": 15400,
+        "price": 15300,
         "minAgreed": 0,
         "fhCost": 12000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Retweets (Non Gar) • 1000R",
-        "price": 89600,
+        "price": 85300,
         "minAgreed": 0,
         "fhCost": 75000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -8888,14 +8907,14 @@
       },
       {
         "label": "Bundle Impressions (Non Gar) • 1000I",
-        "price": 11200,
+        "price": 10000,
         "minAgreed": 0,
         "fhCost": 8000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Bundle Impressions (Non Gar) • 10.000I",
-        "price": 41200,
+        "price": 41100,
         "minAgreed": 0,
         "fhCost": 35000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -8909,14 +8928,14 @@
       },
       {
         "label": "Views (Non Gar) • 1000V",
-        "price": 6900,
+        "price": 5800,
         "minAgreed": 0,
         "fhCost": 4000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Views (Non Gar) • 10.000V",
-        "price": 27500,
+        "price": 25800,
         "minAgreed": 0,
         "fhCost": 22000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -8925,8 +8944,8 @@
   },
   {
     "id": "sos_yt",
-    "cat": "lainnya",
-    "subCat": "lainnya",
+    "cat": "sosneeds",
+    "subCat": "sosneeds",
     "badge": "▶️",
     "labelBadge": "",
     "stockStatus": "READY",
@@ -8948,28 +8967,28 @@
       },
       {
         "label": "Subscribers • 100S",
-        "price": 55900,
+        "price": 53700,
         "minAgreed": 0,
         "fhCost": 47000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Subscribers • 500S",
-        "price": 186400,
+        "price": 184300,
         "minAgreed": 0,
         "fhCost": 167000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Likes • 100L",
-        "price": 15400,
+        "price": 15300,
         "minAgreed": 0,
         "fhCost": 12000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Likes • 1000L",
-        "price": 99000,
+        "price": 94800,
         "minAgreed": 0,
         "fhCost": 84000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -8983,7 +9002,7 @@
       },
       {
         "label": "Views Short • 1000V",
-        "price": 77000,
+        "price": 76900,
         "minAgreed": 0,
         "fhCost": 67000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -8992,8 +9011,8 @@
   },
   {
     "id": "sos_fb",
-    "cat": "lainnya",
-    "subCat": "lainnya",
+    "cat": "sosneeds",
+    "subCat": "sosneeds",
     "badge": "📘",
     "labelBadge": "",
     "stockStatus": "READY",
@@ -9008,28 +9027,28 @@
     "plans": [
       {
         "label": "Followers Profile/Page • 100F",
-        "price": 12200,
+        "price": 11100,
         "minAgreed": 0,
         "fhCost": 9000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Followers Profile/Page • 1000F",
-        "price": 53800,
+        "price": 51600,
         "minAgreed": 0,
         "fhCost": 45000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Likes Post • 100L",
-        "price": 11200,
+        "price": 10000,
         "minAgreed": 0,
         "fhCost": 8000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Likes Post • 1000L",
-        "price": 52700,
+        "price": 50600,
         "minAgreed": 0,
         "fhCost": 44000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -9043,7 +9062,7 @@
       },
       {
         "label": "Likes + Followers Page • 1000",
-        "price": 55900,
+        "price": 53700,
         "minAgreed": 0,
         "fhCost": 47000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -9052,8 +9071,8 @@
   },
   {
     "id": "sos_shopee",
-    "cat": "lainnya",
-    "subCat": "lainnya",
+    "cat": "sosneeds",
+    "subCat": "sosneeds",
     "badge": "🧡",
     "labelBadge": "",
     "stockStatus": "READY",
@@ -9068,28 +9087,28 @@
     "plans": [
       {
         "label": "Followers Indo • 100F",
-        "price": 10100,
+        "price": 9000,
         "minAgreed": 0,
         "fhCost": 7000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Followers Indo • 1000F",
-        "price": 40100,
+        "price": 40000,
         "minAgreed": 0,
         "fhCost": 34000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Likes Produk/Video • 100L",
-        "price": 9100,
+        "price": 7900,
         "minAgreed": 0,
         "fhCost": 6000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Likes Produk/Video • 1000L",
-        "price": 29600,
+        "price": 27900,
         "minAgreed": 0,
         "fhCost": 24000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -9103,7 +9122,7 @@
       },
       {
         "label": "Views Video • 1000V",
-        "price": 26400,
+        "price": 24800,
         "minAgreed": 0,
         "fhCost": 21000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -9112,8 +9131,8 @@
   },
   {
     "id": "sos_spotify",
-    "cat": "lainnya",
-    "subCat": "lainnya",
+    "cat": "sosneeds",
+    "subCat": "sosneeds",
     "badge": "🎧",
     "labelBadge": "",
     "stockStatus": "READY",
@@ -9128,42 +9147,42 @@
     "plans": [
       {
         "label": "Followers • 100F",
-        "price": 10100,
+        "price": 9000,
         "minAgreed": 0,
         "fhCost": 7000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Followers • 1000F",
-        "price": 40100,
+        "price": 40000,
         "minAgreed": 0,
         "fhCost": 34000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Saves • 100S",
-        "price": 11200,
+        "price": 10000,
         "minAgreed": 0,
         "fhCost": 8000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Saves • 1000S",
-        "price": 41200,
+        "price": 41100,
         "minAgreed": 0,
         "fhCost": 35000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Plays • 100P",
-        "price": 12200,
+        "price": 11100,
         "minAgreed": 0,
         "fhCost": 9000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Plays • 1000P",
-        "price": 53800,
+        "price": 51600,
         "minAgreed": 0,
         "fhCost": 45000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -9172,8 +9191,8 @@
   },
   {
     "id": "sos_tg",
-    "cat": "lainnya",
-    "subCat": "lainnya",
+    "cat": "sosneeds",
+    "subCat": "sosneeds",
     "badge": "✈️",
     "labelBadge": "",
     "stockStatus": "READY",
@@ -9188,14 +9207,14 @@
     "plans": [
       {
         "label": "Members • 100M",
-        "price": 12200,
+        "price": 11100,
         "minAgreed": 0,
         "fhCost": 9000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Members • 1000M",
-        "price": 53800,
+        "price": 51600,
         "minAgreed": 0,
         "fhCost": 45000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -9209,7 +9228,7 @@
       },
       {
         "label": "Reactions Positif • 1000R",
-        "price": 26400,
+        "price": 24800,
         "minAgreed": 0,
         "fhCost": 21000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -9223,14 +9242,14 @@
       },
       {
         "label": "Views • 1000V",
-        "price": 6900,
+        "price": 5800,
         "minAgreed": 0,
         "fhCost": 4000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Views • 10.000V",
-        "price": 27500,
+        "price": 25800,
         "minAgreed": 0,
         "fhCost": 22000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -9239,8 +9258,8 @@
   },
   {
     "id": "sos_wa",
-    "cat": "lainnya",
-    "subCat": "lainnya",
+    "cat": "sosneeds",
+    "subCat": "sosneeds",
     "badge": "💬",
     "labelBadge": "",
     "stockStatus": "READY",
@@ -9255,14 +9274,14 @@
     "plans": [
       {
         "label": "Members • 100M",
-        "price": 28500,
+        "price": 26900,
         "minAgreed": 0,
         "fhCost": 23000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
       },
       {
         "label": "Members • 1000M",
-        "price": 148500,
+        "price": 146400,
         "minAgreed": 0,
         "fhCost": 131000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -9276,7 +9295,7 @@
       },
       {
         "label": "Reactions Positif • 1000R",
-        "price": 65400,
+        "price": 63200,
         "minAgreed": 0,
         "fhCost": 56000,
         "tip": "Garansi penuh sesuai durasi & T.O.S Archie'pelago."
@@ -9287,7 +9306,7 @@
 
   var DEFAULT_CMS = {
     version: 1,
-    catalogSchemaVersion: 2,
+    catalogSchemaVersion: 3,
     updatedAt: '',
     catalog: DEFAULT_CATALOG,
     storeTos: {
@@ -9434,11 +9453,11 @@
           var rows = await resp.json();
           if (Array.isArray(rows) && rows[0] && rows[0].config_json && Object.keys(rows[0].config_json).length > 0) {
             var remoteCfg = Object.assign({}, rows[0].config_json);
-            if (!remoteCfg.catalogSchemaVersion || Number(remoteCfg.catalogSchemaVersion) < 2) {
+            if (!remoteCfg.catalogSchemaVersion || Number(remoteCfg.catalogSchemaVersion) < 3) {
               delete remoteCfg.catalog;
             }
             var merged = deepMerge(DEFAULT_CMS, remoteCfg);
-            merged.catalogSchemaVersion = 2;
+            merged.catalogSchemaVersion = 3;
             merged.updatedAt = rows[0].updated_at || merged.updatedAt;
             this.current = merged;
             try { localStorage.setItem('archie_live_cms_config', JSON.stringify(merged)); } catch (e) {}
@@ -9862,6 +9881,8 @@
             '<button type="button" data-vmcat="ai" class="vm-cat-btn px-2 py-0.5 rounded-full text-[9px] font-black shrink-0 bg-white text-[#6D3B53] border border-[#F5B8CE] cursor-pointer">🤖 AI &amp; Edu</button>' +
             '<button type="button" data-vmcat="editing" class="vm-cat-btn px-2 py-0.5 rounded-full text-[9px] font-black shrink-0 bg-white text-[#6D3B53] border border-[#F5B8CE] cursor-pointer">🎨 Editing</button>' +
             '<button type="button" data-vmcat="musik" class="vm-cat-btn px-2 py-0.5 rounded-full text-[9px] font-black shrink-0 bg-white text-[#6D3B53] border border-[#F5B8CE] cursor-pointer">🎵 Musik</button>' +
+            '<button type="button" data-vmcat="vpn" class="vm-cat-btn px-2 py-0.5 rounded-full text-[9px] font-black shrink-0 bg-white text-[#6D3B53] border border-[#F5B8CE] cursor-pointer">🛡️ VPN</button>' +
+            '<button type="button" data-vmcat="sosneeds" class="vm-cat-btn px-2 py-0.5 rounded-full text-[9px] font-black shrink-0 bg-white text-[#6D3B53] border border-[#F5B8CE] cursor-pointer">📣 Sosneeds</button>' +
             '<button type="button" data-vmcat="lainnya" class="vm-cat-btn px-2 py-0.5 rounded-full text-[9px] font-black shrink-0 bg-white text-[#6D3B53] border border-[#F5B8CE] cursor-pointer">🛠️ Lainnya</button>' +
           '</div>' +
 
@@ -9877,13 +9898,16 @@
             '<span id="vmDrawerStockPill" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[8.5px] font-black shrink-0">● Ready</span>' +
           '</div>' +
 
-          '<div class="grid grid-cols-2 gap-1.5 text-left">' +
+          '<div class="space-y-1.5 text-left">' +
             '<div class="bg-[#FFF8FA] rounded-xl p-1.5 border border-[#F5C2D7] space-y-1">' +
-              '<div class="text-[8.5px] font-black uppercase tracking-wider text-[#8E2452]">1. Varian Plan</div>' +
-              '<div id="vmVariantPills" class="flex flex-wrap gap-1"></div>' +
+              '<div class="flex items-center justify-between">' +
+                '<div class="text-[8.5px] font-black uppercase tracking-wider text-[#8E2452]">1. Varian Plan</div>' +
+                '<span class="text-[8px] font-extrabold text-[#8E5670]">🕒 Buka 10:45–02:45 WIB</span>' +
+              '</div>' +
+              '<div id="vmVariantPills" class="grid grid-cols-2 gap-1"></div>' +
             '</div>' +
             '<div class="bg-[#FFF8FA] rounded-xl p-1.5 border border-[#F5C2D7] space-y-1">' +
-              '<div class="text-[8.5px] font-black uppercase tracking-wider text-[#8E2452]">2. Pilih Durasi</div>' +
+              '<div id="vmDurationHeading" class="text-[8.5px] font-black uppercase tracking-wider text-[#8E2452]">2. Pilih Durasi</div>' +
               '<div id="vmDurationPills" class="flex flex-wrap gap-1"></div>' +
             '</div>' +
           '</div>' +
@@ -10054,10 +10078,11 @@
       stEl.textContent = st.label;
 
       var varWrap = document.getElementById('vmVariantPills');
+      varWrap.className = variants.length <= 1 ? 'grid grid-cols-1 gap-1' : 'grid grid-cols-2 gap-1';
       varWrap.innerHTML = variants.map(function(v) {
         var act = v === vmSelectedVariant;
-        return '<button type="button" data-vm-var="' + v + '" class="vm-var-btn px-2 py-0.5 rounded-lg text-[9px] font-black cursor-pointer ' +
-          (act ? 'bg-[#D83162] text-white' : 'bg-white text-[#4A2036] border border-[#F5B8CE]') + '">' + v + '</button>';
+        return '<button type="button" data-vm-var="' + v + '" class="vm-var-btn px-2 py-1 rounded-lg text-[9px] font-black leading-tight text-center cursor-pointer transition ' +
+          (act ? 'bg-[#D83162] text-white shadow-xs' : 'bg-white text-[#4A2036] border border-[#F5B8CE] hover:bg-[#FFF0F6]') + '">' + v + '</button>';
       }).join('');
       varWrap.querySelectorAll('.vm-var-btn').forEach(function(b) {
         b.addEventListener('click', function() {
@@ -10067,12 +10092,18 @@
         });
       });
 
+      var isQuantityMode = (prod.cat === 'sosneeds' || /^sos_/i.test(String(prod.id || '')) ||
+        durOptions.every(function(d) { return /^\d+\s*(f|s|m|l|v|k|nomor|pcs|koin|coin|diamond|followers|likes|views|members|subs)/i.test(String(d.duration || '').trim()); }));
+      var durHeadEl = document.getElementById('vmDurationHeading');
+      if (durHeadEl) durHeadEl.textContent = isQuantityMode ? '2. Pilih Jumlah' : '2. Pilih Durasi';
+
       var durWrap = document.getElementById('vmDurationPills');
       durWrap.innerHTML = durOptions.map(function(d) {
         var act = d.duration === vmSelectedDuration;
         var isGwMatch = (typeof window.ArchieGiveawayPlanMatches === 'function') && window.ArchieGiveawayPlanMatches(prod.name, d.label, d.price);
+        var btnTxt = (d.shortDur && d.shortDur !== d.duration) ? (d.shortDur + ' (' + d.duration + ')') : d.duration;
         return '<button type="button" data-vm-dur="' + d.duration + '" class="vm-dur-btn px-2 py-0.5 rounded-lg text-[9px] font-black cursor-pointer ' +
-          (act ? 'bg-[#4A2036] text-[#FFE066]' : 'bg-white text-[#4A2036] border border-[#F5B8CE]') + '">' + d.shortDur + ' (' + d.duration + ')' + (isGwMatch ? ' 🎁' : '') + '</button>';
+          (act ? 'bg-[#4A2036] text-[#FFE066]' : 'bg-white text-[#4A2036] border border-[#F5B8CE]') + '">' + btnTxt + (isGwMatch ? ' 🎁' : '') + '</button>';
       }).join('');
       durWrap.querySelectorAll('.vm-dur-btn').forEach(function(b) {
         b.addEventListener('click', function() {
@@ -10190,6 +10221,12 @@
       if (Array.isArray(cfg.catalog) && cfg.catalog.length > 0) {
         PREMIUM_PRODUCTS.length = 0;
         cfg.catalog.forEach(function(item) { PREMIUM_PRODUCTS.push(item); });
+        if (!PREMIUM_PRODUCTS.some(function(p) { return p && p.id === 'secret_menu'; })) {
+          PREMIUM_PRODUCTS.push(typeof ARCHIE_SECRET_MENU_FALLBACK !== 'undefined' ? ARCHIE_SECRET_MENU_FALLBACK : {
+            id: 'secret_menu', isSecret: true, name: '👀Secret Menu ?', badge: '🤫',
+            subtitle: 'Tanya Archie untuk request produk khusus!', plans: [{ label: 'Spontan Special uhuy~', price: 0 }]
+          });
+        }
       }
       var ui = cfg.customerUi || {};
       var setText = function(id, val) {
@@ -10362,7 +10399,7 @@
           '<p id="custDataModalNoteEl" class="text-[10px] font-semibold text-[#7A4961] leading-snug"></p>' +
           '<div class="flex items-center gap-2 pt-1">' +
             '<button id="backCustDataModalBtn" type="button" class="px-3 py-2 rounded-full bg-[#FFF0F6] hover:bg-[#FFE0EC] border border-[#F5B8CE] text-[10.5px] font-extrabold text-[#8E2452] cursor-pointer">← Kembali</button>' +
-            '<button id="confirmCustDataModalBtn" type="button" class="flex-1 py-2.5 rounded-full sweet-btn text-xs font-black tracking-wide cursor-pointer">Lanjut ke Donasi ✨ →</button>' +
+            '<button id="confirmCustDataModalBtn" type="button" class="flex-1 py-2.5 rounded-full sweet-btn text-xs font-black tracking-wide cursor-pointer">Lanjut ke Persetujuan T.O.S 📜 →</button>' +
           '</div>' +
         '</div>';
       document.body.appendChild(modalEl);
@@ -10409,6 +10446,8 @@
         var hasPass = reqType.indexOf('gmail_pass') >= 0;
         var hasPhone = reqType.indexOf('phone') >= 0;
         var hasDevice = reqType.indexOf('device') >= 0;
+        var isNetflixProd = (typeof currentOrder !== 'undefined' && /netflix/i.test(String(currentOrder.productId || '') + ' ' + String(currentOrder.productName || '')));
+        var hasLocation = isNetflixProd;
 
         var badgeParts = [];
         var hintParts = [];
@@ -10427,6 +10466,16 @@
                 }).join('') +
               '</div>' +
               '<input id="custDataDeviceInp" type="text" placeholder="Contoh: iOS - iPhone 15 Pro / Android - Samsung S24 / MacBook Air" class="w-full px-3 py-2 rounded-xl bg-[#FFF8FA] border-2 border-[#F5BDD2] text-xs font-bold text-[#4A2036] focus:outline-none focus:border-[#D83162]" />' +
+            '</div>'
+          );
+        }
+        if (hasLocation) {
+          badgeParts.push('📍 Lokasi Netflix');
+          hintParts.push('Khusus Netflix: wajib isi kota/domisili kamu saat ini agar akun tidak terkena pembatasan wilayah/household.');
+          htmlParts.push(
+            '<div>' +
+              '<label class="block text-[10.5px] font-extrabold text-[#6D3B53] mb-1">📍 Lokasi / Kota Domisili Kamu (Khusus Netflix)</label>' +
+              '<input id="custDataLocationInp" type="text" placeholder="Contoh: Surakarta, Jawa Tengah / Jakarta Selatan" class="w-full px-3 py-2 rounded-xl bg-[#FFF8FA] border-2 border-[#F5BDD2] text-xs font-bold text-[#4A2036] focus:outline-none focus:border-[#D83162]" />' +
             '</div>'
           );
         }
@@ -10526,6 +10575,16 @@
             }
             parts.push('Device=' + dv.replace(/[;|[\]]/g, ' '));
           }
+          if (hasLocation) {
+            var loc = ((document.getElementById('custDataLocationInp') || {}).value || '').trim();
+            if (!loc || loc.length < 3) {
+              showCustomerToast('Isi kota/lokasi domisili kamu dulu yaa Kak (khusus Netflix) 📍', 'camShock');
+              var locFocus = document.getElementById('custDataLocationInp');
+              if (locFocus) locFocus.focus();
+              return;
+            }
+            parts.push('Lokasi=' + loc.replace(/[;|[\]]/g, ' '));
+          }
           if (hasGmail) {
             var gm = ((document.getElementById('custDataGmailInp') || {}).value || '').trim();
             if (!gm || !gm.includes('@')) {
@@ -10561,25 +10620,38 @@
       document.getElementById('closeCustDataModalBtn').addEventListener('click', closeFn);
       document.getElementById('backCustDataModalBtn').addEventListener('click', closeFn);
 
-      // Wrap openDonationPopupBeforeSpin so Customer Data Input Pop-up ALWAYS runs right before Donation Pop-up!
+      // Wrap openDonationPopupBeforeSpin: CustData -> Mandatory App & Store T.O.S Agreement -> Instant Stock Check + Telegram Alert!
       if (typeof openDonationPopupBeforeSpin === 'function' && !window.__CUST_DATA_MODAL_WRAPPED__) {
         window.__CUST_DATA_MODAL_WRAPPED__ = true;
         var origOpenDonation = openDonationPopupBeforeSpin;
         openDonationPopupBeforeSpin = function() {
+          if (typeof requireCustomerNameFilled === 'function' && !requireCustomerNameFilled()) return;
           if (currentOrder.productId === 'secret_menu' && secretMenuState.status !== 'received') {
             origOpenDonation();
             return;
           }
-          var reqType = resolveRequiredCustomerInputType();
-          if (reqType === 'none') {
-            currentOrder.customerInputType = 'none';
-            currentOrder.customerInputData = '';
+          // If Stock Gate already approved this exact selection, proceed straight to Donation/Spin without re-prompting!
+          if (typeof window.ArchieIsStockAlreadyApproved === 'function' && window.ArchieIsStockAlreadyApproved()) {
             origOpenDonation();
             return;
           }
-          openCustDataPopup(reqType, function() {
-            origOpenDonation();
-          });
+          var reqType = resolveRequiredCustomerInputType();
+          var proceedToTos = function() {
+            if (typeof window.ArchieOpenTosAgreementPopup === 'function') {
+              window.ArchieOpenTosAgreementPopup(function() {
+                origOpenDonation();
+              });
+            } else {
+              origOpenDonation();
+            }
+          };
+          if (reqType === 'none') {
+            currentOrder.customerInputType = 'none';
+            currentOrder.customerInputData = '';
+            proceedToTos();
+            return;
+          }
+          openCustDataPopup(reqType, proceedToTos);
         };
       }
     })();
@@ -12916,9 +12988,23 @@
           window.ArchieGiveawayIsPlanFree(currentOrder.productName, currentOrder.durationLabel, currentOrder.basePrice));
         btn.textContent = isFree ? '🎁 Klaim Free Giveaway (Rp 0) →' : '🎡 Lanjut Spin Diskon →';
       }
+      openSgModal();
       showSgState('sgStateReady');
       if (typeof playWinFanfareSound === 'function') { try { playWinFanfareSound(); } catch (e) {} }
+      if (typeof showCustomerToast === 'function') {
+        showCustomerToast('✅ Stok READY! Membuka halaman berikutnya otomatis~ ✨', 'camHappy');
+      }
+      // Auto-transition directly into next popup (Donation / Spin) without requiring manual click!
+      if (!window.__SG_AUTO_PROCEEDING__) {
+        window.__SG_AUTO_PROCEEDING__ = true;
+        setTimeout(function() {
+          window.__SG_AUTO_PROCEEDING__ = false;
+          closeSgModal();
+          if (typeof openDonationPopupBeforeSpin === 'function') openDonationPopupBeforeSpin();
+        }, 700);
+      }
     } else if (st === 'OUT_OF_STOCK') {
+      openSgModal();
       stopSgWatchers();
       try { localStorage.removeItem(PENDING_STOCK_KEY); } catch (e) {}
       var noteBox = document.getElementById('sgAltNoteBox');
@@ -12967,21 +13053,62 @@
     sgWatchTimer = setInterval(function() { pollSgOrderOnce(orderId); }, 2500);
   }
 
-  async function pollSgOrderOnce(orderId) {
-    if (!orderId) return;
+  async function pollSgOrderOnce(orderId, isManual) {
+    var effId = orderId || (typeof currentOrder !== 'undefined' && currentOrder.dbOrderId) || '';
+    var effCode = (typeof currentOrder !== 'undefined' && currentOrder.orderCode) || '';
+    if (!effId && !effCode) {
+      try {
+        var saved = JSON.parse(localStorage.getItem(PENDING_STOCK_KEY) || 'null');
+        if (saved) { effId = saved.id || ''; effCode = saved.orderCode || ''; }
+      } catch (e) {}
+    }
+    var refBtn = document.getElementById('sgWaitRefreshBtn');
+    if (isManual && refBtn) {
+      refBtn.disabled = true;
+      refBtn.textContent = '⏳ Mengecek...';
+    }
     try {
-      var client = (typeof getSupabaseClient === 'function') ? getSupabaseClient() : null;
       var row = null;
-      if (client) {
-        var r = await client.from('orders').select('*').eq('id', orderId).maybeSingle();
-        if (!r.error && r.data) row = r.data;
+      // Primary: Direct REST with cache-busting so Cek Status NEVER returns stale data
+      if (typeof supabaseRestRequest === 'function') {
+        if (effId) {
+          var rows = await supabaseRestRequest('orders?id=eq.' + encodeURIComponent(effId) + '&select=*', {
+            headers: { 'Cache-Control': 'no-cache' }
+          });
+          if (Array.isArray(rows) && rows[0]) row = rows[0];
+        }
+        if (!row && effCode) {
+          var rowsC = await supabaseRestRequest('orders?order_code=ilike.' + encodeURIComponent(effCode) + '&order=created_at.desc&limit=1&select=*', {
+            headers: { 'Cache-Control': 'no-cache' }
+          });
+          if (Array.isArray(rowsC) && rowsC[0]) row = rowsC[0];
+        }
       }
-      if (!row && typeof supabaseRestRequest === 'function') {
-        var rows = await supabaseRestRequest('orders?id=eq.' + encodeURIComponent(orderId) + '&select=*');
-        if (Array.isArray(rows) && rows[0]) row = rows[0];
+      if (!row) {
+        var client = (typeof getSupabaseClient === 'function') ? getSupabaseClient() : null;
+        if (client && effId) {
+          var r = await client.from('orders').select('*').eq('id', effId).maybeSingle();
+          if (!r.error && r.data) row = r.data;
+        }
       }
-      if (row) applyIncomingStockOrderRow(row);
-    } catch (e) {}
+      if (row) {
+        applyIncomingStockOrderRow(row);
+        if (isManual && String(row.status || '').toUpperCase() === 'CHECKING_STOCK' && typeof showCustomerToast === 'function') {
+          showCustomerToast('Masih dicek Mimin ya Kak~ Popup otomatis kebuka begitu Mimin ACC! 🌸', 'camSmile');
+        }
+      } else if (isManual && typeof showCustomerToast === 'function') {
+        showCustomerToast('Belum ketemu status terbaru, coba sebentar lagi yaa Kak~', 'camShock');
+      }
+    } catch (e) {
+      if (isManual && typeof showCustomerToast === 'function') {
+        showCustomerToast('Koneksi cek status sedang lambat, coba lagi ya Kak~', 'camShock');
+      }
+    } finally {
+      if (isManual && refBtn) {
+        refBtn.disabled = false;
+        refBtn.textContent = '🔄 Cek Status';
+      }
+    }
   }
 
   async function submitStockCheckOrder() {
@@ -13036,6 +13163,25 @@
       try {
         localStorage.setItem(PENDING_STOCK_KEY, JSON.stringify({ id: saved.id, orderCode: canonCode, ts: Date.now() }));
       } catch (e) {}
+
+      // INSTANT TELEGRAM PING (zero delay) so Mimin can grab stock from FH immediately!
+      if (typeof sendTelegramNotification === 'function') {
+        var escTg = function(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+        var tgMsg =
+          '🚨 <b>CEK STOK SEGERA — AMBIL STOK FH!</b>\n' +
+          '━━━━━━━━━━━━━━━━━━\n' +
+          '🔖 <b>Kode:</b> <code>' + escTg(canonCode) + '</code>\n' +
+          '👤 <b>Customer:</b> ' + escTg(custName) + '\n' +
+          '📦 <b>Produk:</b> ' + escTg(currentOrder.productName || 'Produk') + '\n' +
+          '🎯 <b>Paket:</b> ' + escTg(currentOrder.durationLabel || 'Paket') + '\n' +
+          '💰 <b>Harga Resmi:</b> Rp ' + Number(currentOrder.basePrice || 0).toLocaleString('id-ID') + '\n' +
+          (custDataClean ? ('📋 <b>Data &amp; Lokasi Cust:</b> ' + escTg(custDataClean) + '\n') : '') +
+          '🧭 <b>Plan B:</b> ' + escTg(PLAN_B_LABELS[planB] || planB) + '\n' +
+          '✅ <b>T.O.S App &amp; Store:</b> Sudah Disetujui\n' +
+          '━━━━━━━━━━━━━━━━━━\n' +
+          '⚡ <i>Sudah masuk Web Admin! Buka Web Admin &amp; klik ACC STOK READY sekarang.</i>';
+        sendTelegramNotification(tgMsg);
+      }
 
       applyIncomingStockOrderRow(saved);
       startSgWatchers(saved.id);
@@ -13139,7 +13285,7 @@
     }
     var refBtn = document.getElementById('sgWaitRefreshBtn');
     if (refBtn) refBtn.addEventListener('click', function() {
-      if (typeof currentOrder !== 'undefined' && currentOrder.dbOrderId) pollSgOrderOnce(currentOrder.dbOrderId);
+      pollSgOrderOnce(typeof currentOrder !== 'undefined' ? currentOrder.dbOrderId : '', true);
     });
     var waitWaBtn = document.getElementById('sgWaitWaBtn');
     if (waitWaBtn) waitWaBtn.addEventListener('click', function() { openWaForStock(false); });
@@ -13168,6 +13314,157 @@
     }
     if (typeof window.ArchiePelipurRefreshDisplays === 'function') window.ArchiePelipurRefreshDisplays();
     setTimeout(tryResumeFromUrl, 500);
+  });
+
+  window.ArchieIsStockAlreadyApproved = function() {
+    if (typeof currentOrder === 'undefined') return false;
+    var key = getStockApprovalKey();
+    return Boolean(currentOrder.stockApprovedKey && currentOrder.stockApprovedKey === key && currentOrder.dbOrderId);
+  };
+
+  // =========================================================================
+  // MANDATORY APP & STORE T.O.S AGREEMENT MODAL (RUNS RIGHT AFTER INPUT INFO)
+  // Triggers instant CHECKING_STOCK -> Web Admin + Instant Telegram Ping!
+  // =========================================================================
+  function ensureTosAgreeModal() {
+    var existing = document.getElementById('archieTosAgreeModal');
+    if (existing) return existing;
+    var el = document.createElement('div');
+    el.id = 'archieTosAgreeModal';
+    el.className = 'modal-backdrop fixed inset-0 z-[92] flex items-center justify-center p-3';
+    el.innerHTML =
+      '<div class="modal-box w-full max-w-[390px] bg-white rounded-[26px] border-2 border-[#F5B8CE] shadow-2xl p-4 space-y-2.5 text-left max-h-[88dvh] flex flex-col">' +
+        '<div class="flex items-start justify-between gap-2 shrink-0">' +
+          '<div>' +
+            '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FFE4EE] text-[#B82555] text-[9.5px] font-black uppercase tracking-wider">📜 WAJIB BACA &amp; SETUJUI</span>' +
+            '<h3 class="text-sm font-black text-[#4A2036] mt-1 leading-snug">Persetujuan T.O.S App &amp; Toko</h3>' +
+          '</div>' +
+          '<button id="closeTosAgreeBtn" type="button" class="w-7 h-7 rounded-full bg-[#FFF0F6] hover:bg-[#FFE0EC] text-[#8E2452] font-black text-xs cursor-pointer shrink-0">✕</button>' +
+        '</div>' +
+        '<div id="tosAgreeProdPill" class="px-3 py-1.5 rounded-xl bg-[#FFF5F8] border border-[#F5C2D7] text-[10.5px] font-black text-[#4A2036] shrink-0"></div>' +
+        '<div class="flex-1 overflow-y-auto space-y-2 pr-0.5">' +
+          '<div class="rounded-2xl bg-[#FFF8FA] border border-[#F5C2D7] p-2.5 space-y-1">' +
+            '<div class="text-[10px] font-black uppercase tracking-wider text-[#D83162]">🎬 T.O.S Aplikasi yang Dipilih</div>' +
+            '<ul id="tosAgreeAppList" class="space-y-1 text-[10.5px] font-semibold text-[#5E2A44] list-disc pl-4 leading-snug"></ul>' +
+          '</div>' +
+          '<div class="rounded-2xl bg-[#FAF6F0] border border-[#F3D5B5] p-2.5 space-y-1">' +
+            '<div class="text-[10px] font-black uppercase tracking-wider text-[#8E2452]">🏪 T.O.S Toko &amp; Garansi Archie\'pelago</div>' +
+            '<ul id="tosAgreeStoreList" class="space-y-1 text-[10.5px] font-semibold text-[#5E2A44] list-disc pl-4 leading-snug"></ul>' +
+          '</div>' +
+          '<div class="rounded-2xl bg-[#FFF5F8] border border-[#F5B8CE] p-2.5 space-y-1.5">' +
+            '<div class="text-[9.5px] font-black uppercase tracking-wider text-[#8E2452]">🧭 Plan B (Kalau stok tiba-tiba kosong):</div>' +
+            '<div class="grid grid-cols-2 gap-1 text-[10px] font-bold text-[#4A2036]">' +
+              '<label class="flex items-center gap-1.5 bg-white px-2 py-1.5 rounded-xl border border-[#F5C2D7] cursor-pointer"><input type="radio" name="tosPlanB" value="WA_NOTIFY" checked class="accent-[#D83162]"> <span>💬 Kabari via WA</span></label>' +
+              '<label class="flex items-center gap-1.5 bg-white px-2 py-1.5 rounded-xl border border-[#F5C2D7] cursor-pointer"><input type="radio" name="tosPlanB" value="PICK_OTHER" class="accent-[#D83162]"> <span>🔄 Pilih Paket Lain</span></label>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<label class="flex items-start gap-2 p-2.5 rounded-2xl bg-[#FFF0F6] border-2 border-[#D83162]/40 cursor-pointer shrink-0">' +
+          '<input id="tosAgreeCheckbox" type="checkbox" class="mt-0.5 w-4 h-4 accent-[#D83162] shrink-0 cursor-pointer" />' +
+          '<span class="text-[10.5px] font-extrabold text-[#4A2036] leading-snug">Saya sudah membaca &amp; <b>SETUJU</b> dengan seluruh T.O.S Aplikasi dan T.O.S Toko Archie\'pelago.</span>' +
+        '</label>' +
+        '<div class="flex items-center gap-2 shrink-0">' +
+          '<button id="backTosAgreeBtn" type="button" class="px-3 py-2 rounded-full bg-[#FFF0F6] hover:bg-[#FFE0EC] border border-[#F5B8CE] text-[#8E2452] text-[11px] font-black cursor-pointer">← Batal</button>' +
+          '<button id="confirmTosAgreeBtn" type="button" disabled class="flex-1 py-2.5 rounded-full sweet-btn text-xs font-black tracking-wide cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">✅ Setuju &amp; Cek Stok Sekarang →</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(el);
+    var closeTos = function() { el.classList.remove('open'); };
+    el.querySelector('#closeTosAgreeBtn').addEventListener('click', closeTos);
+    el.querySelector('#backTosAgreeBtn').addEventListener('click', closeTos);
+    var chk = el.querySelector('#tosAgreeCheckbox');
+    var cBtn = el.querySelector('#confirmTosAgreeBtn');
+    chk.addEventListener('change', function() { cBtn.disabled = !chk.checked; });
+    return el;
+  }
+
+  window.ArchieOpenTosAgreementPopup = function() {
+    var modal = ensureTosAgreeModal();
+    var prodName = (typeof currentOrder !== 'undefined' && currentOrder.productName) ? currentOrder.productName : 'Produk';
+    var durLabel = (typeof currentOrder !== 'undefined' && currentOrder.durationLabel) ? currentOrder.durationLabel : 'Paket';
+    var prodPill = modal.querySelector('#tosAgreeProdPill');
+    if (prodPill) prodPill.textContent = '🛍️ ' + prodName + ' — ' + durLabel;
+
+    // Populate App T.O.S
+    var cms = (window.ArchieLiveCms && window.ArchieLiveCms.current) || window.ARCHIE_DEFAULT_CMS || {};
+    var prodObj = (typeof PREMIUM_PRODUCTS !== 'undefined' ? PREMIUM_PRODUCTS : []).find(function(p) {
+      return p && (p.id === currentOrder.productId || p.name === currentOrder.productName);
+    });
+    var appPoints = (prodObj && Array.isArray(prodObj.tncPoints) && prodObj.tncPoints.length)
+      ? prodObj.tncPoints
+      : ['Wajib login di 1 perangkat sesuai ketentuan paket.', 'Dilarang mengubah email, password, profil, atau pengaturan akun.', 'Wajib kirim SS bukti login awal agar garansi aktif.'];
+    var appListEl = modal.querySelector('#tosAgreeAppList');
+    if (appListEl) {
+      appListEl.innerHTML = appPoints.map(function(pt) {
+        return '<li>' + String(pt).replace(/</g, '&lt;') + '</li>';
+      }).join('');
+    }
+
+    // Populate Store T.O.S
+    var storePts = (cms.storeTos && Array.isArray(cms.storeTos.points) && cms.storeTos.points.length)
+      ? cms.storeTos.points
+      : ['Pembayaran melalui QRIS resmi Archie\'pelago setelah stok dikonfirmasi READY.', 'Klaim garansi wajib melampirkan bukti login awal & mengikuti masa garansi paket.', 'Jam operasional utama 10:45 – 02:45 WIB.'];
+    var storeListEl = modal.querySelector('#tosAgreeStoreList');
+    if (storeListEl) {
+      storeListEl.innerHTML = storePts.map(function(pt) {
+        return '<li>' + String(pt).replace(/</g, '&lt;') + '</li>';
+      }).join('');
+    }
+
+    var chk = modal.querySelector('#tosAgreeCheckbox');
+    var cBtn = modal.querySelector('#confirmTosAgreeBtn');
+    if (chk) chk.checked = false;
+    if (cBtn) {
+      cBtn.disabled = true;
+      cBtn.textContent = '✅ Setuju & Cek Stok Sekarang →';
+      cBtn.onclick = async function() {
+        if (!chk || !chk.checked) return;
+        // Sync selected Plan B to sgPlanB radio so submitStockCheckOrder uses it directly
+        var picked = modal.querySelector('input[name="tosPlanB"]:checked');
+        var pbVal = picked ? picked.value : 'WA_NOTIFY';
+        var sgRadio = document.querySelector('input[name="sgPlanB"][value="' + pbVal + '"]');
+        if (sgRadio) sgRadio.checked = true;
+
+        cBtn.disabled = true;
+        cBtn.textContent = '⏳ Mengirim ke Mimin...';
+        modal.classList.remove('open');
+        openSgModal();
+        showSgState('sgStateWaiting');
+        await submitStockCheckOrder();
+      };
+    }
+
+    modal.classList.add('open');
+  };
+
+  // Live WIB Opening Hours Status (10:45 - 02:45 WIB)
+  function updateArchieOpenHoursBadge() {
+    try {
+      var now = new Date();
+      var utcMs = now.getTime() + (now.getTimezoneOffset() * 60000);
+      var wib = new Date(utcMs + 7 * 3600000);
+      var mins = wib.getHours() * 60 + wib.getMinutes();
+      // Open: 10:45 (645) .. 23:59 (1439) OR 00:00 (0) .. 02:45 (165)
+      var isOpen = (mins >= 645 || mins <= 165);
+      var badge = document.getElementById('custOpenHoursBadge');
+      var dot = document.getElementById('custOpenHoursDot');
+      var txt = document.getElementById('custOpenHoursText');
+      if (badge && dot && txt) {
+        if (isOpen) {
+          badge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[9.5px] font-black text-emerald-800';
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse';
+          txt.textContent = 'Buka 10:45 – 02:45 WIB (Online)';
+        } else {
+          badge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-[9.5px] font-black text-amber-800';
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-500';
+          txt.textContent = 'Jam Buka 10:45 – 02:45 WIB (Tutup)';
+        }
+      }
+    } catch (e) {}
+  }
+  document.addEventListener('DOMContentLoaded', function() {
+    updateArchieOpenHoursBadge();
+    setInterval(updateArchieOpenHoursBadge, 60000);
   });
 })();
 </script>
