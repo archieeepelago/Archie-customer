@@ -4799,8 +4799,52 @@
     // Bulletproof Order Insert: 8-param RPC -> 7-param RPC -> direct insert (never fails silently!)
     const __origInsertOrUpdateOrder = insertOrUpdateOrderInSupabase;
     insertOrUpdateOrderInSupabase = async function(payload, updateExisting) {
-      const tok = getOrCreateCheckoutToken();
+      const tok = currentOrder.checkoutToken || getOrCreateCheckoutToken();
       const normalizedStatus = payload.status || 'WAITING_QRIS';
+
+      // ANTI-DUPLIKAT ARC-: Jika sudah punya dbOrderId dan updateExisting=true, UPDATE row yang sama — JANGAN buat ARC- baru!
+      if (updateExisting && currentOrder.dbOrderId) {
+        try {
+          const updRpc = await callCustRpc('update_customer_order', {
+            p_order_id: String(currentOrder.dbOrderId),
+            p_checkout_token: String(tok),
+            p_initials: payload.initials || currentOrder.customerName || '👀S',
+            p_product_name: payload.product_name || currentOrder.productName || 'PRODUK',
+            p_plan_label: payload.plan_label || currentOrder.durationLabel || '1 Bulan',
+            p_base_price: Number(payload.base_price ?? currentOrder.basePrice) || 0,
+            p_discount_pct: Number(payload.discount_pct ?? currentOrder.discountPct) || 0,
+            p_saved_amount: Number(payload.saved_amount ?? currentOrder.savedAmount) || 0,
+            p_donation_amount: Number(payload.donation_amount ?? currentOrder.donationAmount) || 0,
+            p_final_price: Number(payload.final_price ?? currentOrder.finalPrice) || 0,
+            p_status: normalizedStatus,
+            p_void_reason: payload.void_reason !== undefined ? String(payload.void_reason) : null
+          });
+          if (updRpc && updRpc.id) {
+            currentOrder.dbOrderId = updRpc.id;
+            const keepCode = resolveCleanArcCodeFromRow(updRpc);
+            if (keepCode) applyCanonicalOrderCodeToUI(keepCode);
+            return updRpc;
+          }
+        } catch (updErr) {
+          console.warn('RPC update_customer_order belum tersedia / fallback:', updErr);
+        }
+        try {
+          const directUpd = await __origInsertOrUpdateOrder(Object.assign({}, payload, { status: normalizedStatus }), true);
+          if (directUpd && directUpd.id) {
+            currentOrder.dbOrderId = directUpd.id;
+            const keepCode2 = resolveCleanArcCodeFromRow(directUpd);
+            if (keepCode2) applyCanonicalOrderCodeToUI(keepCode2);
+            return directUpd;
+          }
+        } catch (_) {}
+        // Tandai kode lama agar Web Admin otomatis menyembunyikan draft lama jika terpaksa fallback create_order
+        if (currentOrder.orderCode && payload.plan_label && !String(payload.plan_label).includes('REPLACES_ORDER:')) {
+          payload = Object.assign({}, payload, {
+            plan_label: String(payload.plan_label).replace(/\]$/, '|REPLACES_ORDER:' + currentOrder.orderCode + ']')
+          });
+        }
+      }
+
       const baseRpcParams = {
         p_initials: payload.initials || currentOrder.customerName || '👀S',
         p_product_name: payload.product_name || currentOrder.productName || 'PRODUK',
@@ -10202,6 +10246,11 @@
 
       document.getElementById('custChangeOrderBtn').addEventListener('click', function() {
         stopQrisCountdownTimer();
+        if (typeof currentOrder !== 'undefined') {
+          // Pertahankan dbOrderId & orderCode agar ganti produk TIDAK menambah nomor ARC baru!
+          currentOrder.stockApprovedKey = '';
+          currentOrder.hasSpun = false;
+        }
         goToCustomerStep(1);
         showCustomerToast('🔄 Silakan pilih ulang aplikasi atau durasi yang diinginkan yaa~ 🌸', 'camBlush');
       });
@@ -12387,7 +12436,7 @@
     const wVal = document.getElementById('calcGwDiscountBadge');
     if (wRow && wLbl && wVal) {
       if (gw && gw.camp && extra > 0) {
-        wLbl.textContent = `🎁 Giveaway (${gw.code}):`;
+        wLbl.textContent = '🎁 Diskon Giveaway:';
         wVal.textContent = '-' + fmtRp(extra);
         wRow.classList.remove('hidden');
       } else {
@@ -12395,13 +12444,13 @@
       }
     }
 
-    // 2. Struk / Receipt Row (clean & compact)
+    // 2. Struk / Receipt Row (clean & compact, TANPA kode voucher!)
     const rRow = document.getElementById('qrisReceiptGiveawayRow');
     const rLbl = document.getElementById('qrisReceiptGiveawayLabel');
     const rVal = document.getElementById('qrisReceiptGiveawayVal');
     if (rRow && rLbl && rVal) {
       if (gw && gw.camp && extra > 0) {
-        rLbl.textContent = `🎁 Giveaway (${gw.code})`;
+        rLbl.textContent = '🎁 Diskon Giveaway';
         rVal.textContent = '-' + fmtRp(extra);
         rRow.classList.remove('hidden');
       } else {
@@ -12857,18 +12906,19 @@
     var rLbl = document.getElementById('qrisReceiptPelipurLabel');
     var rVal = document.getElementById('qrisReceiptPelipurVal');
     var show = Boolean(v && (v.type === 'STAMP' || saved > 0 || v.type === 'PCT' || v.type === 'RP'));
-    var lblText = v ? ('🎟️ Voucher Pelipur Lara (' + formatPelipurLabel(v) + ')') : '🎟️ Voucher Pelipur Lara';
+    var wheelLbl = '🎟️ Diskon Pelipur Lara:';
+    var receiptLbl = '🎟️ Diskon Pelipur Lara';
     var valText = v && v.type === 'STAMP'
       ? ('+' + (Number(v.value) || 1) + ' Stempel')
       : ('-' + (typeof formatRp === 'function' ? formatRp(saved) : ('Rp ' + saved)));
     if (wRow) {
       wRow.classList.toggle('hidden', !show);
-      if (wLbl) wLbl.textContent = lblText;
+      if (wLbl) wLbl.textContent = wheelLbl;
       if (wVal) wVal.textContent = valText;
     }
     if (rRow) {
       rRow.classList.toggle('hidden', !show);
-      if (rLbl) rLbl.textContent = lblText;
+      if (rLbl) rLbl.textContent = receiptLbl;
       if (rVal) rVal.textContent = valText;
     }
   };
