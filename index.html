@@ -847,14 +847,8 @@
             </svg>
           </div>
 
-          <div class="flex flex-wrap items-center justify-center gap-1.5">
-            <div class="inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-[#FFE5EE] border border-[#FFB8D0] text-[10px] font-extrabold text-[#B82555]">
-              <span>🪷</span> <span>OFFICIAL DIGITAL STORE</span>
-            </div>
-            <div id="custOpenHoursBadge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[9.5px] font-black text-emerald-800">
-              <span id="custOpenHoursDot" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-              <span id="custOpenHoursText">Jam Buka 10:45 – 02:45 WIB</span>
-            </div>
+          <div class="inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-[#FFE5EE] border border-[#FFB8D0] text-[10px] font-extrabold text-[#B82555]">
+            <span>🪷</span> <span>OFFICIAL DIGITAL STORE</span>
           </div>
 
           <h1 id="txtHomeTitle" class="text-lg sm:text-xl font-black tracking-tight text-[#4A2036] leading-tight">
@@ -862,6 +856,9 @@
           </h1>
           <p id="txtHomeDesc" class="text-[11px] sm:text-xs text-[#7A4961] font-semibold leading-relaxed px-2">
             Archie siap membantu kamu jajan dengan responsible! in dis ekonoomi huhu~
+          </p>
+          <p class="text-[10px] font-extrabold text-[#9A5B78] tracking-wide">
+            🕒 Jam Operasional: 10:45 – 02:45 WIB
           </p>
 
           <div class="pt-0.5 relative">
@@ -9328,8 +9325,8 @@
       homeQuote: '"Ayo jajan, jangan takut kemahalan~"',
       sparxieCatalogQuote: '"Dipili dipili dipiliii~ Siapa tau dapet diskon gede, hoho!!"',
       secretBannerText: "👀 SECRET MENU — Klik kalau punya request khusus! ✨",
-      workStatusOnline: "🟢 Mimin Standby (08.00–23.00 WIB)",
-      workStatusOffline: "🌙 Mode Istirahat Malam (Diproses 08.00 WIB)",
+      workStatusOnline: "🟢 Mimin Standby (10:45–02:45 WIB)",
+      workStatusOffline: "🌙 Mode Istirahat (Buka 10:45 WIB)",
       isOnlineNow: true,
       gachaBannerText: "CIEE~ PUTER ATUH BIAR DISKON",
       tosBtnLabel: "📜 T.O.S & Garansi",
@@ -9898,13 +9895,10 @@
             '<span id="vmDrawerStockPill" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[8.5px] font-black shrink-0">● Ready</span>' +
           '</div>' +
 
-          '<div class="space-y-1.5 text-left">' +
+          '<div class="grid grid-cols-2 gap-1.5 text-left">' +
             '<div class="bg-[#FFF8FA] rounded-xl p-1.5 border border-[#F5C2D7] space-y-1">' +
-              '<div class="flex items-center justify-between">' +
-                '<div class="text-[8.5px] font-black uppercase tracking-wider text-[#8E2452]">1. Varian Plan</div>' +
-                '<span class="text-[8px] font-extrabold text-[#8E5670]">🕒 Buka 10:45–02:45 WIB</span>' +
-              '</div>' +
-              '<div id="vmVariantPills" class="grid grid-cols-2 gap-1"></div>' +
+              '<div class="text-[8.5px] font-black uppercase tracking-wider text-[#8E2452]">1. Varian Plan</div>' +
+              '<div id="vmVariantPills" class="flex flex-wrap gap-1"></div>' +
             '</div>' +
             '<div class="bg-[#FFF8FA] rounded-xl p-1.5 border border-[#F5C2D7] space-y-1">' +
               '<div id="vmDurationHeading" class="text-[8.5px] font-black uppercase tracking-wider text-[#8E2452]">2. Pilih Durasi</div>' +
@@ -10078,11 +10072,11 @@
       stEl.textContent = st.label;
 
       var varWrap = document.getElementById('vmVariantPills');
-      varWrap.className = variants.length <= 1 ? 'grid grid-cols-1 gap-1' : 'grid grid-cols-2 gap-1';
+      varWrap.className = 'flex flex-wrap gap-1';
       varWrap.innerHTML = variants.map(function(v) {
         var act = v === vmSelectedVariant;
-        return '<button type="button" data-vm-var="' + v + '" class="vm-var-btn px-2 py-1 rounded-lg text-[9px] font-black leading-tight text-center cursor-pointer transition ' +
-          (act ? 'bg-[#D83162] text-white shadow-xs' : 'bg-white text-[#4A2036] border border-[#F5B8CE] hover:bg-[#FFF0F6]') + '">' + v + '</button>';
+        return '<button type="button" data-vm-var="' + v + '" class="vm-var-btn px-2 py-0.5 rounded-lg text-[9px] font-black cursor-pointer ' +
+          (act ? 'bg-[#D83162] text-white' : 'bg-white text-[#4A2036] border border-[#F5B8CE]') + '">' + v + '</button>';
       }).join('');
       varWrap.querySelectorAll('.vm-var-btn').forEach(function(b) {
         b.addEventListener('click', function() {
@@ -10637,13 +10631,7 @@
           }
           var reqType = resolveRequiredCustomerInputType();
           var proceedToTos = function() {
-            if (typeof window.ArchieOpenTosAgreementPopup === 'function') {
-              window.ArchieOpenTosAgreementPopup(function() {
-                origOpenDonation();
-              });
-            } else {
-              origOpenDonation();
-            }
+            origOpenDonation();
           };
           if (reqType === 'none') {
             currentOrder.customerInputType = 'none';
@@ -12673,28 +12661,41 @@
         <span class="text-[9.5px] font-black px-2 py-0.5 rounded-full bg-white text-[#9B2358]">AUTO</span>
       </div>
 
-      <!-- STATE A: PLAN B SELECTOR -->
-      <div id="sgStatePlanB" class="space-y-3">
-        <div class="text-[11.5px] font-bold text-[#7A4961] leading-relaxed">
-          Mimin cek stok ke gudang dulu sebelum kamu Spin Diskon &amp; bayar QRIS biar 100% aman nggak zonk~
+      <!-- STATE A: PERSETUJUAN T.O.S APP & TOKO + PLAN B SELECTOR -->
+      <div id="sgStatePlanB" class="space-y-2.5">
+        <div class="rounded-2xl bg-white border border-[#F5C2D7] p-2.5 space-y-1.5">
+          <div class="text-[10px] font-black uppercase tracking-wider text-[#D83162]">🎬 T.O.S Aplikasi yang Dipilih</div>
+          <ul id="sgAppTosList" class="space-y-1 text-[10.5px] font-semibold text-[#5E2A44] list-disc pl-4 leading-snug"></ul>
         </div>
+
+        <div class="rounded-2xl bg-white border border-[#F5C2D7] p-2.5 space-y-1.5">
+          <div class="text-[10px] font-black uppercase tracking-wider text-[#8E2452]">🏪 T.O.S Toko &amp; Garansi Archie'pelago</div>
+          <div id="sgStoreTosList" class="space-y-1.5 max-h-28 overflow-y-auto pr-1 text-[10.5px] text-[#5E2A44] leading-snug"></div>
+        </div>
+
         <div class="space-y-1.5">
           <div class="text-[11px] font-black text-[#4A2036]">Plan B kalau stok ini kebetulan kosong:</div>
-          <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-[#F5C2D7] cursor-pointer hover:bg-[#FFF0F6]">
+          <label class="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-[#F5C2D7] cursor-pointer hover:bg-[#FFF0F6]">
             <input type="radio" name="sgPlanB" value="WA_NOTIFY" checked class="accent-[#D83162]" />
             <div class="text-[11px] font-extrabold text-[#4A2036]">💬 Kabari dulu via WA <span class="text-[#9A637B] font-semibold">(default)</span></div>
           </label>
-          <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-[#F5C2D7] cursor-pointer hover:bg-[#FFF0F6]">
+          <label class="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-[#F5C2D7] cursor-pointer hover:bg-[#FFF0F6]">
             <input type="radio" name="sgPlanB" value="NEAREST_VARIANT" class="accent-[#D83162]" />
             <div class="text-[11px] font-extrabold text-[#4A2036]">✨ Tawarkan durasi / varian terdekat yang ready</div>
           </label>
-          <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-[#F5C2D7] cursor-pointer hover:bg-[#FFF0F6]">
+          <label class="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-[#F5C2D7] cursor-pointer hover:bg-[#FFF0F6]">
             <input type="radio" name="sgPlanB" value="AUTO_CANCEL" class="accent-[#D83162]" />
             <div class="text-[11px] font-extrabold text-[#4A2036]">❌ Cancel aja kalau kosong</div>
           </label>
         </div>
-        <button type="button" id="sgSubmitCheckBtn" class="w-full py-2.5 px-4 rounded-2xl bg-[#D83162] hover:bg-[#B82555] text-white text-xs font-black shadow-md transition cursor-pointer">
-          🔍 Cek Stok ke Mimin →
+
+        <label class="flex items-start gap-2 p-2.5 rounded-2xl bg-[#FFE4EE]/70 border border-[#D83162]/40 cursor-pointer">
+          <input id="sgTosAgreeChk" type="checkbox" class="mt-0.5 w-4 h-4 accent-[#D83162] shrink-0 cursor-pointer" />
+          <span class="text-[10.5px] font-extrabold text-[#4A2036] leading-snug">Saya sudah membaca &amp; <b>SETUJU</b> dengan T.O.S Aplikasi &amp; T.O.S Toko Archie'pelago.</span>
+        </label>
+
+        <button type="button" id="sgSubmitCheckBtn" disabled class="w-full py-2.5 px-4 rounded-2xl bg-[#D83162] hover:bg-[#B82555] text-white text-xs font-black shadow-md transition cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">
+          ✅ Setuju &amp; Cek Stok ke Mimin →
         </button>
       </div>
 
@@ -12706,15 +12707,12 @@
           </div>
           <div id="sgWaitPlanBLabel" class="text-[10.5px] font-bold text-[#7A4961]">Plan B: Kabari dulu via WA</div>
         </div>
-        <div class="rounded-2xl bg-white border border-[#F5C2D7] p-3 text-left space-y-2">
-          <div class="text-[11px] font-black text-[#4A2036]">📱 Boleh Ditinggal Dulu Kok!</div>
+        <div class="rounded-2xl bg-white border border-[#F5C2D7] p-3 text-center space-y-1">
+          <div class="text-[11px] font-black text-[#4A2036]">✨ Otomatis Lanjut Tanpa Refresh!</div>
           <div class="text-[10.5px] font-semibold text-[#7A4961] leading-relaxed">
-            Tab ini nggak perlu dipantengin terus. Kamu boleh tutup atau lanjut scroll dulu—begitu stok dicek, Mimin ping ke WA dengan link lanjut ini:
+            Begitu Mimin klik ACC Stok di Admin, pop-up ini langsung otomatis terbuka ke tahap selanjutnya yaa Kak~
           </div>
-          <div class="flex items-center gap-1.5">
-            <input type="text" id="sgResumeLinkInput" readonly class="flex-1 px-2.5 py-1.5 rounded-xl bg-[#FFF5F8] border border-[#F5C2D7] text-[10px] font-bold text-[#7A4961]" />
-            <button type="button" id="sgCopyResumeBtn" class="px-3 py-1.5 rounded-xl bg-[#4A2036] hover:bg-[#632B49] text-white text-[10.5px] font-black cursor-pointer shrink-0">📋 Salin</button>
-          </div>
+          <input type="hidden" id="sgResumeLinkInput" />
         </div>
         <div class="grid grid-cols-2 gap-2">
           <button type="button" id="sgWaitWaBtn" class="py-2 px-3 rounded-xl bg-white hover:bg-[#FFE4EE] border border-[#F5C2D7] text-[#4A2036] text-[11px] font-black cursor-pointer">
@@ -13043,14 +13041,20 @@
     if (client && typeof client.channel === 'function') {
       try {
         sgWatchChannel = client
-          .channel('sg-order-' + orderId)
+          .channel('archie-stock-' + orderId, { config: { broadcast: { self: false } } })
+          .on('broadcast', { event: 'stock_update' }, function(msg) {
+            var p = msg && msg.payload;
+            if (p && p.status) {
+              pollSgOrderOnce(orderId, false);
+            }
+          })
           .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'orders', filter: 'id=eq.' + orderId }, function(payload) {
             if (payload && payload.new) applyIncomingStockOrderRow(payload.new);
           })
           .subscribe();
       } catch (e) {}
     }
-    sgWatchTimer = setInterval(function() { pollSgOrderOnce(orderId); }, 2500);
+    sgWatchTimer = setInterval(function() { pollSgOrderOnce(orderId, false); }, 1500);
   }
 
   async function pollSgOrderOnce(orderId, isManual) {
@@ -13073,13 +13077,13 @@
       if (typeof supabaseRestRequest === 'function') {
         if (effId) {
           var rows = await supabaseRestRequest('orders?id=eq.' + encodeURIComponent(effId) + '&select=*', {
-            headers: { 'Cache-Control': 'no-cache' }
+            cache: 'no-store', headers: { 'Cache-Control': 'no-cache', 'Pragma': 'no-cache' }
           });
           if (Array.isArray(rows) && rows[0]) row = rows[0];
         }
         if (!row && effCode) {
           var rowsC = await supabaseRestRequest('orders?order_code=ilike.' + encodeURIComponent(effCode) + '&order=created_at.desc&limit=1&select=*', {
-            headers: { 'Cache-Control': 'no-cache' }
+            cache: 'no-store', headers: { 'Cache-Control': 'no-cache', 'Pragma': 'no-cache' }
           });
           if (Array.isArray(rowsC) && rowsC[0]) row = rowsC[0];
         }
@@ -13144,7 +13148,8 @@
         void_reason: 'STOCK_META:' + JSON.stringify(meta)
       };
 
-      var saved = await insertOrUpdateOrderInSupabase(payload, false);
+      var hasExistingOrd = Boolean(typeof currentOrder !== 'undefined' && currentOrder.dbOrderId);
+      var saved = await insertOrUpdateOrderInSupabase(payload, hasExistingOrd);
       if (!saved || !saved.id) throw new Error('Gagal membuat antrean cek stok');
 
       var canonCode = (typeof resolveCleanArcCodeFromRow === 'function')
@@ -13188,7 +13193,7 @@
     } catch (e) {
       if (typeof showCustomerToast === 'function') showCustomerToast('Gagal kirim cek stok, coba lagi ya~', 'error');
     } finally {
-      if (btn) { btn.disabled = false; btn.textContent = '🔍 Cek Stok ke Mimin →'; }
+      if (btn) { btn.disabled = false; btn.textContent = '✅ Setuju & Cek Stok ke Mimin →'; }
     }
   }
 
@@ -13199,9 +13204,58 @@
     var msg = isOut
       ? ('Halo Mimin Archie, order ' + code + ' (' + prod + ' - ' + dur + ') tadi stoknya kosong, boleh info alternatif yang ready?')
       : ('Halo Mimin Archie, aku lagi nunggu cek stok untuk order ' + code + ' (' + prod + ' - ' + dur + ') ya~');
-    var waNum = (typeof ADMIN_WA_NUMBER !== 'undefined' && ADMIN_WA_NUMBER) ? ADMIN_WA_NUMBER : '6285174208064';
-    var waUrl = 'https://wa.me/' + String(waNum).replace(/\D/g, '') + '?text=' + encodeURIComponent(msg);
+    var liveUi = (window.ArchieLiveCms && window.ArchieLiveCms.current && window.ArchieLiveCms.current.customerUi) || (window.ARCHIE_DEFAULT_CMS && window.ARCHIE_DEFAULT_CMS.customerUi) || {};
+    var rawWa = String(liveUi.waAdminNumber || liveUi.waNumber || '').replace(/[^0-9]/g, '');
+    if (rawWa.indexOf('0') === 0) rawWa = '62' + rawWa.slice(1);
+    if (!rawWa) {
+      if (typeof showCustomerToast === 'function') showCustomerToast('Nomor WA Mimin belum diatur di Editor CMS ya Kak~', 'camShock');
+      return;
+    }
+    var waUrl = 'https://wa.me/' + rawWa + '?text=' + encodeURIComponent(msg);
     window.open(waUrl, '_blank');
+  }
+
+  function populateSgTosLists() {
+    var cms = (window.ArchieLiveCms && window.ArchieLiveCms.current) || window.ARCHIE_DEFAULT_CMS || {};
+    var prodObj = (typeof PREMIUM_PRODUCTS !== 'undefined' ? PREMIUM_PRODUCTS : []).find(function(p) {
+      return p && (p.id === currentOrder.productId || p.name === currentOrder.productName);
+    });
+    var appPoints = (prodObj && Array.isArray(prodObj.tncPoints) && prodObj.tncPoints.length)
+      ? prodObj.tncPoints
+      : ['Wajib login di 1 perangkat sesuai ketentuan paket.', 'Dilarang mengubah email, password, profil, atau pengaturan akun.', 'Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif.'];
+    var appEl = document.getElementById('sgAppTosList');
+    if (appEl) {
+      appEl.innerHTML = appPoints.map(function(pt) {
+        var txt = (typeof pt === 'object' && pt) ? ((pt.title ? '<b>' + String(pt.title).replace(/</g, '&lt;') + ':</b> ' : '') + String(pt.desc || '').replace(/</g, '&lt;')) : String(pt).replace(/</g, '&lt;');
+        return '<li>' + txt + '</li>';
+      }).join('');
+    }
+    var storePts = (cms.storeTos && Array.isArray(cms.storeTos.points) && cms.storeTos.points.length)
+      ? cms.storeTos.points
+      : [];
+    var storeEl = document.getElementById('sgStoreTosList');
+    if (storeEl) {
+      if (storePts.length > 0) {
+        storeEl.innerHTML = storePts.map(function(pt) {
+          if (typeof pt === 'object' && pt) {
+            var ic = pt.icon ? (String(pt.icon).replace(/</g, '&lt;') + ' ') : '• ';
+            var tt = pt.title ? ('<b>' + String(pt.title).replace(/</g, '&lt;') + '</b>') : '';
+            var ds = pt.desc ? (' — ' + String(pt.desc).replace(/</g, '&lt;')) : '';
+            return '<div class="rounded-xl bg-[#FFF8FA] border border-[#F7D0DF] px-2.5 py-1.5">' + ic + tt + ds + '</div>';
+          }
+          return '<div class="rounded-xl bg-[#FFF8FA] border border-[#F7D0DF] px-2.5 py-1.5">• ' + String(pt).replace(/</g, '&lt;') + '</div>';
+        }).join('');
+      } else {
+        storeEl.innerHTML = '<div class="rounded-xl bg-[#FFF8FA] border border-[#F7D0DF] px-2.5 py-1.5">• Wajib kirim SS bukti login awal maksimal 1x12 jam agar garansi aktif.</div>';
+      }
+    }
+    var chk = document.getElementById('sgTosAgreeChk');
+    var subBtn = document.getElementById('sgSubmitCheckBtn');
+    if (chk) chk.checked = false;
+    if (subBtn) {
+      subBtn.disabled = true;
+      subBtn.textContent = '✅ Setuju & Cek Stok ke Mimin →';
+    }
   }
 
   window.ArchieStockGateIntercept = function() {
@@ -13211,10 +13265,18 @@
     if (currentOrder.stockApprovedKey && currentOrder.stockApprovedKey === key && currentOrder.dbOrderId) {
       return false;
     }
+    populateSgTosLists();
     openSgModal();
     showSgState('sgStatePlanB');
     var codePill = document.getElementById('sgOrderCodePill');
-    if (codePill) codePill.classList.add('hidden');
+    if (codePill) {
+      if (currentOrder.orderCode) {
+        codePill.textContent = currentOrder.orderCode;
+        codePill.classList.remove('hidden');
+      } else {
+        codePill.classList.add('hidden');
+      }
+    }
     return true;
   };
 
@@ -13270,8 +13332,15 @@
   document.addEventListener('DOMContentLoaded', function() {
     var closeBtn = document.getElementById('sgCloseBtn');
     if (closeBtn) closeBtn.addEventListener('click', closeSgModal);
+    var tosChk = document.getElementById('sgTosAgreeChk');
     var subBtn = document.getElementById('sgSubmitCheckBtn');
-    if (subBtn) subBtn.addEventListener('click', submitStockCheckOrder);
+    if (tosChk && subBtn) {
+      tosChk.addEventListener('change', function() { subBtn.disabled = !tosChk.checked; });
+    }
+    if (subBtn) subBtn.addEventListener('click', function() {
+      if (tosChk && !tosChk.checked) return;
+      submitStockCheckOrder();
+    });
     var copyBtn = document.getElementById('sgCopyResumeBtn');
     if (copyBtn) {
       copyBtn.addEventListener('click', function() {
@@ -13302,8 +13371,7 @@
     if (pickBtn) {
       pickBtn.addEventListener('click', function() {
         if (typeof currentOrder !== 'undefined') {
-          currentOrder.dbOrderId = null;
-          currentOrder.orderCode = '';
+          // Pertahankan dbOrderId & orderCode agar ganti plan TIDAK menambah nomor ARC baru!
           currentOrder.stockApprovedKey = '';
           currentOrder.hasSpun = false;
         }
@@ -13322,150 +13390,6 @@
     return Boolean(currentOrder.stockApprovedKey && currentOrder.stockApprovedKey === key && currentOrder.dbOrderId);
   };
 
-  // =========================================================================
-  // MANDATORY APP & STORE T.O.S AGREEMENT MODAL (RUNS RIGHT AFTER INPUT INFO)
-  // Triggers instant CHECKING_STOCK -> Web Admin + Instant Telegram Ping!
-  // =========================================================================
-  function ensureTosAgreeModal() {
-    var existing = document.getElementById('archieTosAgreeModal');
-    if (existing) return existing;
-    var el = document.createElement('div');
-    el.id = 'archieTosAgreeModal';
-    el.className = 'modal-backdrop fixed inset-0 z-[92] flex items-center justify-center p-3';
-    el.innerHTML =
-      '<div class="modal-box w-full max-w-[390px] bg-white rounded-[26px] border-2 border-[#F5B8CE] shadow-2xl p-4 space-y-2.5 text-left max-h-[88dvh] flex flex-col">' +
-        '<div class="flex items-start justify-between gap-2 shrink-0">' +
-          '<div>' +
-            '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FFE4EE] text-[#B82555] text-[9.5px] font-black uppercase tracking-wider">📜 WAJIB BACA &amp; SETUJUI</span>' +
-            '<h3 class="text-sm font-black text-[#4A2036] mt-1 leading-snug">Persetujuan T.O.S App &amp; Toko</h3>' +
-          '</div>' +
-          '<button id="closeTosAgreeBtn" type="button" class="w-7 h-7 rounded-full bg-[#FFF0F6] hover:bg-[#FFE0EC] text-[#8E2452] font-black text-xs cursor-pointer shrink-0">✕</button>' +
-        '</div>' +
-        '<div id="tosAgreeProdPill" class="px-3 py-1.5 rounded-xl bg-[#FFF5F8] border border-[#F5C2D7] text-[10.5px] font-black text-[#4A2036] shrink-0"></div>' +
-        '<div class="flex-1 overflow-y-auto space-y-2 pr-0.5">' +
-          '<div class="rounded-2xl bg-[#FFF8FA] border border-[#F5C2D7] p-2.5 space-y-1">' +
-            '<div class="text-[10px] font-black uppercase tracking-wider text-[#D83162]">🎬 T.O.S Aplikasi yang Dipilih</div>' +
-            '<ul id="tosAgreeAppList" class="space-y-1 text-[10.5px] font-semibold text-[#5E2A44] list-disc pl-4 leading-snug"></ul>' +
-          '</div>' +
-          '<div class="rounded-2xl bg-[#FAF6F0] border border-[#F3D5B5] p-2.5 space-y-1">' +
-            '<div class="text-[10px] font-black uppercase tracking-wider text-[#8E2452]">🏪 T.O.S Toko &amp; Garansi Archie\'pelago</div>' +
-            '<ul id="tosAgreeStoreList" class="space-y-1 text-[10.5px] font-semibold text-[#5E2A44] list-disc pl-4 leading-snug"></ul>' +
-          '</div>' +
-          '<div class="rounded-2xl bg-[#FFF5F8] border border-[#F5B8CE] p-2.5 space-y-1.5">' +
-            '<div class="text-[9.5px] font-black uppercase tracking-wider text-[#8E2452]">🧭 Plan B (Kalau stok tiba-tiba kosong):</div>' +
-            '<div class="grid grid-cols-2 gap-1 text-[10px] font-bold text-[#4A2036]">' +
-              '<label class="flex items-center gap-1.5 bg-white px-2 py-1.5 rounded-xl border border-[#F5C2D7] cursor-pointer"><input type="radio" name="tosPlanB" value="WA_NOTIFY" checked class="accent-[#D83162]"> <span>💬 Kabari via WA</span></label>' +
-              '<label class="flex items-center gap-1.5 bg-white px-2 py-1.5 rounded-xl border border-[#F5C2D7] cursor-pointer"><input type="radio" name="tosPlanB" value="PICK_OTHER" class="accent-[#D83162]"> <span>🔄 Pilih Paket Lain</span></label>' +
-            '</div>' +
-          '</div>' +
-        '</div>' +
-        '<label class="flex items-start gap-2 p-2.5 rounded-2xl bg-[#FFF0F6] border-2 border-[#D83162]/40 cursor-pointer shrink-0">' +
-          '<input id="tosAgreeCheckbox" type="checkbox" class="mt-0.5 w-4 h-4 accent-[#D83162] shrink-0 cursor-pointer" />' +
-          '<span class="text-[10.5px] font-extrabold text-[#4A2036] leading-snug">Saya sudah membaca &amp; <b>SETUJU</b> dengan seluruh T.O.S Aplikasi dan T.O.S Toko Archie\'pelago.</span>' +
-        '</label>' +
-        '<div class="flex items-center gap-2 shrink-0">' +
-          '<button id="backTosAgreeBtn" type="button" class="px-3 py-2 rounded-full bg-[#FFF0F6] hover:bg-[#FFE0EC] border border-[#F5B8CE] text-[#8E2452] text-[11px] font-black cursor-pointer">← Batal</button>' +
-          '<button id="confirmTosAgreeBtn" type="button" disabled class="flex-1 py-2.5 rounded-full sweet-btn text-xs font-black tracking-wide cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">✅ Setuju &amp; Cek Stok Sekarang →</button>' +
-        '</div>' +
-      '</div>';
-    document.body.appendChild(el);
-    var closeTos = function() { el.classList.remove('open'); };
-    el.querySelector('#closeTosAgreeBtn').addEventListener('click', closeTos);
-    el.querySelector('#backTosAgreeBtn').addEventListener('click', closeTos);
-    var chk = el.querySelector('#tosAgreeCheckbox');
-    var cBtn = el.querySelector('#confirmTosAgreeBtn');
-    chk.addEventListener('change', function() { cBtn.disabled = !chk.checked; });
-    return el;
-  }
-
-  window.ArchieOpenTosAgreementPopup = function() {
-    var modal = ensureTosAgreeModal();
-    var prodName = (typeof currentOrder !== 'undefined' && currentOrder.productName) ? currentOrder.productName : 'Produk';
-    var durLabel = (typeof currentOrder !== 'undefined' && currentOrder.durationLabel) ? currentOrder.durationLabel : 'Paket';
-    var prodPill = modal.querySelector('#tosAgreeProdPill');
-    if (prodPill) prodPill.textContent = '🛍️ ' + prodName + ' — ' + durLabel;
-
-    // Populate App T.O.S
-    var cms = (window.ArchieLiveCms && window.ArchieLiveCms.current) || window.ARCHIE_DEFAULT_CMS || {};
-    var prodObj = (typeof PREMIUM_PRODUCTS !== 'undefined' ? PREMIUM_PRODUCTS : []).find(function(p) {
-      return p && (p.id === currentOrder.productId || p.name === currentOrder.productName);
-    });
-    var appPoints = (prodObj && Array.isArray(prodObj.tncPoints) && prodObj.tncPoints.length)
-      ? prodObj.tncPoints
-      : ['Wajib login di 1 perangkat sesuai ketentuan paket.', 'Dilarang mengubah email, password, profil, atau pengaturan akun.', 'Wajib kirim SS bukti login awal agar garansi aktif.'];
-    var appListEl = modal.querySelector('#tosAgreeAppList');
-    if (appListEl) {
-      appListEl.innerHTML = appPoints.map(function(pt) {
-        return '<li>' + String(pt).replace(/</g, '&lt;') + '</li>';
-      }).join('');
-    }
-
-    // Populate Store T.O.S
-    var storePts = (cms.storeTos && Array.isArray(cms.storeTos.points) && cms.storeTos.points.length)
-      ? cms.storeTos.points
-      : ['Pembayaran melalui QRIS resmi Archie\'pelago setelah stok dikonfirmasi READY.', 'Klaim garansi wajib melampirkan bukti login awal & mengikuti masa garansi paket.', 'Jam operasional utama 10:45 – 02:45 WIB.'];
-    var storeListEl = modal.querySelector('#tosAgreeStoreList');
-    if (storeListEl) {
-      storeListEl.innerHTML = storePts.map(function(pt) {
-        return '<li>' + String(pt).replace(/</g, '&lt;') + '</li>';
-      }).join('');
-    }
-
-    var chk = modal.querySelector('#tosAgreeCheckbox');
-    var cBtn = modal.querySelector('#confirmTosAgreeBtn');
-    if (chk) chk.checked = false;
-    if (cBtn) {
-      cBtn.disabled = true;
-      cBtn.textContent = '✅ Setuju & Cek Stok Sekarang →';
-      cBtn.onclick = async function() {
-        if (!chk || !chk.checked) return;
-        // Sync selected Plan B to sgPlanB radio so submitStockCheckOrder uses it directly
-        var picked = modal.querySelector('input[name="tosPlanB"]:checked');
-        var pbVal = picked ? picked.value : 'WA_NOTIFY';
-        var sgRadio = document.querySelector('input[name="sgPlanB"][value="' + pbVal + '"]');
-        if (sgRadio) sgRadio.checked = true;
-
-        cBtn.disabled = true;
-        cBtn.textContent = '⏳ Mengirim ke Mimin...';
-        modal.classList.remove('open');
-        openSgModal();
-        showSgState('sgStateWaiting');
-        await submitStockCheckOrder();
-      };
-    }
-
-    modal.classList.add('open');
-  };
-
-  // Live WIB Opening Hours Status (10:45 - 02:45 WIB)
-  function updateArchieOpenHoursBadge() {
-    try {
-      var now = new Date();
-      var utcMs = now.getTime() + (now.getTimezoneOffset() * 60000);
-      var wib = new Date(utcMs + 7 * 3600000);
-      var mins = wib.getHours() * 60 + wib.getMinutes();
-      // Open: 10:45 (645) .. 23:59 (1439) OR 00:00 (0) .. 02:45 (165)
-      var isOpen = (mins >= 645 || mins <= 165);
-      var badge = document.getElementById('custOpenHoursBadge');
-      var dot = document.getElementById('custOpenHoursDot');
-      var txt = document.getElementById('custOpenHoursText');
-      if (badge && dot && txt) {
-        if (isOpen) {
-          badge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[9.5px] font-black text-emerald-800';
-          dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse';
-          txt.textContent = 'Buka 10:45 – 02:45 WIB (Online)';
-        } else {
-          badge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-[9.5px] font-black text-amber-800';
-          dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-500';
-          txt.textContent = 'Jam Buka 10:45 – 02:45 WIB (Tutup)';
-        }
-      }
-    } catch (e) {}
-  }
-  document.addEventListener('DOMContentLoaded', function() {
-    updateArchieOpenHoursBadge();
-    setInterval(updateArchieOpenHoursBadge, 60000);
-  });
 })();
 </script>
 </body>
