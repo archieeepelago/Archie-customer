@@ -10049,15 +10049,15 @@
       var parsedPlans = prod.plans.map(function(pl) {
         return Object.assign({}, pl, parseVariantAndDuration(pl.label));
       });
+      if (vmCategory === 'giveaway' && typeof window.ArchieGiveawayPlanMatches === 'function') {
+        var gwMatchingPlans = parsedPlans.filter(function(pl) { return window.ArchieGiveawayPlanMatches(prod.name, pl.label, pl.price); });
+        if (gwMatchingPlans.length > 0) parsedPlans = gwMatchingPlans;
+      }
       var variants = [];
       parsedPlans.forEach(function(p) { if (variants.indexOf(p.variant) === -1) variants.push(p.variant); });
       if (!vmSelectedVariant || variants.indexOf(vmSelectedVariant) === -1) vmSelectedVariant = variants[0];
 
       var durOptions = parsedPlans.filter(function(p) { return p.variant === vmSelectedVariant; });
-      if (vmCategory === 'giveaway' && typeof window.ArchieGiveawayPlanMatches === 'function') {
-        var gwOnlyDurs = durOptions.filter(function(d) { return window.ArchieGiveawayPlanMatches(prod.name, d.label, d.price); });
-        if (gwOnlyDurs.length > 0) durOptions = gwOnlyDurs;
-      }
       if (!vmSelectedDuration || !durOptions.some(function(d) { return d.duration === vmSelectedDuration; })) {
         vmSelectedDuration = durOptions[0].duration;
       }
@@ -10125,18 +10125,20 @@
     }
     window.__refreshVendingGiveawayCatalog = function(autoSwitchToGiveaway) {
       var gwPill = document.getElementById('vmGiveawayCatPill');
-      var hasGw = Boolean(window.__ARCHIE_ACTIVE_GW__ && window.__ARCHIE_ACTIVE_GW__.camp);
-      if (gwPill) gwPill.classList.toggle('hidden', !hasGw);
-      if (hasGw && autoSwitchToGiveaway) {
+      var camp = window.__ARCHIE_ACTIVE_GW__ && window.__ARCHIE_ACTIVE_GW__.camp;
+      var showGwCat = Boolean(camp && typeof window.ArchieGiveawayHasConstraints === 'function' && window.ArchieGiveawayHasConstraints(camp));
+      if (gwPill) gwPill.classList.toggle('hidden', !showGwCat);
+      if (showGwCat && autoSwitchToGiveaway) {
         vmCategory = 'giveaway';
-        document.querySelectorAll('.vm-cat-btn').forEach(function(b) {
-          var act = b.getAttribute('data-vmcat') === vmCategory;
-          b.className = 'vm-cat-btn px-2 py-0.5 rounded-full text-[9px] font-black shrink-0 cursor-pointer ' +
-            (act ? 'bg-[#D83162] text-white border border-[#D83162]' : 'bg-white text-[#6D3B53] border border-[#F5B8CE]');
-        });
-      } else if (!hasGw && vmCategory === 'giveaway') {
+      } else if (!showGwCat && vmCategory === 'giveaway') {
         vmCategory = 'populer';
       }
+      document.querySelectorAll('.vm-cat-btn').forEach(function(b) {
+        var act = b.getAttribute('data-vmcat') === vmCategory;
+        var isHidden = b.classList.contains('hidden');
+        b.className = (isHidden ? 'hidden ' : '') + 'vm-cat-btn px-2 py-0.5 rounded-full text-[9px] font-black shrink-0 cursor-pointer ' +
+          (act ? 'bg-[#D83162] text-white border border-[#D83162]' : 'bg-white text-[#6D3B53] border border-[#F5B8CE]');
+      });
       renderVendingShelf();
       renderVendingDrawer();
     };
@@ -12183,6 +12185,13 @@
     return camp.prize_label || 'Diskon Giveaway';
   }
 
+  function splitGwRuleTokens(val) {
+    if (Array.isArray(val)) return val.map(s => String(s || '').trim()).filter(Boolean);
+    const s = String(val || '').trim();
+    if (!s) return [];
+    return s.split(/[,/|;]+/).map(x => x.trim()).filter(Boolean);
+  }
+
   function parseGwRuleConfig(camp) {
     const out = { products: [], durations: [], minSpend: 0, validDays: 0, stackMode: 'STACK' };
     const raw = String((camp && camp.prize_product_keyword) || '').trim();
@@ -12190,17 +12199,25 @@
     if (raw.startsWith('{')) {
       try {
         const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed.products)) out.products = parsed.products.filter(Boolean);
-        if (Array.isArray(parsed.durations)) out.durations = parsed.durations.filter(Boolean);
+        const prods = [].concat(splitGwRuleTokens(parsed.products), splitGwRuleTokens(parsed.product));
+        const durs = [].concat(splitGwRuleTokens(parsed.durations), splitGwRuleTokens(parsed.duration));
+        out.products = Array.from(new Set(prods));
+        out.durations = Array.from(new Set(durs));
         out.minSpend = Math.max(0, Number(parsed.minSpend) || 0);
         out.validDays = Math.max(0, Number(parsed.validDays) || 0);
         out.stackMode = parsed.stackMode === 'REPLACE' ? 'REPLACE' : 'STACK';
         return out;
       } catch (_) {}
     }
-    out.products = raw.split(',').map(s => s.trim()).filter(Boolean);
+    out.products = splitGwRuleTokens(raw);
     return out;
   }
+
+  window.ArchieGiveawayHasConstraints = function(camp) {
+    if (!camp) return false;
+    const rule = parseGwRuleConfig(camp);
+    return Boolean(rule.products.length > 0 || rule.durations.length > 0 || rule.minSpend > 0);
+  };
 
   function escapeGwRegex(s) {
     return String(s || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -12460,7 +12477,8 @@
     if (typeof window.__refreshVendingGiveawayCatalog === 'function') window.__refreshVendingGiveawayCatalog(true);
 
     onActivated(window.__ARCHIE_ACTIVE_GW__);
-    setStatus(`✨ Kode aktif! Cek tab 🎁 Giveaway di katalog.`, false);
+    const hasRule = (typeof window.ArchieGiveawayHasConstraints === 'function') && window.ArchieGiveawayHasConstraints(effectiveCamp);
+    setStatus(hasRule ? '✨ Kode aktif! Cek kategori 🎁 Giveaway di katalog (khusus paket sesuai ketentuan).' : '✨ Kode aktif untuk semua aplikasi! Langsung pilih aplikasi favoritmu di katalog.', false);
     return true;
   }
 
@@ -13037,35 +13055,51 @@
 
   function startSgWatchers(orderId) {
     stopSgWatchers();
+    var oidStr = String(orderId || '');
+    if (!oidStr) return;
     var client = (typeof getSupabaseClient === 'function') ? getSupabaseClient() : null;
     if (client && typeof client.channel === 'function') {
       try {
         sgWatchChannel = client
-          .channel('archie-stock-' + orderId, { config: { broadcast: { self: false } } })
+          .channel('archie-stock-' + oidStr, { config: { broadcast: { self: false } } })
           .on('broadcast', { event: 'stock_update' }, function(msg) {
             var p = msg && msg.payload;
             if (p && p.status) {
-              pollSgOrderOnce(orderId, false);
+              // Apply broadcast payload IMMEDIATELY (<150ms) without waiting on RLS-blocked direct SELECT!
+              applyIncomingStockOrderRow({
+                id: p.id || oidStr,
+                order_code: p.order_code || (typeof currentOrder !== 'undefined' && currentOrder.orderCode) || '',
+                status: p.status,
+                void_reason: p.void_reason || (sgCurrentOrderRow && sgCurrentOrderRow.void_reason) || ''
+              });
             }
           })
-          .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'orders', filter: 'id=eq.' + orderId }, function(payload) {
+          .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'orders', filter: 'id=eq.' + oidStr }, function(payload) {
             if (payload && payload.new) applyIncomingStockOrderRow(payload.new);
           })
           .subscribe();
       } catch (e) {}
     }
-    sgWatchTimer = setInterval(function() { pollSgOrderOnce(orderId, false); }, 1500);
+    sgWatchTimer = setInterval(function() { pollSgOrderOnce(oidStr, false); }, 1500);
   }
 
   async function pollSgOrderOnce(orderId, isManual) {
     var effId = orderId || (typeof currentOrder !== 'undefined' && currentOrder.dbOrderId) || '';
     var effCode = (typeof currentOrder !== 'undefined' && currentOrder.orderCode) || '';
-    if (!effId && !effCode) {
-      try {
-        var saved = JSON.parse(localStorage.getItem(PENDING_STOCK_KEY) || 'null');
-        if (saved) { effId = saved.id || ''; effCode = saved.orderCode || ''; }
-      } catch (e) {}
+    var effTok = (typeof currentOrder !== 'undefined' && currentOrder.checkoutToken) || '';
+    try {
+      var saved = JSON.parse(localStorage.getItem(PENDING_STOCK_KEY) || 'null');
+      if (saved) {
+        if (!effId && saved.id) effId = saved.id;
+        if (!effCode && saved.orderCode) effCode = saved.orderCode;
+        if (!effTok && saved.checkoutToken) effTok = saved.checkoutToken;
+      }
+      if (!effTok) effTok = sessionStorage.getItem('archie_checkout_token') || '';
+    } catch (e) {}
+    if (!effTok && typeof getOrCreateCheckoutToken === 'function') {
+      try { effTok = getOrCreateCheckoutToken(); } catch (e) {}
     }
+
     var refBtn = document.getElementById('sgWaitRefreshBtn');
     if (isManual && refBtn) {
       refBtn.disabled = true;
@@ -13073,8 +13107,20 @@
     }
     try {
       var row = null;
-      // Primary: Direct REST with cache-busting so Cek Status NEVER returns stale data
-      if (typeof supabaseRestRequest === 'function') {
+      // PRIMARY (RLS-SAFE): SECURITY DEFINER RPC get_checkout_status bypasses public.orders anon RLS!
+      if (effId && effTok && typeof callCustRpc === 'function') {
+        try {
+          var rpcRow = await callCustRpc('get_checkout_status', {
+            p_order_id: String(effId),
+            p_checkout_token: String(effTok)
+          });
+          if (rpcRow && rpcRow.status) {
+            row = Object.assign({}, sgCurrentOrderRow || {}, rpcRow);
+          }
+        } catch (rpcErr) {}
+      }
+      // Fallback: Direct REST (in case anon SELECT policy is enabled on this deployment)
+      if (!row && typeof supabaseRestRequest === 'function') {
         if (effId) {
           var rows = await supabaseRestRequest('orders?id=eq.' + encodeURIComponent(effId) + '&select=*', {
             cache: 'no-store', headers: { 'Cache-Control': 'no-cache', 'Pragma': 'no-cache' }
@@ -13097,8 +13143,13 @@
       }
       if (row) {
         applyIncomingStockOrderRow(row);
-        if (isManual && String(row.status || '').toUpperCase() === 'CHECKING_STOCK' && typeof showCustomerToast === 'function') {
-          showCustomerToast('Masih dicek Mimin ya Kak~ Popup otomatis kebuka begitu Mimin ACC! 🌸', 'camSmile');
+        if (isManual && typeof showCustomerToast === 'function') {
+          var stUp = String(row.status || '').toUpperCase();
+          if (stUp === 'CHECKING_STOCK') {
+            showCustomerToast('⏳ Masih dicek Mimin ya Kak~ Popup otomatis kebuka begitu Mimin ACC! 🌸', 'camSmile');
+          } else if (stUp === 'OUT_OF_STOCK') {
+            showCustomerToast('🚫 Stok paket ini sedang kosong, cek info alternatif di layar ya Kak~', 'waitPout');
+          }
         }
       } else if (isManual && typeof showCustomerToast === 'function') {
         showCustomerToast('Belum ketemu status terbaru, coba sebentar lagi yaa Kak~', 'camShock');
@@ -13166,7 +13217,12 @@
       currentOrder.dbOrderId = saved.id;
       currentOrder.orderCode = canonCode;
       try {
-        localStorage.setItem(PENDING_STOCK_KEY, JSON.stringify({ id: saved.id, orderCode: canonCode, ts: Date.now() }));
+        localStorage.setItem(PENDING_STOCK_KEY, JSON.stringify({
+          id: saved.id,
+          orderCode: canonCode,
+          checkoutToken: currentOrder.checkoutToken || (saved && saved.checkout_token) || '',
+          ts: Date.now()
+        }));
       } catch (e) {}
 
       // INSTANT TELEGRAM PING (zero delay) so Mimin can grab stock from FH immediately!
